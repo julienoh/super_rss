@@ -8,7 +8,7 @@ Historique des changements du projet et des amendements de la
 ### 2026-12-21 — Suppression des catégories
 
 - **Bulletin** : une seule liste de titres repliés, classée par note puis par nombre d'articles ; un clic affiche la
-  synthèse et les sources (spec 003). Les sources n'ont plus de catégorie (spec 001).
+  synthèse et les sources (spec 003). Vérifié dans NetNewsWire. Les sources n'ont plus de catégorie (spec 001).
 - **Regroupement** : une étape distincte réunit les articles d'un même événement, toutes sources confondues, avant
   des synthèses par lots de 20 articles (spec 002).
 - **Titres** : le prompt demande un titre précis (qui, quoi, produit ou entreprise), de 90 caractères au plus.

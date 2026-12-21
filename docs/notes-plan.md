@@ -163,8 +163,8 @@ Contenu : <texte de la page, ou résumé du flux>
   `<details><summary><strong>5/5 - Titre (2)</strong></summary><p>Synthèse.<br>5/5 <a href="…">Source A</a> · 4/5
   <a href="…">Source B</a></p></details>`. Le `<p>` garde le titre et le texte séparés si le lecteur retire les
   balises de dépliage.
-- À tester dans le lecteur du propriétaire : `feedparser` retire `<summary>` mais garde `<details>`, ce qui
-  masquerait les titres dans un lecteur qui filtre de la même façon.
+- Ce format fonctionne dans NetNewsWire. À retester en cas de changement de lecteur : `feedparser` retire
+  `<summary>` mais garde `<details>`, ce qui masquerait les titres dans un lecteur qui filtre de la même façon.
 - Notes, nombre d'articles et liens viennent du code, à partir des sujets formés avant la synthèse (spec 002). Construire le HTML directement, sans passer par du Markdown échappé.
 - Règle de résultat dans une fonction pure, comme `outcome.py`.
 - Identifiant d'alerte dérivé de la date de début de panne.

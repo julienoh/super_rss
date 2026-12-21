@@ -225,8 +225,8 @@ sans anomalie.
 - Un seul lecteur, qui est aussi le mainteneur ; le flux est néanmoins public.
 - Comme dans `veille`, le flux ne contient que le dernier bulletin. Choix du propriétaire (2026-12-21) : son
   lecteur RSS s'actualise plusieurs fois par jour, donc entre deux publications.
-- Le lecteur RSS du propriétaire sait replier le texte sous un titre. À vérifier avec un flux de test avant le plan :
-  certains lecteurs affichent tout, d'autres pourraient masquer les titres.
+- Le lecteur RSS du propriétaire, NetNewsWire, replie bien le texte sous les titres (vérifié avec un flux de test le
+  2026-12-21). Dans un autre lecteur, le texte peut s'afficher déplié ou les titres être masqués.
 - Le système supprime ses propres retraits ; la marge ajoutée par le lecteur RSS ne dépend pas de lui.
 - **Hors périmètre** : envoi par courriel, page web du digest, archives, personnalisation par lecteur.
 - **Dépendances** : spec 001 pour l'état des sources, spec 002 pour les synthèses et les échecs.

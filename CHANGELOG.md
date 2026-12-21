@@ -5,6 +5,15 @@ Historique des changements du projet et des amendements de la
 
 ## Non publié
 
+### 2026-12-21 — Suppression des catégories
+
+- **Bulletin** : une seule liste de titres repliés, classée par note puis par nombre d'articles ; un clic affiche la
+  synthèse et les sources (spec 003). Les sources n'ont plus de catégorie (spec 001).
+- **Regroupement** : une étape distincte réunit les articles d'un même événement, toutes sources confondues, avant
+  des synthèses par lots de 20 articles (spec 002).
+- **Titres** : le prompt demande un titre précis (qui, quoi, produit ou entreprise), de 90 caractères au plus.
+- **Plafonds** : 140 articles synthétisés par run, au lieu de 20 par catégorie ; 435 appels LLM au plus.
+
 ### 2026-12-21 — Lecture des pages
 
 - **Synthèse** : fondée sur le texte de la page des articles retenus, extrait avec trafilatura et limité à 6 000

@@ -24,7 +24,7 @@ la première comme traités, et vérifier que la seconde ne renvoie que les ajou
 **Acceptance Scenarios**:
 
 1. **Given** des flux contenant des articles récents, **When** la collecte s'exécute, **Then** tous les
-   articles non traités de la fenêtre sont transmis à l'évaluation, avec leur source et leur catégorie.
+   articles non traités de la fenêtre sont transmis à l'évaluation, avec leur source.
 2. **Given** un article déjà traité et encore présent dans son flux, **When** un run suivant le
    rencontre, **Then** il est ignoré.
 3. **Given** la même adresse d'article dans deux flux, **When** la collecte s'exécute, **Then**
@@ -104,7 +104,7 @@ runs, et vérifier l'état attribué à chacune.
 
 ### User Story 5 - Gérer la liste des sources (Priority: P2)
 
-Le mainteneur ajoute, retire ou reclasse une source en modifiant un seul fichier.
+Le mainteneur ajoute ou retire une source en modifiant un seul fichier.
 
 **Why this priority**: la qualité de la veille dépend d'ajustements réguliers des sources.
 
@@ -117,7 +117,7 @@ Le mainteneur ajoute, retire ou reclasse une source en modifiant un seul fichier
 2. **Given** une source retirée, **When** le run suivant s'exécute, **Then** elle n'est plus collectée et
    son suivi est supprimé.
 3. **Given** le fichier de sources, **When** il est importé dans un lecteur RSS standard, **Then** les
-   sources et leurs catégories sont reconnues.
+   sources sont reconnues.
 
 ### Edge Cases
 
@@ -140,7 +140,7 @@ Le mainteneur ajoute, retire ou reclasse une source en modifiant un seul fichier
 
 **Sources**
 
-- **FR-001**: Le système MUST lire les sources et leurs catégories dans un unique fichier, importable dans
+- **FR-001**: Le système MUST lire les sources dans un unique fichier, importable dans
   un lecteur RSS standard.
 - **FR-002**: Le système MUST poursuivre la collecte quand une source est inaccessible, en erreur ou
   illisible, et journaliser la cause.
@@ -182,8 +182,8 @@ Le mainteneur ajoute, retire ou reclasse une source en modifiant un seul fichier
 
 ### Key Entities
 
-- **Source** : nom, adresse, catégorie ; nombre d'erreurs consécutives, date du dernier article.
-- **Article** : identifiant stable, titre, adresse, résumé, date, source, catégorie.
+- **Source** : nom, adresse ; nombre d'erreurs consécutives, date du dernier article.
+- **Article** : identifiant stable, titre, adresse, résumé, date, source.
 - **Article traité** : identifiant d'un article arrivé à son état final, date de dernière apparition.
 - **Compteur d'échecs** : identifiant d'un article non abouti, nombre d'échecs, date de dernière apparition.
 
@@ -205,7 +205,7 @@ Le mainteneur ajoute, retire ou reclasse une source en modifiant un seul fichier
 - Relire 72 heures à chaque run n'ajoute aucun appel payant : les articles traités sont écartés avant.
 - Le plafond de 400 articles convient à un digest par jour : de juin à décembre 2026, `veille` est restée en
   dessous 77 % des jours de semaine et tous les week-ends.
-- La liste de départ reprend les 44 sources actives et les 7 catégories de `veille`.
+- La liste de départ reprend les 44 sources actives de `veille`, sans leurs catégories.
 - **Hors périmètre** : contenu complet des articles (lu après la notation, spec 002), sources sans RSS, filtre par mots-clés, conservation
   d'un article retiré de son flux.
 - **Dépendances** : la spec 003 définit quand un run est en échec.

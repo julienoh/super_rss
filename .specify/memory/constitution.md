@@ -100,4 +100,4 @@ d'information ou des migrations terminées. En cas de conflit, les principes I �
   pour une clarification.
 - Une dérogation MUST être écrite dans le plan concerné, avec sa justification et sa durée.
 
-**Version**: 1.0.0 | **Ratified**: en attente de validation | **Last Amended**: 2026-12-21
+**Version**: 1.0.0 | **Ratified**: 2026-12-21 | **Last Amended**: 2026-12-21

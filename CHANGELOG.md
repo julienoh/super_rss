@@ -5,6 +5,10 @@ Historique des changements du projet et des amendements de la
 
 ## Non publié
 
+### 2026-12-21 — Ratification de la constitution
+
+- Constitution 1.0.0 ratifiée par le propriétaire du dépôt, sans modification des principes.
+
 ### 2026-12-21 — Correction des specs avant les plans
 
 - **Plafond** : 200 articles par run partout ; un scénario de la spec 001 en annonçait 300.

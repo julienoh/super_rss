@@ -1,0 +1,204 @@
+# Feature Specification: Collecte des sources et reprise
+
+**Feature Branch**: `001-collecte-sources`
+
+**Created**: 2026-12-21
+
+**Status**: Draft
+
+**Input**: Collecter les articles nouveaux des flux suivis, reprendre automatiquement ceux qui n'ont pas
+abouti grâce à une fenêtre de 72 heures, plafonner le volume et surveiller l'état des sources.
+
+## User Scenarios & Testing *(mandatory)*
+
+### User Story 1 - Recevoir chaque nouveauté une seule fois (Priority: P1)
+
+Le lecteur suit plusieurs dizaines de sources sans les parcourir et ne revoit pas un article déjà
+traité.
+
+**Why this priority**: sans collecte fiable, aucune autre fonction n'a de matière.
+
+**Independent Test**: lancer deux collectes sur les mêmes flux de test, en considérant les articles de
+la première comme traités, et vérifier que la seconde ne renvoie que les ajouts.
+
+**Acceptance Scenarios**:
+
+1. **Given** des flux contenant des articles récents, **When** la collecte s'exécute, **Then** tous les
+   articles non traités de la fenêtre sont transmis à l'évaluation, avec leur source et leur catégorie.
+2. **Given** un article déjà traité et encore présent dans son flux, **When** un run suivant le
+   rencontre, **Then** il est ignoré.
+3. **Given** la même adresse d'article dans deux flux, **When** la collecte s'exécute, **Then**
+   l'article n'est transmis qu'une fois.
+
+---
+
+### User Story 2 - Retrouver les articles après un incident (Priority: P1)
+
+Après un échec ou un run manqué, les articles concernés reviennent d'eux-mêmes, sans intervention.
+
+**Why this priority**: un article marqué à tort comme traité disparaît sans laisser de trace.
+
+**Independent Test**: faire échouer l'évaluation de dix articles, relancer un run normal et vérifier que
+les dix sont de nouveau transmis.
+
+**Acceptance Scenarios**:
+
+1. **Given** un article dont l'évaluation ou la synthèse a échoué, **When** le run suivant s'exécute et
+   que l'article est encore dans son flux et dans la fenêtre, **Then** il est de nouveau transmis.
+2. **Given** une panne de 5 jours, **When** le service est rétabli, **Then** la collecte remonte jusqu'au
+   dernier run qui n'était pas en échec.
+3. **Given** un article dont le compteur d'échecs atteint 3, **When** le run se termine, **Then** l'article
+   est abandonné, journalisé et n'est plus transmis.
+4. **Given** un run en échec, **When** il se termine, **Then** la mémoire des articles traités et le début
+   de fenêtre sont inchangés.
+5. **Given** un seul article à évaluer, toujours refusé par le LLM, **When** trois runs de suite échouent à
+   cause de lui, **Then** il est abandonné et le run suivant n'est plus en échec à cause de lui.
+6. **Given** un service LLM en panne, ou un modèle qui répond mal à plus de 5 articles, **When** les runs
+   échouent, **Then** aucun compteur d'échecs n'augmente et aucun article n'est abandonné.
+
+---
+
+### User Story 3 - Contenir les pics de volume (Priority: P2)
+
+Un afflux d'articles ne gonfle pas la dépense et une source très active n'évince pas les autres.
+
+**Why this priority**: le nombre d'articles transmis détermine presque toute la dépense du projet.
+
+**Independent Test**: fournir 500 articles, dont 300 d'une même source, et vérifier les deux plafonds,
+l'ordre de priorité et la journalisation des reports.
+
+**Acceptance Scenarios**:
+
+1. **Given** 500 articles nouveaux répartis sur de nombreuses sources, **When** la collecte s'exécute,
+   **Then** les 200 plus récents sont transmis, dans la limite de 50 par source.
+2. **Given** des articles au-delà d'un plafond, **When** le run se termine sans échec, **Then** chacun
+   est journalisé comme reporté et n'est pas marqué comme traité.
+3. **Given** des articles reportés encore dans la fenêtre, **When** un run suivant a de la place,
+   **Then** ils sont transmis.
+
+---
+
+### User Story 4 - Savoir quelles sources ne fonctionnent plus (Priority: P2)
+
+Le mainteneur repère les sources à corriger ou à retirer, sans que leur défaut bloque les autres.
+
+**Why this priority**: une source en panne ressemble à une source sans actualité.
+
+**Independent Test**: simuler une source en erreur, une source muette et une source saine sur plusieurs
+runs, et vérifier l'état attribué à chacune.
+
+**Acceptance Scenarios**:
+
+1. **Given** une source inaccessible, trop lente ou illisible, **When** la collecte s'exécute, **Then**
+   les autres sources sont traitées et l'erreur est journalisée avec sa cause.
+2. **Given** une source en erreur pendant 5 runs consécutifs, **When** le cinquième se termine, **Then**
+   elle est signalée comme défaillante.
+3. **Given** une source sans erreur mais sans nouvel article depuis plus de 30 jours, **When** un run
+   s'exécute, **Then** elle est signalée comme muette.
+4. **Given** une source signalée, **When** elle fonctionne et publie de nouveau, **Then** elle n'est plus
+   signalée.
+
+---
+
+### User Story 5 - Gérer la liste des sources (Priority: P2)
+
+Le mainteneur ajoute, retire ou reclasse une source en modifiant un seul fichier.
+
+**Why this priority**: la qualité de la veille dépend d'ajustements réguliers des sources.
+
+**Independent Test**: ajouter puis retirer une source, et vérifier l'effet au run suivant.
+
+**Acceptance Scenarios**:
+
+1. **Given** une source ajoutée au fichier, **When** le run suivant s'exécute, **Then** elle est
+   collectée sans autre modification.
+2. **Given** une source retirée, **When** le run suivant s'exécute, **Then** elle n'est plus collectée et
+   son suivi est supprimé.
+3. **Given** le fichier de sources, **When** il est importé dans un lecteur RSS standard, **Then** les
+   sources et leurs catégories sont reconnues.
+
+### Edge Cases
+
+- **Premier run ou état illisible** : la fenêtre est de 72 heures ; un état illisible est journalisé
+  comme erreur, un état absent est simplement mentionné.
+- **Article sans date** : il est admis, mais passe après les articles datés.
+- **Article sans adresse** : il est identifié par son titre. Sans adresse ni titre, il est écarté et
+  journalisé.
+- **Article sans date qui reste des mois dans son flux** : il reste mémorisé tant qu'il y figure et n'est
+  donc pas retraité.
+- **Reprise après une longue panne avec plus de 200 articles** : les plus récents passent d'abord. Les
+  articles reportés de plus de 72 heures ne seront pas revus ; leur report journalisé en garde la trace.
+- **Flux imparfait mais lisible** : ses articles sont utilisés et la source n'est pas en erreur.
+- **Flux valide mais vide** : la source n'est pas en erreur ; elle peut devenir muette.
+- **Fichier de sources absent ou illisible** : le run est en échec.
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+**Sources**
+
+- **FR-001**: Le système MUST lire les sources et leurs catégories dans un unique fichier, importable dans
+  un lecteur RSS standard.
+- **FR-002**: Le système MUST poursuivre la collecte quand une source est inaccessible, en erreur ou
+  illisible, et journaliser la cause.
+- **FR-003**: Le système MUST limiter à 15 secondes l'attente de chaque source.
+
+**Fenêtre et mémoire**
+
+- **FR-004**: Le système MUST collecter les articles publiés depuis la plus ancienne de ces deux dates :
+  72 heures avant le run, ou le dernier run non en échec.
+- **FR-005**: Le système MUST écarter tout article déjà traité et ne transmettre qu'une fois un article
+  présent dans plusieurs flux ; la première source du fichier l'emporte.
+- **FR-006**: Le système MUST mémoriser un article traité pendant au moins 14 jours après sa dernière
+  apparition dans un flux.
+- **FR-007**: Le système MUST marquer un article comme traité seulement quand il est archivé, publié ou
+  écarté par le plafond de synthèse (spec 002, FR-011).
+- **FR-008**: Le système MUST compter, pour chaque article, les runs où son évaluation ou sa synthèse a
+  échoué. Au troisième, l'article est abandonné : il est journalisé et n'est plus transmis. Son compteur est
+  conservé aussi longtemps qu'un article traité (FR-006), et supprimé si l'article aboutit.
+- **FR-009**: Un run en échec MUST NOT modifier la mémoire des articles traités ni la date du dernier run
+  non en échec. Il n'augmente les compteurs de FR-008 que pour les échecs propres à un article (spec 002,
+  FR-017), et seulement si 5 articles au plus sont concernés ; au-delà, le défaut est attribué au service.
+
+**Plafonds**
+
+- **FR-010**: Le système MUST transmettre au plus 50 articles par source et 200 par run, du plus récent au
+  plus ancien, les articles sans date en dernier.
+- **FR-011**: Le système MUST journaliser individuellement chaque article reporté, avec son motif, sans le
+  marquer comme traité.
+
+**Santé des sources**
+
+- **FR-012**: Le système MUST signaler comme défaillante une source en erreur pendant 5 runs consécutifs.
+- **FR-013**: Le système MUST signaler comme muette une source sans erreur dont l'article le plus récent
+  date de plus de 30 jours. Si le flux n'est pas daté, la date du dernier article nouveau fait foi.
+- **FR-014**: Le système MUST tenir à jour cet état à chaque run, même en échec, et ne conserver par source
+  que le nombre d'erreurs consécutives et la date du dernier article.
+
+### Key Entities
+
+- **Source** : nom, adresse, catégorie ; nombre d'erreurs consécutives, date du dernier article.
+- **Article** : identifiant stable, titre, adresse, résumé, date, source, catégorie.
+- **Article traité** : identifiant d'un article arrivé à son état final, date de dernière apparition.
+- **Compteur d'échecs** : identifiant d'un article non abouti, nombre d'échecs, date de dernière apparition.
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-001**: Après une panne de 24 heures, 100 % des articles non traités encore présents dans leurs flux
+  sont transmis ou journalisés comme reportés dès le premier run réussi.
+- **SC-002**: Aucun article n'apparaît dans deux bulletins tant que son adresse ne change pas.
+- **SC-003**: Aucun run ne transmet plus de 200 articles, même avec dix fois le volume habituel.
+- **SC-004**: 100 % des sources en erreur lors d'un run figurent dans son journal.
+- **SC-005**: Ajouter ou retirer une source ne demande de modifier qu'un fichier.
+
+## Assumptions
+
+- Les flux gardent en général leurs articles plus longtemps que l'intervalle entre deux runs.
+- Relire 72 heures à chaque run n'ajoute aucun appel payant : les articles traités sont écartés avant.
+- La liste de départ reprend les 44 sources actives et les 7 catégories de `veille`.
+- **Hors périmètre** : contenu complet des articles, sources sans RSS, filtre par mots-clés, conservation
+  d'un article retiré de son flux.
+- **Dépendances** : la spec 003 définit quand un run est en échec.

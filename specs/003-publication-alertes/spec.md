@@ -1,0 +1,192 @@
+# Feature Specification: Publication du digest et alertes
+
+**Feature Branch**: `003-publication-alertes`
+
+**Created**: 2026-12-21
+
+**Status**: Draft
+
+**Input**: Publier un bulletin par run productif dans un flux RSS stable, donner à chaque run un résultat
+explicite et prévenir une seule fois par panne, dans le flux et par l'outil d'exécution.
+
+## User Scenarios & Testing *(mandatory)*
+
+### User Story 1 - Lire le digest dans son lecteur RSS (Priority: P1)
+
+Le lecteur reçoit un bulletin par run productif, organisé par catégorie, à une adresse qui ne change pas.
+
+**Why this priority**: c'est l'unique canal de lecture.
+
+**Independent Test**: publier un bulletin à partir de synthèses de test et l'ouvrir dans un lecteur RSS
+standard.
+
+**Acceptance Scenarios**:
+
+1. **Given** au moins une synthèse réussie, **When** le run se termine, **Then** un nouveau bulletin
+   apparaît, avec une section par catégorie et des liens cliquables.
+2. **Given** un run sans article retenu, **When** il se termine, **Then** le bulletin précédent reste en
+   place, inchangé.
+3. **Given** un titre d'article contenant des balises ou un lien non web, **When** le bulletin est publié,
+   **Then** les balises s'affichent comme du texte et le lien n'est pas actif.
+
+---
+
+### User Story 2 - Être prévenu d'une panne (Priority: P1)
+
+Le mainteneur apprend dès le premier run touché que la veille ne fonctionne plus, et pourquoi.
+
+**Why this priority**: une veille muette passe pour une actualité calme ; `veille` est restée 44 jours en
+panne sans alerte.
+
+**Independent Test**: simuler trois runs en échec puis un succès, et vérifier les alertes, le bulletin
+conservé et la fin de panne.
+
+**Acceptance Scenarios**:
+
+1. **Given** un run en échec, **When** il se termine, **Then** l'outil d'exécution l'affiche en échec et une
+   alerte apparaît dans le flux avec la cause et la date de début.
+2. **Given** une panne sur plusieurs runs, **When** le lecteur ouvre son flux, **Then** il n'y trouve qu'une
+   alerte, et le dernier bulletin reste lisible.
+3. **Given** une panne en cours, **When** un run n'est pas en échec, **Then** l'alerte quitte le flux et la
+   reprise est journalisée.
+
+---
+
+### User Story 3 - Distinguer une journée calme d'un problème (Priority: P1)
+
+Le mainteneur voit d'un coup d'œil si un run a publié, n'avait rien à publier ou a mal fonctionné.
+
+**Why this priority**: confondre « rien de pertinent » et « rien évalué » a masqué la panne de 2026.
+
+**Independent Test**: produire chacun des cinq résultats avec des bilans de run simulés.
+
+**Acceptance Scenarios**:
+
+1. **Given** des articles tous évalués et aucun retenu, **When** le run se termine, **Then** son résultat est
+   « rien de pertinent ».
+2. **Given** 2 évaluations en échec sur 50 et un bulletin publié, **When** le run se termine, **Then** son
+   résultat est « dégradé », avec le nombre d'échecs.
+3. **Given** 30 évaluations en échec sur 50, **When** le run se termine, **Then** son résultat est « échec »
+   et aucun bulletin n'est publié.
+4. **Given** toutes les sources en erreur, **When** le run se termine, **Then** son résultat est « échec »,
+   et non « rien de nouveau ».
+
+---
+
+### User Story 4 - Comprendre la sélection depuis le bulletin (Priority: P2)
+
+Le lecteur voit pourquoi chaque article a été retenu et peut repérer une notation discutable.
+
+**Why this priority**: c'est le moyen le plus direct d'améliorer les critères.
+
+**Independent Test**: publier une catégorie de cinq articles et vérifier que l'annexe les liste tous.
+
+**Acceptance Scenarios**:
+
+1. **Given** une catégorie publiée, **When** le lecteur atteint la fin de la section, **Then** il voit pour
+   chaque article fourni son score, son titre lié, sa source et la raison du score.
+2. **Given** une synthèse qui omet un article, **When** le bulletin est publié, **Then** cet article figure
+   tout de même dans l'annexe.
+
+---
+
+### User Story 5 - Repérer les anomalies sans ouvrir les journaux (Priority: P3)
+
+Le pied du bulletin signale ce qui demande une action.
+
+**Why this priority**: le mainteneur lit le digest tous les jours, pas les journaux.
+
+**Independent Test**: publier un bulletin avec une source défaillante et un échec partiel, puis un autre
+sans anomalie.
+
+**Acceptance Scenarios**:
+
+1. **Given** des sources défaillantes ou muettes, **When** un bulletin est publié, **Then** son pied les
+   liste avec leur état.
+2. **Given** un run dégradé, **When** le bulletin est publié, **Then** son pied indique les échecs et le
+   nombre d'articles reportés.
+3. **Given** un run sans anomalie, **When** le bulletin est publié, **Then** il n'a pas de pied.
+
+### Edge Cases
+
+- **Aucun bulletin encore publié** : le flux reste valide et peut ne contenir qu'une alerte.
+- **Cause qui change pendant une panne** : l'alerte reste unique ; elle garde la cause initiale en titre et
+  ajoute la dernière cause.
+- **Enregistrement du bulletin ou de l'état impossible** : le run est en échec et le flux en ligne reste
+  inchangé. L'alerte y manque donc, mais l'échec reste visible dans l'outil d'exécution.
+- **Très peu d'articles** : un seul échec sur une seule évaluation dépasse la moitié et ouvre une panne ;
+  elle se ferme au premier run non en échec. Si l'échec est propre à l'article, celui-ci est abandonné au
+  troisième run (spec 001, FR-008) et ne prolonge plus la panne.
+- **Erreur imprévue** : le run est en échec avec la cause « erreur interne ».
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+**Bulletin**
+
+- **FR-001**: Le système MUST publier au plus un bulletin par run, dans un flux RSS valide, à une adresse
+  stable et avec un identifiant propre.
+- **FR-002**: Le flux MUST contenir le dernier bulletin et, pendant une panne, l'alerte placée en premier.
+- **FR-003**: Le système MUST conserver le dernier bulletin tel quel tant qu'un nouveau n'est pas publié.
+- **FR-004**: Le système MUST neutraliser tout texte issu d'un flux ou d'un LLM et ne rendre actifs que des
+  liens web.
+- **FR-005**: Le système MUST ajouter à chaque section une annexe listant tous les articles fournis à la
+  synthèse, par score décroissant, avec titre lié, source et raison. Elle MUST NOT dépendre du texte
+  produit par le LLM.
+- **FR-006**: Le système MUST ajouter un pied au bulletin seulement si des sources sont à vérifier ou si le
+  run est dégradé.
+
+**Résultat du run**
+
+- **FR-007**: Le système MUST attribuer à chaque run le premier résultat applicable de cette liste :
+
+| Ordre | Résultat | Condition |
+|---|---|---|
+| 1 | Échec | Une condition de FR-008 est remplie |
+| 2 | Rien de nouveau | Aucun article à évaluer |
+| 3 | Rien de pertinent | Aucun article retenu |
+| 4 | Dégradé | Bulletin publié, avec au moins un échec d'évaluation ou de synthèse, même partiel, ou un report faute de temps |
+| 5 | Publié | Bulletin publié sans échec |
+
+- **FR-008**: Un run MUST être en échec si les appels LLM ont été arrêtés (spec 002, FR-013), si plus de la
+  moitié des évaluations ont échoué, si aucun des articles à évaluer n'a pu l'être, si toutes les
+  synthèses ont échoué, si toutes les sources sont en erreur, si le bulletin ou l'état ne peut être
+  enregistré, ou en cas d'erreur imprévue.
+- **FR-009**: Un run en échec MUST NOT publier de bulletin.
+- **FR-010**: Le résultat « rien de pertinent » MUST mentionner les éventuels échecs d'évaluation et reports
+  faute de temps.
+
+**Alerte**
+
+- **FR-011**: Un run en échec MUST apparaître comme tel dans l'outil d'exécution, qui en notifie le
+  mainteneur.
+- **FR-012**: Le système MUST publier une seule alerte par panne, c'est-à-dire par suite ininterrompue de
+  runs en échec, avec un identifiant fixe.
+- **FR-013**: L'alerte MUST indiquer la cause, la date de début, le nombre de runs en échec, l'action
+  attendue et un lien vers la dernière exécution.
+- **FR-014**: Le système MUST retirer l'alerte au premier run non en échec et journaliser la reprise.
+
+### Key Entities
+
+- **Bulletin** : identifiant, date, titre, sections par catégorie, annexes, pied éventuel.
+- **Résultat de run** : l'une des cinq valeurs, avec une cause pour « dégradé » et « échec ».
+- **Panne** : date de début, cause initiale, dernière cause, nombre de runs en échec.
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-001**: Une panne complète du service LLM est signalée dès le premier run touché.
+- **SC-002**: Une panne, quelle que soit sa durée, produit exactement une alerte dans le lecteur RSS.
+- **SC-003**: Le mainteneur identifie la cause d'un échec en moins de 2 minutes.
+- **SC-004**: 100 % des articles fournis à une synthèse publiée figurent dans le bulletin.
+- **SC-005**: Le flux est accepté sans erreur par un validateur RSS, avec ou sans alerte.
+
+## Assumptions
+
+- Un seul lecteur, qui est aussi le mainteneur ; le flux est néanmoins public.
+- Comme dans `veille`, le flux ne contient que le dernier bulletin. Choix du propriétaire (2026-12-21) : son
+  lecteur RSS s'actualise plusieurs fois par jour, donc entre deux publications.
+- **Hors périmètre** : envoi par courriel, page web du digest, archives, personnalisation par lecteur.
+- **Dépendances** : spec 001 pour l'état des sources, spec 002 pour les synthèses et les échecs.

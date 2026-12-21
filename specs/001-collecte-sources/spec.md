@@ -29,6 +29,8 @@ la première comme traités, et vérifier que la seconde ne renvoie que les ajou
    rencontre, **Then** il est ignoré.
 3. **Given** la même adresse d'article dans deux flux, **When** la collecte s'exécute, **Then**
    l'article n'est transmis qu'une fois.
+4. **Given** des sources qui répondent dans un ordre variable, **When** la collecte est répétée sur les mêmes
+   contenus, **Then** les articles transmis, leur source et leur ordre sont identiques.
 
 ---
 
@@ -64,13 +66,13 @@ Un afflux d'articles ne gonfle pas la dépense et une source très active n'évi
 
 **Why this priority**: le nombre d'articles transmis détermine presque toute la dépense du projet.
 
-**Independent Test**: fournir 500 articles, dont 300 d'une même source, et vérifier les deux plafonds,
+**Independent Test**: fournir 800 articles, dont 300 d'une même source, et vérifier les deux plafonds,
 l'ordre de priorité et la journalisation des reports.
 
 **Acceptance Scenarios**:
 
 1. **Given** 500 articles nouveaux répartis sur de nombreuses sources, **When** la collecte s'exécute,
-   **Then** les 200 plus récents sont transmis, dans la limite de 50 par source.
+   **Then** les 400 plus récents sont transmis, dans la limite de 50 par source.
 2. **Given** des articles au-delà d'un plafond, **When** le run se termine sans échec, **Then** chacun
    est journalisé comme reporté et n'est pas marqué comme traité.
 3. **Given** des articles reportés encore dans la fenêtre, **When** un run suivant a de la place,
@@ -126,7 +128,7 @@ Le mainteneur ajoute, retire ou reclasse une source en modifiant un seul fichier
   journalisé.
 - **Article sans date qui reste des mois dans son flux** : il reste mémorisé tant qu'il y figure et n'est
   donc pas retraité.
-- **Reprise après une longue panne avec plus de 200 articles** : les plus récents passent d'abord. Les
+- **Reprise après une longue panne avec plus de 400 articles** : les plus récents passent d'abord. Les
   articles reportés de plus de 72 heures ne seront pas revus ; leur report journalisé en garde la trace.
 - **Flux imparfait mais lisible** : ses articles sont utilisés et la source n'est pas en erreur.
 - **Flux valide mais vide** : la source n'est pas en erreur ; elle peut devenir muette.
@@ -143,6 +145,8 @@ Le mainteneur ajoute, retire ou reclasse une source en modifiant un seul fichier
 - **FR-002**: Le système MUST poursuivre la collecte quand une source est inaccessible, en erreur ou
   illisible, et journaliser la cause.
 - **FR-003**: Le système MUST limiter à 15 secondes l'attente de chaque source.
+- **FR-015**: Le système MUST interroger plusieurs sources en même temps, 10 au plus. Le résultat de la
+  collecte MUST NOT dépendre de l'ordre des réponses.
 
 **Fenêtre et mémoire**
 
@@ -163,7 +167,7 @@ Le mainteneur ajoute, retire ou reclasse une source en modifiant un seul fichier
 
 **Plafonds**
 
-- **FR-010**: Le système MUST transmettre au plus 50 articles par source et 200 par run, du plus récent au
+- **FR-010**: Le système MUST transmettre au plus 50 articles par source et 400 par run, du plus récent au
   plus ancien, les articles sans date en dernier.
 - **FR-011**: Le système MUST journaliser individuellement chaque article reporté, avec son motif, sans le
   marquer comme traité.
@@ -190,15 +194,18 @@ Le mainteneur ajoute, retire ou reclasse une source en modifiant un seul fichier
 - **SC-001**: Après une panne de 24 heures, 100 % des articles non traités encore présents dans leurs flux
   sont transmis ou journalisés comme reportés dès le premier run réussi.
 - **SC-002**: Aucun article n'apparaît dans deux bulletins tant que son adresse ne change pas.
-- **SC-003**: Aucun run ne transmet plus de 200 articles, même avec dix fois le volume habituel.
+- **SC-003**: Aucun run ne transmet plus de 400 articles, même avec dix fois le volume habituel.
 - **SC-004**: 100 % des sources en erreur lors d'un run figurent dans son journal.
 - **SC-005**: Ajouter ou retirer une source ne demande de modifier qu'un fichier.
+- **SC-006**: Avec 44 sources, la collecte dure moins de 90 secondes, même si aucune ne répond.
 
 ## Assumptions
 
 - Les flux gardent en général leurs articles plus longtemps que l'intervalle entre deux runs.
 - Relire 72 heures à chaque run n'ajoute aucun appel payant : les articles traités sont écartés avant.
+- Le plafond de 400 articles convient à un digest par jour : de juin à décembre 2026, `veille` est restée en
+  dessous 77 % des jours de semaine et tous les week-ends.
 - La liste de départ reprend les 44 sources actives et les 7 catégories de `veille`.
-- **Hors périmètre** : contenu complet des articles, sources sans RSS, filtre par mots-clés, conservation
+- **Hors périmètre** : contenu complet des articles (lu après la notation, spec 002), sources sans RSS, filtre par mots-clés, conservation
   d'un article retiré de son flux.
 - **Dépendances** : la spec 003 définit quand un run est en échec.

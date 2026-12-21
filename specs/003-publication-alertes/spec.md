@@ -28,6 +28,9 @@ standard.
    place, inchangé.
 3. **Given** un titre d'article contenant des balises ou un lien non web, **When** le bulletin est publié,
    **Then** les balises s'affichent comme du texte et le lien n'est pas actif.
+4. **Given** une entrée du bulletin, **When** elle s'affiche, **Then** elle commence au bord gauche du texte,
+   sans puce ni retrait, par une ligne « 5/5 - Anthropic publie Rattle », et la synthèse commence à la ligne
+   suivante.
 
 ---
 
@@ -73,20 +76,30 @@ Le mainteneur voit d'un coup d'œil si un run a publié, n'avait rien à publier
 
 ---
 
-### User Story 4 - Comprendre la sélection depuis le bulletin (Priority: P2)
+### User Story 4 - Repérer l'essentiel d'un coup d'œil (Priority: P2)
 
-Le lecteur voit pourquoi chaque article a été retenu et peut repérer une notation discutable.
+Le lecteur voit la note de chaque entrée avant son titre et commence par les plus importantes. Le bulletin
+n'explique pas les notes.
 
-**Why this priority**: c'est le moyen le plus direct d'améliorer les critères.
+**Why this priority**: le lecteur veut aller vite et gagner de la place à l'écran ; les explications occupent une
+grande part du bulletin de `veille`.
 
-**Independent Test**: publier une catégorie de cinq articles et vérifier que l'annexe les liste tous.
+**Independent Test**: publier une catégorie de cinq articles, dont un absent de la synthèse, et vérifier les
+notes, l'ordre, la présence des cinq articles et l'absence de toute raison.
 
 **Acceptance Scenarios**:
 
-1. **Given** une catégorie publiée, **When** le lecteur atteint la fin de la section, **Then** il voit pour
-   chaque article fourni son score, son titre lié, sa source et la raison du score.
+1. **Given** une catégorie publiée, **When** le lecteur la parcourt, **Then** les entrées sont classées par note
+   décroissante et aucune raison de score n'apparaît.
 2. **Given** une synthèse qui omet un article, **When** le bulletin est publié, **Then** cet article figure
-   tout de même dans l'annexe.
+   tout de même dans la section, avec sa note, son titre et sa source.
+3. **Given** une entrée qui regroupe trois articles notés 3, 4 et 5, **When** elle est publiée, **Then** elle
+   porte la note 5/5 et son titre se termine par « (3) ».
+4. **Given** une entrée qui ne cite qu'un article, **When** elle est publiée, **Then** son titre ne porte aucun
+   nombre.
+5. **Given** une entrée qui cite un article de ZDNet France noté 4 et un de Next.ink noté 5, **When** elle est
+   publiée, **Then** le lecteur voit « 5/5 Next.ink · 4/5 ZDNet France », sans adresse, et chaque nom ouvre
+   l'article correspondant.
 
 ---
 
@@ -117,6 +130,10 @@ sans anomalie.
 - **Très peu d'articles** : un seul échec sur une seule évaluation dépasse la moitié et ouvre une panne ;
   elle se ferme au premier run non en échec. Si l'échec est propre à l'article, celui-ci est abandonné au
   troisième run (spec 001, FR-008) et ne prolonge plus la panne.
+- **Entrée de synthèse sans lien vers un article fourni** : sa note est inconnue ; elle n'est pas publiée et
+  l'anomalie est journalisée. Ses articles sont ajoutés comme tout article omis.
+- **Article cité dans deux entrées** : il compte dans la note et le nombre d'articles de chacune.
+- **Article cité deux fois dans une entrée** : il compte pour un.
 - **Erreur imprévue** : le run est en échec avec la cause « erreur interne ».
 
 ## Requirements *(mandatory)*
@@ -131,9 +148,23 @@ sans anomalie.
 - **FR-003**: Le système MUST conserver le dernier bulletin tel quel tant qu'un nouveau n'est pas publié.
 - **FR-004**: Le système MUST neutraliser tout texte issu d'un flux ou d'un LLM et ne rendre actifs que des
   liens web.
-- **FR-005**: Le système MUST ajouter à chaque section une annexe listant tous les articles fournis à la
-  synthèse, par score décroissant, avec titre lié, source et raison. Elle MUST NOT dépendre du texte
-  produit par le LLM.
+- **FR-005**: Chaque entrée MUST commencer par une ligne « note/5 - titre », suivie d'un retour à la ligne, de
+  la synthèse et des liens vers les sources. Les entrées MUST être classées par note décroissante.
+- **FR-020**: Chaque lien MUST s'afficher sous le nom de sa source, cliquable. L'adresse de l'article MUST NOT
+  apparaître dans le texte.
+- **FR-021**: Dans une entrée qui cite plusieurs articles, la note de chaque article MUST précéder le nom de sa
+  source, par note décroissante : « 5/5 Next.ink · 4/5 ZDNet France ». Une entrée qui ne cite qu'un article
+  n'affiche sa note que devant le titre.
+- **FR-015**: Les entrées MUST s'afficher sans puce, tabulation ni retrait.
+- **FR-016**: La note d'une entrée MUST être la plus élevée des articles qu'elle cite. Elle MUST venir de
+  l'évaluation, jamais du texte de la synthèse.
+- **FR-019**: Le titre d'une entrée qui cite plusieurs articles MUST se terminer par leur nombre entre
+  parenthèses, par exemple « 5/5 - Anthropic publie Rattle (5) ». Ce nombre MUST être compté par le système,
+  jamais repris du texte de la synthèse.
+- **FR-017**: Tout article fourni à la synthèse mais absent de son texte MUST être ajouté à la section, avec sa
+  note, son titre et le lien vers sa source.
+- **FR-018**: Le bulletin MUST NOT contenir la raison des scores ni d'annexe de notation. La raison reste
+  disponible dans le détail du run (spec 004, FR-008).
 - **FR-006**: Le système MUST ajouter un pied au bulletin seulement si des sources sont à vérifier ou si le
   run est dégradé.
 
@@ -169,7 +200,8 @@ sans anomalie.
 
 ### Key Entities
 
-- **Bulletin** : identifiant, date, titre, sections par catégorie, annexes, pied éventuel.
+- **Bulletin** : identifiant, date, titre, sections par catégorie, pied éventuel.
+- **Entrée** : note, titre, nombre d'articles, synthèse éventuelle, liens vers les articles cités.
 - **Résultat de run** : l'une des cinq valeurs, avec une cause pour « dégradé » et « échec ».
 - **Panne** : date de début, cause initiale, dernière cause, nombre de runs en échec.
 
@@ -181,6 +213,7 @@ sans anomalie.
 - **SC-002**: Une panne, quelle que soit sa durée, produit exactement une alerte dans le lecteur RSS.
 - **SC-003**: Le mainteneur identifie la cause d'un échec en moins de 2 minutes.
 - **SC-004**: 100 % des articles fournis à une synthèse publiée figurent dans le bulletin.
+- **SC-006**: 100 % des entrées affichent leur note avant le titre, et aucune n'est en retrait.
 - **SC-005**: Le flux est accepté sans erreur par un validateur RSS, avec ou sans alerte.
 
 ## Assumptions
@@ -188,5 +221,6 @@ sans anomalie.
 - Un seul lecteur, qui est aussi le mainteneur ; le flux est néanmoins public.
 - Comme dans `veille`, le flux ne contient que le dernier bulletin. Choix du propriétaire (2026-12-21) : son
   lecteur RSS s'actualise plusieurs fois par jour, donc entre deux publications.
+- Le système supprime ses propres retraits ; la marge ajoutée par le lecteur RSS ne dépend pas de lui.
 - **Hors périmètre** : envoi par courriel, page web du digest, archives, personnalisation par lecteur.
 - **Dépendances** : spec 001 pour l'état des sources, spec 002 pour les synthèses et les échecs.

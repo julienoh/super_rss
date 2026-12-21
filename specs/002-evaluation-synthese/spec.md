@@ -48,7 +48,11 @@ vérifier que la synthèse contient trois entrées et que la première cite ses 
    **Then** ils forment une seule entrée qui cite chaque source.
 3. **Given** 30 articles retenus dans une catégorie, **When** la synthèse est produite, **Then** elle porte
    sur les 20 meilleurs scores et les 10 autres sont journalisés.
-4. **Given** la synthèse d'une catégorie en échec, **When** le run se poursuit, **Then** les autres
+4. **Given** un article retenu dont la page est lisible, **When** la synthèse est produite, **Then** elle
+   s'appuie sur le texte de la page, sans menus ni publicités, et non sur le seul résumé du flux.
+5. **Given** un article retenu dont la page est bloquée, trop lente ou sans texte, **When** la synthèse est
+   produite, **Then** elle s'appuie sur le résumé du flux et le repli est journalisé avec sa cause.
+6. **Given** la synthèse d'une catégorie en échec, **When** le run se poursuit, **Then** les autres
    catégories sont synthétisées.
 
 ---
@@ -63,12 +67,12 @@ Le mainteneur connaît d'avance le nombre maximal d'appels payants d'un run, mê
 
 **Acceptance Scenarios**:
 
-1. **Given** des crédits épuisés ou une clé refusée, **When** le premier refus est reçu, **Then** les
-   appels cessent et la cause est transmise au résultat du run.
+1. **Given** des crédits épuisés ou une clé refusée, **When** le premier refus est reçu, **Then** aucun
+   nouvel appel ne commence et la cause est transmise au résultat du run.
 2. **Given** une erreur passagère, **When** un appel échoue, **Then** il est retenté au plus 2 fois, et au
    plus 20 nouvelles tentatives ont lieu sur tout le run.
 3. **Given** un run au plafond d'articles, **When** il se termine, **Then** le nombre d'appels ne dépasse
-   pas 200, plus un par catégorie, plus 20 nouvelles tentatives.
+   pas 400, plus un par catégorie, plus 20 nouvelles tentatives.
 4. **Given** un service lent, **When** le run dure depuis 20 minutes, **Then** les articles non évalués sont
    reportés et les articles déjà retenus sont synthétisés.
 
@@ -109,18 +113,22 @@ simuler une synthèse avec un lien inconnu, et vérifier la demande envoyée et 
    est délimité comme une donnée et ne peut pas fermer cette délimitation.
 2. **Given** une synthèse contenant un lien absent des articles fournis, **When** elle est contrôlée,
    **Then** le lien est retiré et son texte conservé.
+3. **Given** un article dont l'adresse mène, directement ou par redirection, à une machine locale ou à un réseau
+   privé, **When** sa page doit être lue, **Then** elle n'est pas ouverte et le résumé du flux est utilisé.
 
 ### Edge Cases
 
 - **Thème inconnu ou absent** : l'article reçoit le thème « autre » ; l'évaluation reste valide.
 - **Article sans résumé** : il est évalué sur son titre et sa source.
+- **Page réservée aux abonnés** : le texte visible est utilisé, même partiel.
+- **Page illisible et article sans résumé** : l'article est transmis à la synthèse avec son seul titre.
 - **Réponse vide** : elle compte comme un échec, sans nouvelle tentative pendant ce run.
 - **Contenu refusé par la modération** : seul l'article concerné est en échec ; les appels continuent.
 - **Modèle inconnu ou configuration invalide** : même traitement que des crédits épuisés.
 - **Synthèse coupée par la limite de taille** : elle est publiée et signalée comme échec partiel ;
-  l'annexe des scores (spec 003) liste tous les articles de la catégorie.
-- **Regroupement imparfait** : un doublon peut subsister ; aucun article ne disparaît, car tous figurent
-  dans l'annexe des scores.
+  les articles manquants sont ajoutés à la section (spec 003, FR-017).
+- **Regroupement imparfait** : un doublon peut subsister ; aucun article ne disparaît, car ceux que la synthèse
+  omet sont ajoutés à la section (spec 003, FR-017).
 - **Aucun article retenu** : aucune synthèse n'est demandée.
 - **Même événement dans deux catégories** : il apparaît dans chacune.
 
@@ -153,6 +161,17 @@ simuler une synthèse avec un lien inconnu, et vérifier la demande envoyée et 
 - **FR-011**: Le système MUST limiter chaque synthèse à 20 articles, par score décroissant puis du plus
   récent au plus ancien. Les autres sont écartés, journalisés et considérés comme traités.
 
+**Lecture des pages**
+
+- **FR-020**: Le système MUST lire la page de chaque article fourni à une synthèse, et seulement de ceux-là, en
+  extraire le texte principal et le limiter à 6 000 caractères. La notation, elle, se fonde sur le flux.
+- **FR-021**: Si la page ne peut être lue, ou si son texte est plus court que le résumé du flux, le système MUST
+  utiliser ce résumé et journaliser la cause. Ce repli n'est pas un échec de l'article ni du run.
+- **FR-022**: Le système MUST lire 10 pages au plus en même temps, limiter chacune à 15 secondes et 3 Mo, et n'en
+  commencer aucune plus de 22 minutes après le début du run.
+- **FR-023**: Le système MUST ouvrir uniquement des adresses web publiques, redirections comprises.
+- **FR-024**: Le texte des pages MUST NOT être enregistré dans l'état ou les journaux, ni publié dans le flux.
+
 **Dépense et erreurs**
 
 - **FR-012**: Le système MUST borner la taille de chaque réponse et limiter l'attente à 60 secondes par appel.
@@ -160,6 +179,8 @@ simuler une synthèse avec un lien inconnu, et vérifier la demande envoyée et 
   clé refusée, modèle inconnu, configuration invalide. Le refus d'un contenu n'en fait pas partie.
 - **FR-014**: Le système MUST retenter une erreur passagère au plus 2 fois par appel et 20 fois par run, et
   être seul à décider des nouvelles tentatives.
+- **FR-019**: Le système MUST mener plusieurs évaluations en même temps, 10 au plus. Les limites de FR-013,
+  FR-014 et FR-018 valent pour l'ensemble des appels du run ; les appels déjà en cours peuvent se terminer.
 - **FR-017**: Le système MUST distinguer les échecs propres à un article (réponse illisible, vide ou au score
   invalide, contenu ou demande refusés) de ceux du service (délai, réseau, limite de débit, indisponibilité). Une
   synthèse vide ou refusée est un échec propre à chacun des articles fournis.
@@ -172,12 +193,13 @@ simuler une synthèse avec un lien inconnu, et vérifier la demande envoyée et 
 
 - **FR-015**: Le système MUST permettre de choisir le modèle de filtrage et celui de synthèse par la seule
   configuration.
-- **FR-016**: Le système MUST transmettre les contenus de flux comme des données délimitées, avec la consigne
+- **FR-016**: Le système MUST transmettre les contenus de flux et de pages comme des données délimitées, avec la consigne
   d'ignorer toute instruction qu'ils contiennent.
 
 ### Key Entities
 
 - **Évaluation** : score, thèmes et raison attachés à un article.
+- **Contenu d'article** : texte de la page ou, à défaut, résumé du flux ; n'existe que pendant le run.
 - **Synthèse** : texte d'une catégorie, articles fournis, indicateur d'échec partiel.
 - **Rôle LLM** : filtrage ou synthèse, associé à un modèle par la configuration.
 
@@ -185,11 +207,12 @@ simuler une synthèse avec un lien inconnu, et vérifier la demande envoyée et 
 
 ### Measurable Outcomes
 
-- **SC-001**: Avec 7 catégories, aucun run ne dépasse 227 appels, quels que soient le volume et les erreurs.
-- **SC-002**: En cas de crédits épuisés, un seul appel est refusé avant l'arrêt.
+- **SC-001**: Avec 7 catégories, aucun run ne dépasse 427 appels, quels que soient le volume et les erreurs.
+- **SC-002**: En cas de crédits épuisés, au plus 10 appels sont refusés avant l'arrêt.
 - **SC-003**: 100 % des réponses invalides sont comptées comme échecs et aucune comme rejet.
-- **SC-004**: Sur 10 bulletins relus pendant l'essai, au moins 90 % des événements couverts par plusieurs
+- **SC-004**: Sur l'ensemble des bulletins de l'essai, au moins 90 % des événements couverts par plusieurs
   articles d'une même catégorie n'y ont qu'une entrée.
+- **SC-006**: Pendant l'essai, au moins 80 % des articles synthétisés le sont à partir de leur page.
 - **SC-005**: Aucun lien publié dans une synthèse n'est absent des articles fournis.
 
 ## Assumptions
@@ -200,6 +223,9 @@ simuler une synthèse avec un lien inconnu, et vérifier la demande envoyée et 
 - Réévaluer un article après l'échec de sa synthèse coûte un appel de filtrage, jugé négligeable.
 - Si SC-004 n'est pas atteint, on ajuste d'abord la consigne de synthèse ; une étape de dédoublonnage
   distincte demanderait un amendement de cette spec.
-- **Hors périmètre** : regroupement entre catégories, mémoire des sujets, apprentissage des préférences,
-  évaluations en parallèle ou par lots.
+- L'extraction du texte utilise trafilatura (choix du propriétaire, 2026-12-21). Lors d'un test sur le digest de
+  `veille` du même jour, 43 pages sur 46 ont été ouvertes et toutes ont donné un texte exploitable, environ 40
+  fois plus court que la page.
+- **Hors périmètre** : pages exigeant une connexion ou un navigateur, regroupement entre catégories, mémoire des sujets, apprentissage des préférences,
+  évaluations par lots.
 - **Dépendances** : la spec 001 fournit les articles ; la spec 003 publie et fixe le résultat du run.

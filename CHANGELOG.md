@@ -5,6 +5,74 @@ Historique des changements du projet et des amendements de la
 
 ## Non publié
 
+### 2026-12-22 — Relecture croisée des specs
+
+- **Synthèse refusée ou inexploitable** : les sujets paraissent sans texte, même s'il n'y a qu'un lot. Seule une panne du
+  service pour toutes les synthèses met le run en échec. Le compteur d'échecs ne concerne plus que la notation (specs 001
+  à 003).
+- **Fiche manquante** : remplacée par le résumé du flux, jamais par le texte de la page (spec 002).
+- **Fichier de sources illisible** : ajouté aux causes d'échec. Tout run dont les tests ont réussi produit un journal
+  (specs 003 et 004).
+- **Précisions** : article nouveau dans un seul bulletin, horaire du digest, limite de texte réglable, journal enregistré
+  avec le flux, essai des articles piégés exigé avant la bascule.
+
+### 2026-12-22 — Journal de chaque run
+
+- **Journal** : une page par run, lisible sur téléphone et accessible à la fin du bulletin : points à vérifier, articles
+  par note, modèles, tokens envoyés, lus dans le cache et reçus, prix facturé de chaque appel, textes coupés avec la
+  limite appliquée (spec 004, FR-008). Elle
+  remplace le détail de run et le journal des erreurs séparé.
+- **Nom du journal** : date, heure et prix total du run, par exemple « 2026-12-22_11h47_0.031-USD » (spec 004, FR-021).
+- **Liste des runs** : une ligne par run sur 30 jours, avec le coût cumulé, ouverte par le lien « Tous les journaux » à la
+  fin du bulletin (specs 003 et 004).
+
+### 2026-12-22 — Ordre du bulletin
+
+- **Classement** : par jour, du plus récent au plus ancien, puis par note, puis par nombre d'articles, au lieu de la note
+  d'abord (spec 003, FR-022). Le plafond de 140 articles continue de garder les sujets les mieux notés (spec 002).
+
+### 2026-12-22 — Pages lues avant la notation
+
+- **Lecture des pages** : placée avant la notation, qui se fonde désormais sur le texte complet de l'article et non sur
+  le résumé du flux, souvent réduit à deux phrases (spec 002, FR-020 et FR-022).
+- **Fiches** : la notation d'un article retenu produit aussi une fiche de ses faits, sans appel supplémentaire. Le
+  regroupement et la synthèse travaillent sur ces fiches, ce qui réduit le texte envoyé au modèle le plus cher (FR-033).
+- **Dépense** : consignes identiques placées avant l'article, pour le tarif réduit des contenus répétés, et raisonnement
+  du modèle désactivé pour la notation (FR-034). Le détail du run indique les tokens facturés par rôle (spec 004).
+- **Contrôle préalable** : la clé et les trois modèles sont vérifiés avant le premier appel payant (FR-035).
+
+### 2026-12-22 — Injection de prompt et extraction des pages
+
+- **Injection de prompt** : aucun outil donné au LLM, caractères invisibles retirés avant chaque appel, et essai avec des
+  articles piégés sur les modèles réels, à refaire à chaque changement de modèle (spec 002, FR-030 à FR-032).
+- **Extraction** : texte en Markdown, tableaux compris, d'après un essai sur 80 pages. Un texte qui n'est probablement
+  pas celui de l'article est remplacé par le résumé du flux (spec 002, FR-021).
+
+### 2026-12-22 — Constitution 1.0.1
+
+- **Principe II** : le rôle « regroupement » rejoint le filtrage et la synthèse, pour que son modèle puisse être choisi
+  et essayé séparément (spec 002, FR-015). Le principe est inchangé. Validé par le propriétaire.
+
+### 2026-12-22 — Clarification de l'évaluation et de la synthèse
+
+- **Suivi des événements** : un événement déjà publié depuis 14 jours réapparaît quand un nouvel article le concerne,
+  avec un nombre étoilé, « (3*) ». La synthèse met en avant ce qui est nouveau, et une ligne « Déjà paru » donne les
+  liens anciens. La note est recalculée d'après les nouveaux articles (specs 002 et 003).
+- **Seuil** : seuls les articles notés 4 ou 5 sont retenus, au lieu de 3 et plus.
+- **Synthèse en échec** : les sujets paraissent le jour même, sans texte, au lieu d'attendre le run suivant.
+- **Thèmes** : supprimés de l'évaluation, qui ne demande plus que la note et sa raison.
+- **Modèle de regroupement** : réglable séparément, pour comparer plusieurs modèles ; au départ, le même que pour la
+  notation. Le détail du run montre les groupes obtenus (specs 002 et 004).
+
+### 2026-12-22 — Clarification de la collecte
+
+- **Reprise par source** : chaque source reprend à sa dernière lecture réussie si elle date de plus de 72 heures ;
+  la panne d'une seule source ne fait plus perdre d'articles (spec 001).
+- **Sources** : les deux flux arXiv sont retirés de la liste de départ, qui en compte 42. Ils publient environ
+  1 500 articles par jour à la même heure, donc impossibles à trier par date.
+- **Source défaillante** : signalée après 3 jours sans lecture réussie, au lieu de 5 runs en erreur, et
+  immédiatement si elle n'a jamais pu être lue. Le compteur d'erreurs par source disparaît.
+
 ### 2026-12-21 — Suppression des catégories
 
 - **Bulletin** : une seule liste de titres repliés, classée par note puis par nombre d'articles ; un clic affiche la

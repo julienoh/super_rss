@@ -6,8 +6,19 @@
 
 **Status**: Draft
 
-**Input**: Noter chaque article de 1 à 5, garder les scores de 3 et plus, regrouper les articles d'un même
+**Input**: Noter chaque article de 1 à 5, garder les scores de 4 et plus, regrouper les articles d'un même
 événement, puis rédiger une synthèse par sujet, avec une dépense bornée.
+
+## Clarifications
+
+### Session 2026-12-22
+
+- Q: Quand un événement déjà publié est repris par une autre source, doit-il réapparaître dans le nouveau bulletin ? → A: Oui. Il est rapproché des sujets publiés depuis 14 jours et signalé par « (3*) » : 3 articles au total, anciens compris, l'étoile indiquant au moins un article ancien. La synthèse met en avant les éléments nouveaux.
+- Q: Qu'est-ce qui classe les sujets en premier, la note ou le nombre d'articles ? → A: La note, puis le nombre d'articles à note égale ; précisé ensuite par le propriétaire : le jour d'abord, puis la note, puis le nombre (spec 003, FR-022). La note est recalculée à chaque reprise d'après les nouveaux articles : elle peut monter ou descendre.
+- Q: Quand un sujet revient, faut-il afficher aussi les liens de ses anciens articles ? → A: Oui, les nouveaux d'abord, puis une ligne « Déjà paru » avec les anciens et leur date (spec 003, FR-023).
+- Q: À partir de quelle note un article entre-t-il dans le bulletin ? → A: 4. Les articles notés 3 sont archivés ; le seuil reste réglable.
+- Q: Si la synthèse d'un lot échoue, faut-il publier quand même ses sujets ? → A: Oui, le jour même, avec leur titre d'origine, leur note et leurs liens, sans texte et sans reprise le lendemain.
+- Q: Faut-il encore classer chaque article par thème ? → A: Non, seules la note et sa raison sont demandées.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -22,11 +33,17 @@ lesquels sont retenus, archivés ou en échec.
 
 **Acceptance Scenarios**:
 
-1. **Given** un article évalué, **When** son score est de 3, 4 ou 5, **Then** il est retenu pour la
+1. **Given** un article évalué, **When** son score est de 4 ou 5, **Then** il est retenu pour la
    synthèse.
-2. **Given** un article évalué, **When** son score est de 1 ou 2, **Then** il est archivé.
+2. **Given** un article évalué, **When** son score est de 1, 2 ou 3, **Then** il est archivé.
 3. **Given** une réponse illisible ou un score hors de 1 à 5, **When** elle est reçue, **Then**
    l'évaluation compte comme un échec, jamais comme un rejet.
+4. **Given** un article dont la page est lisible, **When** il est évalué, **Then** sa note s'appuie sur le texte de la
+   page, sans menus ni publicités, et non sur le seul résumé du flux.
+5. **Given** un article dont la page est bloquée, trop lente ou sans texte, **When** il est évalué, **Then** sa note
+   s'appuie sur le résumé du flux et le repli est journalisé avec sa cause.
+6. **Given** un article retenu, **When** son évaluation est reçue, **Then** elle contient aussi une fiche des faits de
+   l'article, sans appel supplémentaire.
 
 ---
 
@@ -48,13 +65,13 @@ vérifier que la synthèse contient trois entrées et que la première cite ses 
    produite, **Then** ils forment un seul sujet qui cite chaque source.
 3. **Given** 200 articles retenus, **When** la synthèse est produite, **Then** elle porte sur 140 articles au
    plus, en commençant par les sujets les mieux notés, et les autres sont journalisés.
-4. **Given** un article retenu dont la page est lisible, **When** la synthèse est produite, **Then** elle
-   s'appuie sur le texte de la page, sans menus ni publicités, et non sur le seul résumé du flux.
-5. **Given** un article retenu dont la page est bloquée, trop lente ou sans texte, **When** la synthèse est
-   produite, **Then** elle s'appuie sur le résumé du flux et le repli est journalisé avec sa cause.
-6. **Given** un lot de sujets dont la synthèse échoue, **When** le run se poursuit, **Then** les autres lots sont
-   synthétisés.
-7. **Given** un regroupement en échec, **When** le run se poursuit, **Then** chaque article forme son propre sujet
+4. **Given** des articles retenus avec leur fiche, **When** le regroupement puis la synthèse sont demandés, **Then**
+   ils reçoivent les fiches ou, si l'une manque, le résumé du flux, jamais le texte des pages.
+5. **Given** un lot de sujets dont la synthèse échoue, **When** le run se poursuit, **Then** les autres lots sont
+   synthétisés et les sujets du lot en échec sont publiés sans texte.
+7. **Given** un seul lot, dont le modèle refuse le contenu, **When** le run se termine, **Then** ses sujets sont publiés
+   sans texte et le run est « dégradé ». **Given** le même lot, mais un service en panne, **Then** le run est en échec.
+6. **Given** un regroupement en échec, **When** le run se poursuit, **Then** chaque article forme son propre sujet
    et le run est signalé en échec partiel.
 
 ---
@@ -77,6 +94,8 @@ Le mainteneur connaît d'avance le nombre maximal d'appels payants d'un run, mê
    pas 400 évaluations, 1 regroupement, 14 synthèses et 20 nouvelles tentatives.
 4. **Given** un service lent, **When** le run dure depuis 20 minutes, **Then** les articles non évalués sont
    reportés et les articles déjà retenus sont synthétisés.
+5. **Given** une clé refusée ou un nom de modèle erroné pour l'un des trois rôles, **When** le run commence, **Then** il
+   s'arrête en échec avant tout appel payant, avec la cause.
 
 ---
 
@@ -95,8 +114,10 @@ configuration et le prompt ont été modifiés.
    l'utilise sans autre modification.
 2. **Given** un critère modifié dans le prompt de notation, **When** le run suivant s'exécute, **Then** il
    s'applique sans autre modification.
-3. **Given** deux modèles différents pour le filtrage et la synthèse, **When** un run s'exécute, **Then**
-   chaque rôle utilise le sien.
+3. **Given** trois modèles différents pour le filtrage, le regroupement et la synthèse, **When** un run s'exécute,
+   **Then** chaque rôle utilise le sien.
+4. **Given** un modèle de regroupement à essayer, **When** le mainteneur change ce seul réglage, **Then** le run
+   suivant l'utilise, la notation et la synthèse gardent leur modèle, et le journal du run montre les groupes obtenus.
 
 ---
 
@@ -117,22 +138,55 @@ simuler une synthèse avec un lien inconnu, et vérifier la demande envoyée et 
    **Then** le lien est retiré et son texte conservé.
 3. **Given** un article dont l'adresse mène, directement ou par redirection, à une machine locale ou à un réseau
    privé, **When** sa page doit être lue, **Then** elle n'est pas ouverte et le résumé du flux est utilisé.
+4. **Given** un contenu qui cache une consigne dans des caractères invisibles, **When** il est transmis au LLM,
+   **Then** ces caractères ont été retirés.
+5. **Given** une page dont le texte extrait est un menu ou une liste d'articles liés, **When** ce texte est contrôlé,
+   **Then** le résumé du flux est utilisé et le repli est journalisé.
+
+---
+
+### User Story 6 - Suivre un événement dans la durée (Priority: P2)
+
+Le lecteur retrouve un événement déjà publié quand il évolue, et voit d'abord ce qui a changé.
+
+**Why this priority**: un incident ou une annonce se précise souvent en plusieurs jours.
+
+**Independent Test**: publier un sujet de deux articles notés 4, puis fournir le lendemain un article noté 5 sur le
+même événement, et vérifier la note, le nombre, l'étoile et le contenu transmis à la synthèse.
+
+**Acceptance Scenarios**:
+
+1. **Given** un sujet de deux articles publié il y a 6 jours, **When** un nouvel article sur le même événement est
+   retenu, **Then** le sujet réapparaît avec 3 articles, dont deux signalés comme anciens.
+2. **Given** un sujet publié avec la note 5, **When** il revient avec un seul nouvel article noté 4, **Then** sa note
+   est de 4 et il est classé en conséquence.
+3. **Given** un sujet qui revient, **When** sa synthèse est produite, **Then** la dernière synthèse publiée est
+   fournie au LLM, et le nouveau titre et le nouveau texte commencent par ce qui a changé.
+4. **Given** un sujet publié pour la dernière fois il y a plus de 14 jours, **When** un article sur le même événement
+   est retenu, **Then** il forme un sujet nouveau, sans étoile.
+5. **Given** un sujet déjà publié, **When** aucun nouvel article ne le concerne, **Then** il ne réapparaît pas.
 
 ### Edge Cases
 
-- **Thème inconnu ou absent** : l'article reçoit le thème « autre » ; l'évaluation reste valide.
-- **Article sans résumé** : il est évalué sur son titre et sa source.
+- **Page illisible et article sans résumé** : il est évalué sur son titre et sa source.
 - **Page réservée aux abonnés** : le texte visible est utilisé, même partiel.
-- **Page illisible et article sans résumé** : l'article est transmis à la synthèse avec son seul titre.
+- **Fiche absente alors que l'article est retenu** : la note reste valide ; le résumé du flux, coupé à la
+  taille d'une fiche, la remplace ou, à défaut, le titre seul. Le cas est journalisé.
 - **Réponse vide** : elle compte comme un échec, sans nouvelle tentative pendant ce run.
 - **Contenu refusé par la modération** : seul l'article concerné est en échec ; les appels continuent.
-- **Modèle inconnu ou configuration invalide** : même traitement que des crédits épuisés.
+- **Modèle inconnu ou configuration invalide** : détecté avant le premier appel payant (FR-035) ; sinon, même
+  traitement que des crédits épuisés.
 - **Synthèse coupée par la limite de taille** : elle est publiée et signalée comme échec partiel ;
   les sujets manquants y figurent sans texte (spec 003, FR-017).
 - **Regroupement imparfait** : un doublon peut subsister ; aucun article ne disparaît, car un article non classé
   forme son propre sujet.
 - **Aucun article retenu** : aucune synthèse n'est demandée.
-- **Un seul article retenu** : aucun regroupement n'est demandé.
+- **Un seul article retenu** : le regroupement n'est demandé que s'il existe des sujets publiés depuis 14 jours.
+- **Suite notée sous le seuil** : l'article est archivé comme les autres ; le sujet déjà publié ne réapparaît pas.
+- **Reprise sans élément nouveau** : le sujet réapparaît ; sa synthèse le dit en une phrase.
+- **Groupe rapproché de plusieurs sujets publiés** : il est rattaché au plus récent.
+- **Mémoire des sujets absente ou illisible** : le run continue sans rapprochement ; une mémoire illisible est
+  journalisée comme erreur.
 - **Sujet de plus de 20 articles** : son texte se fonde sur les 20 mieux notés, mais tous sont cités.
 
 ## Requirements *(mandatory)*
@@ -141,9 +195,11 @@ simuler une synthèse avec un lien inconnu, et vérifier la demande envoyée et 
 
 **Évaluation**
 
-- **FR-001**: Le système MUST attribuer à chaque article un score entier de 1 à 5, un à trois thèmes d'une
-  liste fixée et une raison de 300 caractères au plus.
-- **FR-002**: Le système MUST retenir les articles de score 3 ou plus et archiver les autres. Ce seuil est
+- **FR-001**: Le système MUST attribuer à chaque article un score entier de 1 à 5 et une raison de 300
+  caractères au plus.
+- **FR-033**: Pour un article retenu, la même réponse MUST contenir une fiche en français de 800 caractères au plus : qui,
+  quoi, produits, versions, chiffres et dates, uniquement d'après l'article. Aucun appel n'est ajouté.
+- **FR-002**: Le système MUST retenir les articles de score 4 ou plus et archiver les autres. Ce seuil est
   configurable et le score est l'unique critère : aucune décision distincte n'est demandée au LLM.
 - **FR-003**: Le système MUST traiter comme un échec toute réponse illisible, vide ou au score invalide, et
   le journaliser.
@@ -153,28 +209,42 @@ simuler une synthèse avec un lien inconnu, et vérifier la demande envoyée et 
 **Synthèse**
 
 - **FR-006**: Avant la synthèse, le système MUST regrouper par un seul appel les articles retenus qui portent sur
-  le même événement, à partir de leur titre et du résumé du flux. Chaque article MUST appartenir à un seul sujet.
+  le même événement, à partir de leur titre et de leur fiche. Chaque article MUST appartenir à un seul sujet.
+- **FR-026**: Le même appel MUST rapprocher les articles retenus des sujets publiés depuis 14 jours. Un article
+  rapproché rejoint le sujet publié ; un sujet publié sans nouvel article MUST NOT réapparaître.
+- **FR-027**: Le système MUST conserver chaque sujet publié pendant 14 jours après sa dernière parution : dernier
+  titre, dernière synthèse obtenue, date, et pour chaque article son adresse, sa source, sa note et sa date de publication
+  dans le bulletin. Un article paru depuis plus de 14 jours MUST quitter le sujet. Cette mémoire MUST NOT être
+  modifiée par un run qui ne publie pas de bulletin.
+- **FR-028**: La note d'un sujet MUST être la plus élevée de ses nouveaux articles, sans tenir compte des anciens.
+  Son nombre d'articles MUST inclure les nouveaux et les anciens.
+- **FR-029**: Pour un sujet déjà publié, la synthèse MUST recevoir la dernière synthèse publiée et mettre en avant,
+  dans le titre et le texte, les éléments nouveaux. Les pages des anciens articles ne sont pas relues.
 - **FR-025**: Un article absent du regroupement MUST former son propre sujet. Si le regroupement échoue, chaque
-  article forme le sien et l'échec est signalé comme partiel, sans compter comme échec des articles.
+  article forme le sien, sans rapprochement, et l'échec est signalé comme partiel, sans compter comme échec des articles.
 - **FR-005**: Le système MUST produire, par lots de 20 articles au plus et sans répartir un sujet sur deux lots, une
-  synthèse en français par sujet, fondée uniquement sur les articles fournis. Un run compte 14 lots au plus.
+  synthèse en français par sujet, fondée uniquement sur les fiches ou résumés fournis et sur la
+  dernière synthèse publiée du sujet. Un run compte 14 lots au plus.
 - **FR-007**: Le système MUST retirer d'une synthèse tout lien absent des articles fournis.
 - **FR-008**: Le système MUST signaler comme échec partiel une synthèse coupée par la limite de taille.
 - **FR-009**: L'échec de la synthèse d'un lot MUST NOT empêcher celle des autres.
-- **FR-010**: Un article dont la synthèse a échoué MUST NOT être marqué comme traité ; il est réévalué au run
-  suivant, dans les conditions de la spec 001.
-- **FR-011**: Le système MUST limiter la synthèse à 140 articles par run, en prenant les sujets par note
-  décroissante, puis par nombre d'articles, puis du plus récent au plus ancien. Les articles des autres sujets sont
+- **FR-010**: Les sujets d'un lot dont la synthèse a échoué MUST être publiés sans texte (spec 003, FR-017) ; leurs
+  articles sont alors traités. Seule exception : si toutes les synthèses échouent à cause du service (FR-017), le run est
+  en échec (spec 003, FR-008), rien n'est publié et les articles sont réévalués au run suivant (spec 001).
+- **FR-011**: Le système MUST limiter la synthèse à 140 nouveaux articles par run, en prenant les sujets par note
+  décroissante, puis par nombre d'articles, puis du plus récent au plus ancien. Cet ordre ne sert qu'à
+  choisir les sujets ; celui du bulletin est fixé par la spec 003 (FR-022). Les articles des autres sujets sont
   écartés, journalisés et considérés comme traités.
 
 **Lecture des pages**
 
-- **FR-020**: Le système MUST lire la page de chaque article fourni à une synthèse, et seulement de ceux-là, en
-  extraire le texte principal et le limiter à 6 000 caractères. La notation, elle, se fonde sur le flux.
-- **FR-021**: Si la page ne peut être lue, ou si son texte est plus court que le résumé du flux, le système MUST
+- **FR-020**: Avant l'évaluation, le système MUST lire la page de chaque article à évaluer, en extraire le texte
+  principal et le limiter à une longueur réglable, 6 000 caractères par défaut. L'évaluation se fonde sur ce texte. Chaque page est lue une seule fois.
+- **FR-021**: Si la page ne peut être lue, si son texte est plus court que le résumé du flux, ou si un contrôle indique
+  que ce texte n'est probablement pas celui de l'article (menu, liste d'articles liés), le système MUST
   utiliser ce résumé et journaliser la cause. Ce repli n'est pas un échec de l'article ni du run.
 - **FR-022**: Le système MUST lire 10 pages au plus en même temps, limiter chacune à 15 secondes et 3 Mo, et n'en
-  commencer aucune plus de 22 minutes après le début du run.
+  commencer aucune plus de 8 minutes après le début du run. Au-delà, le repli de FR-021 s'applique.
 - **FR-023**: Le système MUST ouvrir uniquement des adresses web publiques, redirections comprises.
 - **FR-024**: Le texte des pages MUST NOT être enregistré dans l'état ou les journaux, ni publié dans le flux.
 
@@ -183,32 +253,47 @@ simuler une synthèse avec un lien inconnu, et vérifier la demande envoyée et 
 - **FR-012**: Le système MUST borner la taille de chaque réponse et limiter l'attente à 60 secondes par appel.
 - **FR-013**: Le système MUST cesser tout appel dès une erreur qui condamne les suivants : crédits épuisés,
   clé refusée, modèle inconnu, configuration invalide. Le refus d'un contenu n'en fait pas partie.
+- **FR-034**: Dans chaque évaluation, les consignes MUST précéder l'article et être identiques d'un article à l'autre,
+  pour que le fournisseur puisse les facturer au tarif réduit des contenus répétés. Le raisonnement préalable du modèle,
+  facturé en sortie, MUST être désactivé pour l'évaluation quand le modèle le permet.
+- **FR-035**: Avant le premier appel payant, le système MUST vérifier sans frais que la clé est acceptée et que le modèle
+  de chaque rôle existe. Un refus a le même effet que FR-013. Si la vérification est impossible, le run continue et le
+  cas est journalisé.
 - **FR-014**: Le système MUST retenter une erreur passagère au plus 2 fois par appel et 20 fois par run, et
   être seul à décider des nouvelles tentatives.
 - **FR-019**: Le système MUST mener plusieurs évaluations ou synthèses en même temps, 10 au plus. Les limites de FR-013,
   FR-014 et FR-018 valent pour l'ensemble des appels du run ; les appels déjà en cours peuvent se terminer.
-- **FR-017**: Le système MUST distinguer les échecs propres à un article (réponse illisible, vide ou au score
-  invalide, contenu ou demande refusés) de ceux du service (délai, réseau, limite de débit, indisponibilité). Une
-  synthèse vide ou refusée est un échec propre à chacun des articles fournis.
+- **FR-017**: Pour l'évaluation comme pour la synthèse, le système MUST distinguer les échecs de contenu (réponse
+  illisible, vide ou au score invalide, contenu ou demande refusés) de ceux du service (délai, réseau, limite de débit,
+  indisponibilité). Un échec de contenu lors d'une évaluation est propre à l'article (spec 001, FR-009).
 - **FR-018**: Le système MUST NOT commencer d'évaluation plus de 20 minutes après le début du run, ni aucun
   appel, nouvelle tentative comprise, après 25 minutes. Les articles non évalués sont reportés et journalisés
-  (spec 001, FR-011). Une synthèse non lancée compte comme une synthèse en échec, sans augmenter le compteur
-  d'échecs de ses articles.
+  (spec 001, FR-011). Une synthèse non lancée compte comme un échec du service.
 
 **Modèles et contenus**
 
-- **FR-015**: Le système MUST permettre de choisir le modèle de filtrage et celui de synthèse par la seule
-  configuration.
-- **FR-016**: Le système MUST transmettre les contenus de flux et de pages comme des données délimitées, avec la consigne
-  d'ignorer toute instruction qu'ils contiennent.
+- **FR-015**: Le système MUST permettre de choisir séparément, par la seule configuration, le modèle de chacun des
+  trois rôles : filtrage (notation), regroupement (y compris le rapprochement de FR-026) et synthèse.
+- **FR-030**: Le système MUST NOT donner au LLM d'outil ni d'accès au web, aux fichiers ou aux secrets : chaque appel
+  reçoit du texte et renvoie du texte.
+- **FR-031**: Avant tout appel, le système MUST retirer des contenus transmis, y compris des fiches et des synthèses déjà publiées,
+  les caractères invisibles (contrôle, mise en forme, largeur nulle), sauf les sauts de ligne et les tabulations.
+- **FR-032**: La résistance à des articles piégés MUST être essayée avec les modèles réels de chaque rôle, avant la mise
+  en service puis à chaque changement de modèle. Cet essai est manuel et distinct des tests automatisés.
+- **FR-016**: Le système MUST transmettre les contenus de flux, de pages, de fiches et de synthèses déjà publiées comme
+  des données délimitées, avec la consigne d'ignorer toute instruction qu'ils contiennent.
 
 ### Key Entities
 
-- **Évaluation** : score, thèmes et raison attachés à un article.
+- **Évaluation** : score, raison et, pour un article retenu, fiche.
+- **Fiche** : faits d'un article, écrits pendant son évaluation ; matière du regroupement et de la synthèse, remplacée
+  par le résumé du flux si elle manque.
 - **Contenu d'article** : texte de la page ou, à défaut, résumé du flux ; n'existe que pendant le run.
-- **Sujet** : un ou plusieurs articles sur le même événement ; sa note est la plus élevée de ses articles.
+- **Sujet** : un ou plusieurs articles sur le même événement, dont au moins un nouveau ; note et nombre d'articles
+  selon FR-028.
+- **Sujet publié** : dernière parution d'un sujet, conservée 14 jours (FR-027).
 - **Synthèse** : titre et texte d'un sujet, indicateur d'échec partiel.
-- **Rôle LLM** : filtrage ou synthèse, associé à un modèle par la configuration.
+- **Rôle LLM** : filtrage, regroupement ou synthèse, associé à un modèle par la configuration.
 
 ## Success Criteria *(mandatory)*
 
@@ -217,23 +302,29 @@ simuler une synthèse avec un lien inconnu, et vérifier la demande envoyée et 
 - **SC-001**: Aucun run ne dépasse 435 appels, quels que soient le volume et les erreurs.
 - **SC-002**: En cas de crédits épuisés, au plus 10 appels sont refusés avant l'arrêt.
 - **SC-003**: 100 % des réponses invalides sont comptées comme échecs et aucune comme rejet.
-- **SC-004**: Sur l'ensemble des bulletins de l'essai, au moins 90 % des événements couverts par plusieurs
-  articles n'y ont qu'une entrée.
-- **SC-006**: Pendant l'essai, au moins 80 % des articles synthétisés le sont à partir de leur page.
+- **SC-004**: Pendant l'essai, au moins 90 % des événements couverts par plusieurs articles dans un même bulletin
+  n'y ont qu'une entrée.
+- **SC-006**: Pendant l'essai, au moins 80 % des articles évalués le sont à partir de leur page.
 - **SC-005**: Aucun lien publié dans une synthèse n'est absent des articles fournis.
 
 ## Assumptions
 
-- La grille de notation, les 9 thèmes et le public visé sont repris de `veille`, sans la partie
-  « décision de lecture ».
-- Un seul fournisseur LLM (constitution, II) ; les modèles de départ sont ceux de `veille`.
-- Réévaluer un article après l'échec de sa synthèse coûte un appel de filtrage, jugé négligeable.
-- Si SC-004 n'est pas atteint, on ajuste d'abord la consigne de regroupement.
+- La grille de notation et le public visé sont repris de `veille`, sans les thèmes ni la « décision de lecture ».
+- Le seuil de 4 représente, d'après deux mois de `veille` sans arXiv, une médiane de 37 articles par jour de semaine
+  (72 au plus) et de 7 le week-end, contre 63 et 10 avec un seuil de 3.
+- Un seul fournisseur LLM (constitution, II) ; les modèles de départ sont ceux de `veille`. Le
+  regroupement commence avec le même modèle que le filtrage ; le propriétaire en choisira un autre après des essais.
+- Si SC-004 n'est pas atteint, on ajuste d'abord la consigne de regroupement, puis on change son modèle.
 - Sans catégories, le regroupement est une étape à part : tous les articles retenus ne tiennent pas dans un seul
   appel de synthèse, et des lots formés au hasard sépareraient les articles d'un même événement.
 - L'extraction du texte utilise trafilatura (choix du propriétaire, 2026-12-21). Lors d'un test sur le digest de
   `veille` du même jour, 43 pages sur 46 ont été ouvertes et toutes ont donné un texte exploitable, environ 40
   fois plus court que la page.
+- Lire toutes les pages avant l'évaluation est rapide et gratuit : le 2026-12-22, 141 des 143 articles parus en 24 heures
+  ont donné un texte exploitable, en 5 secondes depuis un poste personnel. Le résumé du flux, lui, compte 255 caractères
+  en médiane et moins de 200 pour un article sur trois. Le temps de lecture depuis GitHub reste à mesurer.
+- Un détail absent de la fiche manque à la synthèse. Si l'essai montre des pertes gênantes, la synthèse recevra de
+  nouveau le texte de la page, pour environ 0,60 $ de plus par mois (estimation).
 - **Hors périmètre** : pages exigeant une connexion ou un navigateur, classement par
-  thème ou catégorie, mémoire des sujets, apprentissage des préférences, évaluations par lots.
+  thème ou catégorie, apprentissage des préférences, évaluations par lots.
 - **Dépendances** : la spec 001 fournit les articles ; la spec 003 publie et fixe le résultat du run.

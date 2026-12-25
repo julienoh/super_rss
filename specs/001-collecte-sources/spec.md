@@ -17,6 +17,10 @@ abouti grâce à une fenêtre de 72 heures, plafonner le volume et surveiller l'
 - Q: Que faire des deux flux arXiv, qui publient environ 1 500 articles différents par jour à la même heure ? → A: Les retirer de la liste de départ.
 - Q: Au bout de combien de temps une source qui ne répond plus doit-elle être signalée ? → A: Après 3 jours sans lecture réussie ; immédiatement si elle n'a jamais pu être lue.
 
+### Session 2026-12-25
+
+- Q: Deux adresses qui ne diffèrent que par des paramètres de suivi, un fragment ou http au lieu de https désignent-elles le même article ? → A: Oui : l'identité repose sur l'adresse normalisée (sans paramètres de suivi ni fragment, http traité comme https, hôte en minuscules) ; le lien publié reste l'original.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Recevoir chaque nouveauté une seule fois (Priority: P1)
@@ -39,6 +43,8 @@ la première comme traités, et vérifier que la seconde ne renvoie que les ajou
    l'article n'est transmis qu'une fois.
 4. **Given** des sources qui répondent dans un ordre variable, **When** la collecte est répétée sur les mêmes
    contenus, **Then** les articles transmis, leur source et leur ordre sont identiques.
+5. **Given** un article traité, puis la même adresse avec `?utm_source=rss` et en `http`, **When** un run suivant la
+   rencontre, **Then** elle est reconnue comme déjà traitée.
 
 ---
 
@@ -168,6 +174,9 @@ Le mainteneur ajoute ou retire une source en modifiant un seul fichier.
   échec.
 - **FR-005**: Le système MUST écarter tout article déjà traité et ne transmettre qu'une fois un article
   présent dans plusieurs flux ; la première source du fichier l'emporte.
+- **FR-016**: L'identifiant d'un article MUST se fonder sur son adresse normalisée : paramètres de suivi (`utm_*` et
+  équivalents) et fragment retirés, `http` traité comme `https`, hôte en minuscules. Les autres paramètres sont
+  conservés. Le lien transmis et publié MUST rester l'adresse d'origine.
 - **FR-006**: Le système MUST mémoriser un article traité pendant au moins 14 jours après sa dernière
   apparition dans un flux.
 - **FR-007**: Le système MUST marquer un article comme traité seulement quand il est archivé, publié ou
@@ -200,7 +209,8 @@ Le mainteneur ajoute ou retire une source en modifiant un seul fichier.
 ### Key Entities
 
 - **Source** : nom, adresse ; date du dernier article, date de dernière lecture réussie par un run non en échec.
-- **Article** : identifiant stable, titre, adresse, résumé, date, source.
+- **Article** : identifiant stable (adresse normalisée, FR-016, ou titre à défaut), titre, adresse d'origine, résumé,
+  date, source.
 - **Article traité** : identifiant d'un article arrivé à son état final, date de dernière apparition.
 - **Compteur d'échecs** : identifiant d'un article non abouti, nombre d'échecs, date de dernière apparition.
 
@@ -211,7 +221,7 @@ Le mainteneur ajoute ou retire une source en modifiant un seul fichier.
 - **SC-001**: Après une panne du service ou d'une source, quelle qu'en soit la durée, 100 % des articles
   parus depuis, non traités et encore présents dans leurs flux, sont transmis ou journalisés comme reportés
   dès le premier run non en échec.
-- **SC-002**: Tant que son adresse ne change pas, un article n'est présenté comme nouveau que dans un seul bulletin. Il
+- **SC-002**: Tant que son adresse normalisée (FR-016) ne change pas, un article n'est présenté comme nouveau que dans un seul bulletin. Il
   peut ensuite être rappelé sous « Déjà paru », quand l'événement qu'il couvre revient (spec 003, FR-023).
 - **SC-003**: Aucun run ne transmet plus de 400 articles, même avec dix fois le volume habituel.
 - **SC-004**: 100 % des sources en erreur lors d'un run figurent dans son journal.

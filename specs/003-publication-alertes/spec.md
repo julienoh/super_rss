@@ -9,6 +9,14 @@
 **Input**: Publier un bulletin par run productif dans un flux RSS stable, donner à chaque run un résultat
 explicite et prévenir une seule fois par panne, dans le flux et par l'outil d'exécution.
 
+## Clarifications
+
+### Session 2026-12-25
+
+- Q: Quand plus de la moitié des sources sont en erreur pendant un run, mais pas toutes, quel résultat le run doit-il avoir ? → A: « Dégradé » ; le pied du bulletin liste les sources en erreur de ce run.
+- Q: Faut-il signaler dans le flux une suite de digests quotidiens sans bulletin, et à partir de combien de jours ? → A: Oui, après 2 journées de suite sans bulletin, par une alerte « Aucun bulletin depuis N jours » qui n'est pas un échec et disparaît au bulletin suivant.
+- Q: Un run lancé à la demande après le digest du jour doit-il remplacer le bulletin dans le flux ? → A: Oui, le dernier bulletin remplace toujours le précédent ; limite acceptée.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Lire le digest dans son lecteur RSS (Priority: P1)
@@ -53,6 +61,9 @@ conservé et la fin de panne.
    alerte, et le dernier bulletin reste lisible.
 3. **Given** une panne en cours, **When** un run n'est pas en échec, **Then** l'alerte quitte le flux et la
    reprise est journalisée.
+4. **Given** deux journées de suite terminées sur « rien de nouveau » ou « rien de pertinent », **When** le run de la
+   seconde se termine, **Then** une alerte « Aucun bulletin depuis 2 jours » apparaît dans le flux, le run n'est pas en
+   échec, et l'alerte disparaît au bulletin suivant.
 
 ---
 
@@ -74,6 +85,8 @@ Le mainteneur voit d'un coup d'œil si un run a publié, n'avait rien à publier
    et aucun bulletin n'est publié.
 4. **Given** toutes les sources en erreur, **When** le run se termine, **Then** son résultat est « échec »,
    et non « rien de nouveau ».
+5. **Given** 30 sources en erreur sur 42 et un bulletin publié, **When** le run se termine, **Then** son résultat est
+   « dégradé » et le pied du bulletin liste ces 30 sources avec leur cause, sans attendre 3 jours.
 
 ---
 
@@ -129,7 +142,11 @@ sans anomalie.
 
 ### Edge Cases
 
-- **Aucun bulletin encore publié** : le flux reste valide et peut ne contenir qu'une alerte.
+- **Aucun bulletin encore publié** : le flux reste valide et peut ne contenir qu'une alerte. Le décompte du silence
+  part du premier run.
+- **Run à la demande sans bulletin** : il ne crée pas de journée de plus ; seule compte la journée de 6 h à 6 h.
+- **Run à la demande après le digest du jour** : son bulletin remplace le précédent. Limite acceptée : les sujets du
+  bulletin remplacé sont perdus pour un lecteur qui ne s'est pas actualisé entre les deux.
 - **Cause qui change pendant une panne** : l'alerte reste unique ; elle garde la cause initiale en titre et
   ajoute la dernière cause.
 - **Enregistrement du bulletin ou de l'état impossible** : le run est en échec et le flux en ligne reste
@@ -149,7 +166,8 @@ sans anomalie.
 
 - **FR-001**: Le système MUST publier au plus un bulletin par run, dans un flux RSS valide, à une adresse
   stable et avec un identifiant propre.
-- **FR-002**: Le flux MUST contenir le dernier bulletin et, pendant une panne, l'alerte placée en premier.
+- **FR-002**: Le flux MUST contenir le dernier bulletin et, en premier, l'alerte de panne ou de silence
+  (FR-025) en cours.
 - **FR-003**: Le système MUST conserver le dernier bulletin tel quel tant qu'un nouveau n'est pas publié.
 - **FR-004**: Le système MUST neutraliser tout texte issu d'un flux ou d'un LLM et ne rendre actifs que des
   liens web.
@@ -179,7 +197,8 @@ sans anomalie.
 - **FR-018**: Le bulletin MUST NOT contenir la raison des scores ni d'annexe de notation. La raison reste
   disponible dans le journal du run (spec 004, FR-008).
 - **FR-006**: Le système MUST ajouter un pied au bulletin seulement si des sources sont à vérifier ou si le
-  run est dégradé.
+  run est dégradé. Si plus de la moitié des sources sont en erreur, le pied MUST lister chacune avec sa cause, qu'elle
+  soit défaillante ou non (spec 001, FR-012).
 - **FR-024**: Le bulletin MUST se terminer par deux liens : le journal de son run, avec sa date et son prix, et la liste des runs
   (spec 004, FR-007 et FR-008), par exemple « Journal du 22/12/2026 (0,031 $) · Tous les journaux ». Si le
   journal n'a pas pu être produit, seul le second lien figure.
@@ -193,7 +212,7 @@ sans anomalie.
 | 1 | Échec | Une condition de FR-008 est remplie |
 | 2 | Rien de nouveau | Aucun article à évaluer |
 | 3 | Rien de pertinent | Aucun article retenu |
-| 4 | Dégradé | Bulletin publié, avec au moins un échec d'évaluation, de regroupement ou de synthèse, même partiel, ou un report faute de temps |
+| 4 | Dégradé | Bulletin publié, avec au moins un échec d'évaluation, de regroupement ou de synthèse, même partiel, un report faute de temps, ou plus de la moitié des sources en erreur |
 | 5 | Publié | Bulletin publié sans échec |
 
 - **FR-008**: Un run MUST être en échec si les appels LLM ont été arrêtés (spec 002, FR-013), si plus de la
@@ -214,7 +233,12 @@ sans anomalie.
 - **FR-013**: L'alerte MUST indiquer la cause, la date de début, le nombre de runs en échec, l'action
   attendue et un lien vers le journal du dernier run en échec ou, à défaut, vers son exécution, et un lien
   vers la liste des runs.
-- **FR-014**: Le système MUST retirer l'alerte au premier run non en échec et journaliser la reprise.
+- **FR-014**: Le système MUST retirer l'alerte de panne au premier run non en échec et journaliser la reprise.
+- **FR-025**: Quand 2 journées de suite (spec 004, FR-016) se sont terminées sans bulletin ni run en échec, le système
+  MUST placer dans le flux une alerte de silence, distincte de l'alerte de panne et non comptée comme échec. Elle a un
+  identifiant fixe, indique le nombre de jours, la date du dernier bulletin et le résultat des derniers runs, avec un
+  lien vers la liste des runs. Elle est mise à jour chaque jour sans bulletin et retirée au bulletin suivant. Une
+  journée qui compte un run en échec interrompt le décompte : la panne a sa propre alerte.
 
 ### Key Entities
 
@@ -222,6 +246,8 @@ sans anomalie.
 - **Entrée** : note, titre, nombre d'articles, synthèse éventuelle, liens vers les articles cités.
 - **Résultat de run** : l'une des cinq valeurs, avec une cause pour « dégradé » et « échec ».
 - **Panne** : date de début, cause initiale, dernière cause, nombre de runs en échec.
+- **Silence** : suite de journées sans bulletin ni échec, déduite de la date du dernier bulletin et des résultats
+  de la liste des runs.
 
 ## Success Criteria *(mandatory)*
 

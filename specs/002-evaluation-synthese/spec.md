@@ -20,6 +20,10 @@
 - Q: Si la synthèse d'un lot échoue, faut-il publier quand même ses sujets ? → A: Oui, le jour même, avec leur titre d'origine, leur note et leurs liens, sans texte et sans reprise le lendemain.
 - Q: Faut-il encore classer chaque article par thème ? → A: Non, seules la note et sa raison sont demandées.
 
+### Session 2026-12-25
+
+- Q: Le raisonnement préalable du modèle doit-il être désactivé aussi pour le regroupement et la synthèse ? → A: Il est réglable par rôle : désactivé par défaut pour la notation ; le regroupement et la synthèse gardent le comportement par défaut du modèle. Quand il est actif, son budget est borné et ne peut pas couper la réponse.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Ne garder que les articles utiles (Priority: P1)
@@ -96,6 +100,8 @@ Le mainteneur connaît d'avance le nombre maximal d'appels payants d'un run, mê
    reportés et les articles déjà retenus sont synthétisés.
 5. **Given** une clé refusée ou un nom de modèle erroné pour l'un des trois rôles, **When** le run commence, **Then** il
    s'arrête en échec avant tout appel payant, avec la cause.
+6. **Given** le raisonnement actif pour la synthèse, **When** le modèle raisonne longuement, **Then** ses tokens de
+   raisonnement ne dépassent pas leur budget et la synthèse n'est pas coupée pour autant.
 
 ---
 
@@ -254,8 +260,11 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 - **FR-013**: Le système MUST cesser tout appel dès une erreur qui condamne les suivants : crédits épuisés,
   clé refusée, modèle inconnu, configuration invalide. Le refus d'un contenu n'en fait pas partie.
 - **FR-034**: Dans chaque évaluation, les consignes MUST précéder l'article et être identiques d'un article à l'autre,
-  pour que le fournisseur puisse les facturer au tarif réduit des contenus répétés. Le raisonnement préalable du modèle,
-  facturé en sortie, MUST être désactivé pour l'évaluation quand le modèle le permet.
+  pour que le fournisseur puisse les facturer au tarif réduit des contenus répétés.
+- **FR-036**: Le raisonnement préalable du modèle, facturé en sortie, MUST être réglable par rôle, par la seule
+  configuration. Par défaut, il est désactivé pour le filtrage, quand le modèle le permet, et le regroupement et la
+  synthèse gardent le comportement par défaut de leur modèle. Quand il est actif, son budget MUST être borné et
+  distinct de la taille de la réponse (FR-012), pour qu'il ne puisse pas la couper.
 - **FR-035**: Avant le premier appel payant, le système MUST vérifier sans frais que la clé est acceptée et que le modèle
   de chaque rôle existe. Un refus a le même effet que FR-013. Si la vérification est impossible, le run continue et le
   cas est journalisé.
@@ -293,7 +302,8 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
   selon FR-028.
 - **Sujet publié** : dernière parution d'un sujet, conservée 14 jours (FR-027).
 - **Synthèse** : titre et texte d'un sujet, indicateur d'échec partiel.
-- **Rôle LLM** : filtrage, regroupement ou synthèse, associé à un modèle par la configuration.
+- **Rôle LLM** : filtrage, regroupement ou synthèse, associé par la configuration à un modèle et à un réglage de
+  raisonnement (FR-036).
 
 ## Success Criteria *(mandatory)*
 

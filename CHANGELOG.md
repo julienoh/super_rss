@@ -5,6 +5,19 @@ Historique des changements du projet et des amendements de la
 
 ## Non publié
 
+### 2026-12-25 — Clarification croisée des quatre specs
+
+- **Sources en erreur** : un run où plus de la moitié des sources sont en erreur, mais pas toutes, est « dégradé » ;
+  le pied du bulletin les liste dès le premier jour (spec 003, FR-006 et FR-007).
+- **Alerte de silence** : après 2 journées de suite sans bulletin ni échec, une alerte « Aucun bulletin depuis N
+  jours » apparaît dans le flux. Elle n'est pas un échec et disparaît au bulletin suivant (spec 003, FR-025).
+- **Identité des articles** : fondée sur l'adresse normalisée, sans paramètres de suivi ni fragment, `http` traité
+  comme `https` ; le lien publié reste l'original (spec 001, FR-016).
+- **Raisonnement des modèles** : réglable par rôle ; désactivé par défaut pour la notation, comportement par défaut
+  du modèle pour le regroupement et la synthèse. Actif, son budget est borné et ne peut pas couper la réponse
+  (spec 002, FR-036 ; journal, spec 004).
+- **Run à la demande** : son bulletin remplace toujours le précédent ; limite acceptée (spec 003).
+
 ### 2026-12-22 — Relecture croisée des specs
 
 - **Synthèse refusée ou inexploitable** : les sujets paraissent sans texte, même s'il n'y a qu'un lot. Seule une panne du

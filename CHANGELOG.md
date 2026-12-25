@@ -5,6 +5,12 @@ Historique des changements du projet et des amendements de la
 
 ## Non publié
 
+### 2026-12-25 — Jeu de référence de la notation
+
+- **Jeu de référence** : 92 articles parus du 21 au 25 décembre, dont 16 événements couverts par plusieurs sources, à
+  noter par le propriétaire pour régler et vérifier la notation (`docs/jeu-reference/`). Les notes de `veille` sont dans
+  un fichier séparé, à ne lire qu'après coup.
+
 ### 2026-12-25 — Constitution 1.0.2 et vocabulaire de la notation
 
 - **Principe II** : le rôle « filtrage » devient « notation ». Le modèle ne filtre pas : il donne une note, une raison

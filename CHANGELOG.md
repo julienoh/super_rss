@@ -5,6 +5,16 @@ Historique des changements du projet et des amendements de la
 
 ## Non publié
 
+### 2026-12-25 — Constitution 1.0.2 et vocabulaire de la notation
+
+- **Principe II** : le rôle « filtrage » devient « notation ». Le modèle ne filtre pas : il donne une note, une raison
+  et une fiche, et le code applique le seuil (spec 002, FR-002). Le principe est inchangé. Validé par le propriétaire.
+- **Vocabulaire** : un seul mot par notion, dans les specs, la constitution, `docs/notes-plan.md` et le README.
+  Rôles : notation, regroupement, synthèse. Un appel de notation par article, un appel de regroupement par run, des
+  lots de synthèse. La valeur de 1 à 5 est la « note », un article est « noté » ; « évaluation », « score » et
+  « filtrage » disparaissent. La clé JSON du prompt devient `"note"` et la constante `NOTE_MIN`.
+- **Spec 002** : intitulée « Notation et synthèse par LLM » ; son dossier garde son nom, pour ne pas casser les liens.
+
 ### 2026-12-25 — Clarification croisée des quatre specs
 
 - **Sources en erreur** : un run où plus de la moitié des sources sont en erreur, mais pas toutes, est « dégradé » ;
@@ -147,4 +157,5 @@ Historique des changements du projet et des amendements de la
 
 ## Amendements de la constitution
 
-Aucun.
+- **1.0.2** (2026-12-25, PATCH) : principe II, rôle « filtrage » renommé « notation ».
+- **1.0.1** (2026-12-22, PATCH) : principe II, ajout du rôle « regroupement ».

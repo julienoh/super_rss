@@ -71,17 +71,17 @@ conservé et la fin de panne.
 
 Le mainteneur voit d'un coup d'œil si un run a publié, n'avait rien à publier ou a mal fonctionné.
 
-**Why this priority**: confondre « rien de pertinent » et « rien évalué » a masqué la panne de 2026.
+**Why this priority**: confondre « rien de pertinent » et « rien noté » a masqué la panne de 2026.
 
 **Independent Test**: produire chacun des cinq résultats avec des bilans de run simulés.
 
 **Acceptance Scenarios**:
 
-1. **Given** des articles tous évalués et aucun retenu, **When** le run se termine, **Then** son résultat est
+1. **Given** des articles tous notés et aucun retenu, **When** le run se termine, **Then** son résultat est
    « rien de pertinent ».
-2. **Given** 2 évaluations en échec sur 50 et un bulletin publié, **When** le run se termine, **Then** son
+2. **Given** 2 notations en échec sur 50 et un bulletin publié, **When** le run se termine, **Then** son
    résultat est « dégradé », avec le nombre d'échecs.
-3. **Given** 30 évaluations en échec sur 50, **When** le run se termine, **Then** son résultat est « échec »
+3. **Given** 30 notations en échec sur 50, **When** le run se termine, **Then** son résultat est « échec »
    et aucun bulletin n'est publié.
 4. **Given** toutes les sources en erreur, **When** le run se termine, **Then** son résultat est « échec »,
    et non « rien de nouveau ».
@@ -104,7 +104,7 @@ vérifier l'ordre, la présence des cinq sujets et l'absence de toute raison.
 **Acceptance Scenarios**:
 
 1. **Given** des sujets du jour et de la veille notés 4 et 5, **When** le bulletin est publié, **Then** viennent les 5
-   du jour, les 4 du jour, les 5 de la veille, puis les 4 de la veille, sans intertitre ni raison de score.
+   du jour, les 4 du jour, les 5 de la veille, puis les 4 de la veille, sans intertitre ni raison de note.
 2. **Given** deux sujets du même jour notés 4, l'un de trois articles et l'autre d'un seul, **When** le bulletin est publié,
    **Then** celui de trois articles vient en premier.
 3. **Given** une entrée qui regroupe trois nouveaux articles notés 4, 4 et 5, **When** elle est publiée, **Then** elle
@@ -151,7 +151,7 @@ sans anomalie.
   ajoute la dernière cause.
 - **Enregistrement du bulletin ou de l'état impossible** : le run est en échec et le flux en ligne reste
   inchangé. L'alerte y manque donc, mais l'échec reste visible dans l'outil d'exécution.
-- **Très peu d'articles** : un seul échec sur une seule évaluation dépasse la moitié et ouvre une panne ;
+- **Très peu d'articles** : un seul échec sur une seule notation dépasse la moitié et ouvre une panne ;
   elle se ferme au premier run non en échec. Si l'échec est propre à l'article, celui-ci est abandonné au
   troisième run (spec 001, FR-008) et ne prolonge plus la panne.
 - **Synthèse d'un sujet inconnu** : elle est ignorée et journalisée.
@@ -187,14 +187,14 @@ sans anomalie.
 - **FR-015**: Les entrées MUST s'afficher sans puce, tabulation ni retrait, hormis la flèche de dépliage ajoutée par
   le lecteur RSS.
 - **FR-016**: La note d'une entrée MUST être la plus élevée de ses nouveaux articles (spec 002, FR-028). Elle MUST venir
-  de l'évaluation, jamais du texte de la synthèse.
+  de la notation, jamais du texte de la synthèse.
 - **FR-019**: Le titre d'une entrée qui cite plusieurs articles MUST se terminer par leur nombre entre
   parenthèses, par exemple « 5/5 - Anthropic publie Rattle (5) ». Si au moins un de ces articles a déjà paru dans un
   bulletin précédent, une étoile MUST suivre le nombre : « (5*) ». Ce nombre MUST être compté par le système,
   jamais repris du texte de la synthèse.
 - **FR-017**: Tout sujet resté sans texte, parce que la synthèse l'a oublié, a été coupée ou a échoué, MUST
   figurer dans la liste à sa place, avec le titre d'origine de son nouvel article le mieux noté et les liens vers ses sources.
-- **FR-018**: Le bulletin MUST NOT contenir la raison des scores ni d'annexe de notation. La raison reste
+- **FR-018**: Le bulletin MUST NOT contenir la raison des notes ni d'annexe de notation. La raison reste
   disponible dans le journal du run (spec 004, FR-008).
 - **FR-006**: Le système MUST ajouter un pied au bulletin seulement si des sources sont à vérifier ou si le
   run est dégradé. Si plus de la moitié des sources sont en erreur, le pied MUST lister chacune avec sa cause, qu'elle
@@ -210,18 +210,18 @@ sans anomalie.
 | Ordre | Résultat | Condition |
 |---|---|---|
 | 1 | Échec | Une condition de FR-008 est remplie |
-| 2 | Rien de nouveau | Aucun article à évaluer |
+| 2 | Rien de nouveau | Aucun article à noter |
 | 3 | Rien de pertinent | Aucun article retenu |
-| 4 | Dégradé | Bulletin publié, avec au moins un échec d'évaluation, de regroupement ou de synthèse, même partiel, un report faute de temps, ou plus de la moitié des sources en erreur |
+| 4 | Dégradé | Bulletin publié, avec au moins un échec de notation, de regroupement ou de synthèse, même partiel, un report faute de temps, ou plus de la moitié des sources en erreur |
 | 5 | Publié | Bulletin publié sans échec |
 
 - **FR-008**: Un run MUST être en échec si les appels LLM ont été arrêtés (spec 002, FR-013), si plus de la
-  moitié des évaluations ont échoué, si aucun des articles à évaluer n'a pu l'être, si toutes les
+  moitié des notations ont échoué, si aucun des articles à noter n'a pu l'être, si toutes les
   synthèses ont échoué à cause du service (spec 002, FR-017), si toutes les sources sont en erreur, si le fichier de
   sources est absent ou illisible, si le bulletin ou l'état ne peut être
   enregistré, ou en cas d'erreur imprévue.
 - **FR-009**: Un run en échec MUST NOT publier de bulletin.
-- **FR-010**: Le résultat « rien de pertinent » MUST mentionner les éventuels échecs d'évaluation et reports
+- **FR-010**: Le résultat « rien de pertinent » MUST mentionner les éventuels échecs de notation et reports
   faute de temps.
 
 **Alerte**

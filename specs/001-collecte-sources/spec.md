@@ -36,7 +36,7 @@ la première comme traités, et vérifier que la seconde ne renvoie que les ajou
 **Acceptance Scenarios**:
 
 1. **Given** des flux contenant des articles récents, **When** la collecte s'exécute, **Then** tous les
-   articles non traités de la fenêtre sont transmis à l'évaluation, avec leur source.
+   articles non traités de la fenêtre sont transmis à la notation, avec leur source.
 2. **Given** un article déjà traité et encore présent dans son flux, **When** un run suivant le
    rencontre, **Then** il est ignoré.
 3. **Given** la même adresse d'article dans deux flux, **When** la collecte s'exécute, **Then**
@@ -54,12 +54,12 @@ Après un échec ou un run manqué, les articles concernés reviennent d'eux-mê
 
 **Why this priority**: un article marqué à tort comme traité disparaît sans laisser de trace.
 
-**Independent Test**: faire échouer l'évaluation de dix articles, relancer un run normal et vérifier que
+**Independent Test**: faire échouer la notation de dix articles, relancer un run normal et vérifier que
 les dix sont de nouveau transmis.
 
 **Acceptance Scenarios**:
 
-1. **Given** un article dont l'évaluation a échoué, ou retenu par un run en échec, **When** le run suivant s'exécute et
+1. **Given** un article dont la notation a échoué, ou retenu par un run en échec, **When** le run suivant s'exécute et
    que l'article est encore dans son flux et dans la fenêtre, **Then** il est de nouveau transmis.
 2. **Given** une panne de 5 jours, **When** le service est rétabli, **Then** la collecte remonte, pour
    chaque source, jusqu'à sa dernière lecture réussie par un run non en échec.
@@ -67,7 +67,7 @@ les dix sont de nouveau transmis.
    est abandonné, journalisé et n'est plus transmis.
 4. **Given** un run en échec, **When** il se termine, **Then** la mémoire des articles traités et la date
    de dernière lecture des sources sont inchangées.
-5. **Given** un seul article à évaluer, toujours refusé par le LLM, **When** trois runs de suite échouent à
+5. **Given** un seul article à noter, toujours refusé par le LLM, **When** trois runs de suite échouent à
    cause de lui, **Then** il est abandonné et le run suivant n'est plus en échec à cause de lui.
 6. **Given** un service LLM en panne, ou un modèle qui répond mal à plus de 5 articles, **When** les runs
    échouent, **Then** aucun compteur d'échecs n'augmente et aucun article n'est abandonné.
@@ -181,7 +181,7 @@ Le mainteneur ajoute ou retire une source en modifiant un seul fichier.
   apparition dans un flux.
 - **FR-007**: Le système MUST marquer un article comme traité seulement quand il est archivé, publié ou
   écarté par le plafond de synthèse (spec 002, FR-011).
-- **FR-008**: Le système MUST compter, pour chaque article, les runs où son évaluation a échoué. Un
+- **FR-008**: Le système MUST compter, pour chaque article, les runs où sa notation a échoué. Un
   échec de synthèse n'est pas compté. Au troisième, l'article est abandonné : il est journalisé et n'est plus transmis. Son compteur est
   conservé aussi longtemps qu'un article traité (FR-006), et supprimé si l'article aboutit.
 - **FR-009**: Un run en échec MUST NOT modifier la mémoire des articles traités ni la date de
@@ -236,7 +236,7 @@ Le mainteneur ajoute ou retire une source en modifiant un seul fichier.
   dessous 77 % des jours de semaine et tous les week-ends.
 - La liste de départ reprend 42 des 44 sources actives de `veille`, sans leurs catégories. Les deux flux arXiv en
   sont retirés : ils publient environ 1 500 articles par jour à la même heure, dont 50 par flux, pris au hasard,
-  auraient été évalués.
+  auraient été notés.
 - **Hors périmètre** : contenu complet des articles (lu avant la notation, spec 002), sources sans RSS, filtre par mots-clés, conservation
   d'un article retiré de son flux.
 - **Dépendances** : la spec 003 définit quand un run est en échec.

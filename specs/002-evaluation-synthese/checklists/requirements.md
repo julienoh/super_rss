@@ -1,4 +1,4 @@
-# Specification Quality Checklist: Évaluation et synthèse par LLM
+# Specification Quality Checklist: Notation et synthèse par LLM
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
 **Created**: 2026-12-21

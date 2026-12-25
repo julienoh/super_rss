@@ -12,7 +12,7 @@ La [constitution](.specify/memory/constitution.md) fixe les principes. Les specs
 | Spec | Contenu |
 |---|---|
 | [001 — Collecte](specs/001-collecte-sources/spec.md) | Fenêtre de 72 h, reprise, plafonds, santé des sources |
-| [002 — Évaluation et synthèse](specs/002-evaluation-synthese/spec.md) | Notation, regroupement, dépense, modèles |
+| [002 — Notation et synthèse](specs/002-evaluation-synthese/spec.md) | Notation, regroupement, dépense, modèles |
 | [003 — Publication et alertes](specs/003-publication-alertes/spec.md) | Bulletin, résultat du run, alerte de panne |
 | [004 — Exploitation et bascule](specs/004-exploitation-bascule/spec.md) | Exécution, audit, remplacement de `veille` |
 

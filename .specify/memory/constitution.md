@@ -1,6 +1,6 @@
 # Constitution du projet super_rss
 
-super_rss lit des flux RSS, évalue les articles avec un LLM et publie un digest en français dans un
+super_rss lit des flux RSS, note les articles avec un LLM et publie un digest en français dans un
 flux RSS. Il succède au projet `veille` et en garde les garanties, avec moins de code.
 
 ## Core Principles
@@ -16,7 +16,7 @@ flux RSS. Il succède au projet `veille` et en garde les garanties, avec moins d
 
 ### II. Indépendance du modèle (NON NÉGOCIABLE)
 
-- Le code et les prompts MUST raisonner en rôles (filtrage, regroupement, synthèse), jamais en modèle.
+- Le code et les prompts MUST raisonner en rôles (notation, regroupement, synthèse), jamais en modèle.
 - Changer de modèle MUST se faire par la seule configuration.
 - OpenRouter est l'unique fournisseur. En changer MUST ne toucher qu'un seul module.
 - Une réponse de LLM est une donnée non fiable : elle MUST être validée avant usage.
@@ -36,7 +36,7 @@ modèles de nombreux éditeurs ; un second fournisseur ajouterait du code sans u
 ### IV. Aucune panne silencieuse (NON NÉGOCIABLE)
 
 - Un run qui n'a pas rempli sa fonction pour une raison technique MUST être signalé en échec.
-- « Rien de pertinent » et « rien n'a pu être évalué » MUST être deux résultats distincts.
+- « Rien de pertinent » et « rien n'a pu être noté » MUST être deux résultats distincts.
 - Une source inaccessible, illisible ou durablement muette MUST être visible.
 - Toute erreur absorbée pour laisser le run continuer MUST être journalisée avec sa cause.
 
@@ -100,4 +100,4 @@ d'information ou des migrations terminées. En cas de conflit, les principes I �
   pour une clarification.
 - Une dérogation MUST être écrite dans le plan concerné, avec sa justification et sa durée.
 
-**Version**: 1.0.1 | **Ratified**: 2026-12-21 | **Last Amended**: 2026-12-22
+**Version**: 1.0.2 | **Ratified**: 2026-12-21 | **Last Amended**: 2026-12-25

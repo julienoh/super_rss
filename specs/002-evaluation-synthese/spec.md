@@ -1,4 +1,4 @@
-# Feature Specification: Évaluation et synthèse par LLM
+# Feature Specification: Notation et synthèse par LLM
 
 **Feature Branch**: `002-evaluation-synthese`
 
@@ -6,7 +6,7 @@
 
 **Status**: Draft
 
-**Input**: Noter chaque article de 1 à 5, garder les scores de 4 et plus, regrouper les articles d'un même
+**Input**: Noter chaque article de 1 à 5, garder les notes de 4 et plus, regrouper les articles d'un même
 événement, puis rédiger une synthèse par sujet, avec une dépense bornée.
 
 ## Clarifications
@@ -32,21 +32,21 @@ Le lecteur, responsable sécurité ou technique, ne voit que les articles qui m�
 
 **Why this priority**: le tri est la raison d'être du projet.
 
-**Independent Test**: évaluer un lot d'articles avec des réponses simulées de score 1 à 5, et vérifier
+**Independent Test**: noter un lot d'articles avec des réponses simulées donnant une note de 1 à 5, et vérifier
 lesquels sont retenus, archivés ou en échec.
 
 **Acceptance Scenarios**:
 
-1. **Given** un article évalué, **When** son score est de 4 ou 5, **Then** il est retenu pour la
+1. **Given** un article noté, **When** sa note est de 4 ou 5, **Then** il est retenu pour la
    synthèse.
-2. **Given** un article évalué, **When** son score est de 1, 2 ou 3, **Then** il est archivé.
-3. **Given** une réponse illisible ou un score hors de 1 à 5, **When** elle est reçue, **Then**
-   l'évaluation compte comme un échec, jamais comme un rejet.
-4. **Given** un article dont la page est lisible, **When** il est évalué, **Then** sa note s'appuie sur le texte de la
+2. **Given** un article noté, **When** sa note est de 1, 2 ou 3, **Then** il est archivé.
+3. **Given** une réponse illisible ou une note hors de 1 à 5, **When** elle est reçue, **Then**
+   la notation compte comme un échec, jamais comme un rejet.
+4. **Given** un article dont la page est lisible, **When** il est noté, **Then** sa note s'appuie sur le texte de la
    page, sans menus ni publicités, et non sur le seul résumé du flux.
-5. **Given** un article dont la page est bloquée, trop lente ou sans texte, **When** il est évalué, **Then** sa note
+5. **Given** un article dont la page est bloquée, trop lente ou sans texte, **When** il est noté, **Then** sa note
    s'appuie sur le résumé du flux et le repli est journalisé avec sa cause.
-6. **Given** un article retenu, **When** son évaluation est reçue, **Then** elle contient aussi une fiche des faits de
+6. **Given** un article retenu, **When** son résultat de notation est reçu, **Then** il contient aussi une fiche des faits de
    l'article, sans appel supplémentaire.
 
 ---
@@ -95,8 +95,8 @@ Le mainteneur connaît d'avance le nombre maximal d'appels payants d'un run, mê
 2. **Given** une erreur passagère, **When** un appel échoue, **Then** il est retenté au plus 2 fois, et au
    plus 20 nouvelles tentatives ont lieu sur tout le run.
 3. **Given** un run au plafond d'articles, **When** il se termine, **Then** le nombre d'appels ne dépasse
-   pas 400 évaluations, 1 regroupement, 14 synthèses et 20 nouvelles tentatives.
-4. **Given** un service lent, **When** le run dure depuis 20 minutes, **Then** les articles non évalués sont
+   pas 400 notations, 1 regroupement, 14 synthèses et 20 nouvelles tentatives.
+4. **Given** un service lent, **When** le run dure depuis 20 minutes, **Then** les articles non notés sont
    reportés et les articles déjà retenus sont synthétisés.
 5. **Given** une clé refusée ou un nom de modèle erroné pour l'un des trois rôles, **When** le run commence, **Then** il
    s'arrête en échec avant tout appel payant, avec la cause.
@@ -111,7 +111,7 @@ Le mainteneur affine la sélection ou change de modèle sans toucher à la logiq
 
 **Why this priority**: les modèles évoluent vite et les critères s'affinent à l'usage.
 
-**Independent Test**: changer le modèle de filtrage puis un critère, et vérifier que seuls la
+**Independent Test**: changer le modèle de notation puis un critère, et vérifier que seuls la
 configuration et le prompt ont été modifiés.
 
 **Acceptance Scenarios**:
@@ -120,7 +120,7 @@ configuration et le prompt ont été modifiés.
    l'utilise sans autre modification.
 2. **Given** un critère modifié dans le prompt de notation, **When** le run suivant s'exécute, **Then** il
    s'applique sans autre modification.
-3. **Given** trois modèles différents pour le filtrage, le regroupement et la synthèse, **When** un run s'exécute,
+3. **Given** trois modèles différents pour la notation, le regroupement et la synthèse, **When** un run s'exécute,
    **Then** chaque rôle utilise le sien.
 4. **Given** un modèle de regroupement à essayer, **When** le mainteneur change ce seul réglage, **Then** le run
    suivant l'utilise, la notation et la synthèse gardent leur modèle, et le journal du run montre les groupes obtenus.
@@ -174,7 +174,7 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 
 ### Edge Cases
 
-- **Page illisible et article sans résumé** : il est évalué sur son titre et sa source.
+- **Page illisible et article sans résumé** : il est noté sur son titre et sa source.
 - **Page réservée aux abonnés** : le texte visible est utilisé, même partiel.
 - **Fiche absente alors que l'article est retenu** : la note reste valide ; le résumé du flux, coupé à la
   taille d'une fiche, la remplace ou, à défaut, le titre seul. Le cas est journalisé.
@@ -199,15 +199,15 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 
 ### Functional Requirements
 
-**Évaluation**
+**Notation**
 
-- **FR-001**: Le système MUST attribuer à chaque article un score entier de 1 à 5 et une raison de 300
+- **FR-001**: Le système MUST attribuer à chaque article une note entière de 1 à 5 et une raison de 300
   caractères au plus.
 - **FR-033**: Pour un article retenu, la même réponse MUST contenir une fiche en français de 800 caractères au plus : qui,
   quoi, produits, versions, chiffres et dates, uniquement d'après l'article. Aucun appel n'est ajouté.
-- **FR-002**: Le système MUST retenir les articles de score 4 ou plus et archiver les autres. Ce seuil est
-  configurable et le score est l'unique critère : aucune décision distincte n'est demandée au LLM.
-- **FR-003**: Le système MUST traiter comme un échec toute réponse illisible, vide ou au score invalide, et
+- **FR-002**: Le système MUST retenir les articles de note 4 ou plus et archiver les autres. Ce seuil est
+  configurable et la note est l'unique critère : aucune décision distincte n'est demandée au LLM.
+- **FR-003**: Le système MUST traiter comme un échec toute réponse illisible, vide ou à la note invalide, et
   le journaliser.
 - **FR-004**: Le système MUST garder les critères de notation et les consignes de synthèse séparés de la
   logique du pipeline.
@@ -236,7 +236,7 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 - **FR-009**: L'échec de la synthèse d'un lot MUST NOT empêcher celle des autres.
 - **FR-010**: Les sujets d'un lot dont la synthèse a échoué MUST être publiés sans texte (spec 003, FR-017) ; leurs
   articles sont alors traités. Seule exception : si toutes les synthèses échouent à cause du service (FR-017), le run est
-  en échec (spec 003, FR-008), rien n'est publié et les articles sont réévalués au run suivant (spec 001).
+  en échec (spec 003, FR-008), rien n'est publié et les articles sont notés de nouveau au run suivant (spec 001).
 - **FR-011**: Le système MUST limiter la synthèse à 140 nouveaux articles par run, en prenant les sujets par note
   décroissante, puis par nombre d'articles, puis du plus récent au plus ancien. Cet ordre ne sert qu'à
   choisir les sujets ; celui du bulletin est fixé par la spec 003 (FR-022). Les articles des autres sujets sont
@@ -244,8 +244,8 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 
 **Lecture des pages**
 
-- **FR-020**: Avant l'évaluation, le système MUST lire la page de chaque article à évaluer, en extraire le texte
-  principal et le limiter à une longueur réglable, 6 000 caractères par défaut. L'évaluation se fonde sur ce texte. Chaque page est lue une seule fois.
+- **FR-020**: Avant la notation, le système MUST lire la page de chaque article à noter, en extraire le texte
+  principal et le limiter à une longueur réglable, 6 000 caractères par défaut. La notation se fonde sur ce texte. Chaque page est lue une seule fois.
 - **FR-021**: Si la page ne peut être lue, si son texte est plus court que le résumé du flux, ou si un contrôle indique
   que ce texte n'est probablement pas celui de l'article (menu, liste d'articles liés), le système MUST
   utiliser ce résumé et journaliser la cause. Ce repli n'est pas un échec de l'article ni du run.
@@ -259,10 +259,10 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 - **FR-012**: Le système MUST borner la taille de chaque réponse et limiter l'attente à 60 secondes par appel.
 - **FR-013**: Le système MUST cesser tout appel dès une erreur qui condamne les suivants : crédits épuisés,
   clé refusée, modèle inconnu, configuration invalide. Le refus d'un contenu n'en fait pas partie.
-- **FR-034**: Dans chaque évaluation, les consignes MUST précéder l'article et être identiques d'un article à l'autre,
+- **FR-034**: Dans chaque appel de notation, les consignes MUST précéder l'article et être identiques d'un article à l'autre,
   pour que le fournisseur puisse les facturer au tarif réduit des contenus répétés.
 - **FR-036**: Le raisonnement préalable du modèle, facturé en sortie, MUST être réglable par rôle, par la seule
-  configuration. Par défaut, il est désactivé pour le filtrage, quand le modèle le permet, et le regroupement et la
+  configuration. Par défaut, il est désactivé pour la notation, quand le modèle le permet, et le regroupement et la
   synthèse gardent le comportement par défaut de leur modèle. Quand il est actif, son budget MUST être borné et
   distinct de la taille de la réponse (FR-012), pour qu'il ne puisse pas la couper.
 - **FR-035**: Avant le premier appel payant, le système MUST vérifier sans frais que la clé est acceptée et que le modèle
@@ -270,19 +270,19 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
   cas est journalisé.
 - **FR-014**: Le système MUST retenter une erreur passagère au plus 2 fois par appel et 20 fois par run, et
   être seul à décider des nouvelles tentatives.
-- **FR-019**: Le système MUST mener plusieurs évaluations ou synthèses en même temps, 10 au plus. Les limites de FR-013,
+- **FR-019**: Le système MUST mener plusieurs appels de notation ou lots de synthèse en même temps, 10 au plus. Les limites de FR-013,
   FR-014 et FR-018 valent pour l'ensemble des appels du run ; les appels déjà en cours peuvent se terminer.
-- **FR-017**: Pour l'évaluation comme pour la synthèse, le système MUST distinguer les échecs de contenu (réponse
-  illisible, vide ou au score invalide, contenu ou demande refusés) de ceux du service (délai, réseau, limite de débit,
-  indisponibilité). Un échec de contenu lors d'une évaluation est propre à l'article (spec 001, FR-009).
-- **FR-018**: Le système MUST NOT commencer d'évaluation plus de 20 minutes après le début du run, ni aucun
-  appel, nouvelle tentative comprise, après 25 minutes. Les articles non évalués sont reportés et journalisés
+- **FR-017**: Pour la notation comme pour la synthèse, le système MUST distinguer les échecs de contenu (réponse
+  illisible, vide ou à la note invalide, contenu ou demande refusés) de ceux du service (délai, réseau, limite de débit,
+  indisponibilité). Un échec de contenu lors d'une notation est propre à l'article (spec 001, FR-009).
+- **FR-018**: Le système MUST NOT commencer de notation plus de 20 minutes après le début du run, ni aucun
+  appel, nouvelle tentative comprise, après 25 minutes. Les articles non notés sont reportés et journalisés
   (spec 001, FR-011). Une synthèse non lancée compte comme un échec du service.
 
 **Modèles et contenus**
 
 - **FR-015**: Le système MUST permettre de choisir séparément, par la seule configuration, le modèle de chacun des
-  trois rôles : filtrage (notation), regroupement (y compris le rapprochement de FR-026) et synthèse.
+  trois rôles : notation, regroupement (y compris le rapprochement de FR-026) et synthèse.
 - **FR-030**: Le système MUST NOT donner au LLM d'outil ni d'accès au web, aux fichiers ou aux secrets : chaque appel
   reçoit du texte et renvoie du texte.
 - **FR-031**: Avant tout appel, le système MUST retirer des contenus transmis, y compris des fiches et des synthèses déjà publiées,
@@ -294,15 +294,15 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 
 ### Key Entities
 
-- **Évaluation** : score, raison et, pour un article retenu, fiche.
-- **Fiche** : faits d'un article, écrits pendant son évaluation ; matière du regroupement et de la synthèse, remplacée
+- **Résultat de notation** : note, raison et, pour un article retenu, fiche.
+- **Fiche** : faits d'un article, écrits pendant sa notation ; matière du regroupement et de la synthèse, remplacée
   par le résumé du flux si elle manque.
 - **Contenu d'article** : texte de la page ou, à défaut, résumé du flux ; n'existe que pendant le run.
 - **Sujet** : un ou plusieurs articles sur le même événement, dont au moins un nouveau ; note et nombre d'articles
   selon FR-028.
 - **Sujet publié** : dernière parution d'un sujet, conservée 14 jours (FR-027).
 - **Synthèse** : titre et texte d'un sujet, indicateur d'échec partiel.
-- **Rôle LLM** : filtrage, regroupement ou synthèse, associé par la configuration à un modèle et à un réglage de
+- **Rôle LLM** : notation, regroupement ou synthèse, associé par la configuration à un modèle et à un réglage de
   raisonnement (FR-036).
 
 ## Success Criteria *(mandatory)*
@@ -314,7 +314,7 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 - **SC-003**: 100 % des réponses invalides sont comptées comme échecs et aucune comme rejet.
 - **SC-004**: Pendant l'essai, au moins 90 % des événements couverts par plusieurs articles dans un même bulletin
   n'y ont qu'une entrée.
-- **SC-006**: Pendant l'essai, au moins 80 % des articles évalués le sont à partir de leur page.
+- **SC-006**: Pendant l'essai, au moins 80 % des articles notés le sont à partir de leur page.
 - **SC-005**: Aucun lien publié dans une synthèse n'est absent des articles fournis.
 
 ## Assumptions
@@ -323,18 +323,18 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 - Le seuil de 4 représente, d'après deux mois de `veille` sans arXiv, une médiane de 37 articles par jour de semaine
   (72 au plus) et de 7 le week-end, contre 63 et 10 avec un seuil de 3.
 - Un seul fournisseur LLM (constitution, II) ; les modèles de départ sont ceux de `veille`. Le
-  regroupement commence avec le même modèle que le filtrage ; le propriétaire en choisira un autre après des essais.
+  regroupement commence avec le même modèle que la notation ; le propriétaire en choisira un autre après des essais.
 - Si SC-004 n'est pas atteint, on ajuste d'abord la consigne de regroupement, puis on change son modèle.
 - Sans catégories, le regroupement est une étape à part : tous les articles retenus ne tiennent pas dans un seul
   appel de synthèse, et des lots formés au hasard sépareraient les articles d'un même événement.
 - L'extraction du texte utilise trafilatura (choix du propriétaire, 2026-12-21). Lors d'un test sur le digest de
   `veille` du même jour, 43 pages sur 46 ont été ouvertes et toutes ont donné un texte exploitable, environ 40
   fois plus court que la page.
-- Lire toutes les pages avant l'évaluation est rapide et gratuit : le 2026-12-22, 141 des 143 articles parus en 24 heures
+- Lire toutes les pages avant la notation est rapide et gratuit : le 2026-12-22, 141 des 143 articles parus en 24 heures
   ont donné un texte exploitable, en 5 secondes depuis un poste personnel. Le résumé du flux, lui, compte 255 caractères
   en médiane et moins de 200 pour un article sur trois. Le temps de lecture depuis GitHub reste à mesurer.
 - Un détail absent de la fiche manque à la synthèse. Si l'essai montre des pertes gênantes, la synthèse recevra de
   nouveau le texte de la page, pour environ 0,60 $ de plus par mois (estimation).
 - **Hors périmètre** : pages exigeant une connexion ou un navigateur, classement par
-  thème ou catégorie, apprentissage des préférences, évaluations par lots.
+  thème ou catégorie, apprentissage des préférences, notation par lots.
 - **Dépendances** : la spec 001 fournit les articles ; la spec 003 publie et fixe le résultat du run.

@@ -23,8 +23,6 @@ rejoint sa spec, et son historique rejoint `CHANGELOG.md`.
   - R6 : constituer le jeu de référence (fait, à noter).
   - R7 : ajouter à la spec 002 un critère d'accord avec le jeu de référence, et en faire une condition de la bascule.
   - R8 : écrire la grille complète dans `docs/notes-plan.md`.
-- **Push bloqué** : GitHub refuse l'écriture sur `julienoh/super_rss` (403). Le jeton doit avoir le droit d'écrire sur le
-  contenu du dépôt.
 
 ## Backlog
 

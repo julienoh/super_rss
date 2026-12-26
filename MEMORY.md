@@ -1,0 +1,51 @@
+# Travaux en cours et questions ouvertes
+
+Selon la constitution, ce fichier ne contient que les travaux en cours et les questions ouvertes. Une décision prise
+rejoint sa spec, et son historique rejoint `CHANGELOG.md`.
+
+## En cours
+
+- **Jeu de référence** : 92 articles et 16 événements à noter par le propriétaire (`docs/jeu-reference/`), sur la page
+  de notation hébergée sur claude.ai. Une fois la notation terminée, il faut reporter les notes dans les CSV puis les
+  comparer à celles de `veille`.
+- **Refonte de la notation** : remplacer la grille de 1 à 5 par des signaux pondérés à la manière d'un anti-spam. Le
+  modèle repère des exclusions et des signaux, le code les pèse. Les sujets reçoivent un bonus de couverture selon le
+  nombre de sources distinctes, et le seuil s'applique au sujet. Les poids sont à régler sur le jeu de référence avant
+  de modifier la spec 002. Décisions ouvertes :
+  - le bonus de couverture ne compte-t-il que les nouveaux articles ? (recommandé : oui) ;
+  - les articles exclus figurent-ils dans le journal avec leur motif ? (recommandé : oui).
+- **Grille actuelle**, en attendant la refonte : appliquer les recommandations R1 à R8 de l'audit du 2026-12-25.
+  - R1 : vérifier les exclusions avant de chercher la note la plus haute.
+  - R2 : réserver la note 5 aux signaux vérifiables qui demandent une action.
+  - R3 : remonter en note 4 les retours d'expérience et l'open source utile.
+  - R4 : préciser les critères IA.
+  - R5 : noter l'événement, pas le ton de l'article.
+  - R6 : constituer le jeu de référence (fait, à noter).
+  - R7 : ajouter à la spec 002 un critère d'accord avec le jeu de référence, et en faire une condition de la bascule.
+  - R8 : écrire la grille complète dans `docs/notes-plan.md`.
+- **Push bloqué** : GitHub refuse l'écriture sur `julienoh/super_rss` (403). Le jeton doit avoir le droit d'écrire sur le
+  contenu du dépôt.
+
+## Backlog
+
+### Spec 005 — Retour de lecture (après la bascule)
+
+Faire profiter la notation de l'avis du lecteur, sans compter les clics.
+
+Les clics sont écartés pour cinq raisons :
+- un digest réussi évite justement d'ouvrir l'article ;
+- le clic dépend de la position et du titre, ce qui crée une boucle ;
+- risque de bulle : on ne verrait plus ce qu'on doit savoir sans le lire ;
+- trop peu de données pour un seul lecteur ;
+- impossible sans serveur (principe I).
+
+Approche retenue :
+- **Avis explicite** sous chaque entrée du bulletin : « Plus de ce genre », « Moins », « Suivre cet événement ». Chaque
+  lien ouvre une issue GitHub déjà remplie, dans un dépôt privé pour ne pas exposer les habitudes de lecture. Le run
+  suivant lit ces issues.
+- **Usage des avis** : ils enrichissent le jeu de référence. Les poids ne changent pas tout seuls : on rejoue le jeu
+  enrichi, et le propriétaire valide chaque nouveau réglage. La notation reste déterministe et lisible dans le journal.
+- **Suivre un événement** : les suites d'un événement suivi reçoivent un bonus pendant 14 jours, en s'appuyant sur la
+  mémoire des sujets publiés (spec 002, FR-027).
+
+Prérequis : la notation par signaux pondérés et le jeu de référence en service.

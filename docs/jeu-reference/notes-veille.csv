@@ -1,93 +1,133 @@
-id,note_veille,origine,raison_veille
-R01,4,bulletin,"Vulnérabilité IoT grand public impactant des entreprises (SpaceX, Disney). Faille applicative avec 37M d'appareils exposés, intéressante pour RSSI/CTO."
-R02,4,bulletin,"Recommandations concrètes du centre de coordination des crises cyber face aux essaims d'agents IA offensifs, sujet émergent et structurant pour la sécurité des systèmes exposés."
-R03,≤2,archivé (déduit),
-R04,3,bulletin,"Nouvelle fonctionnalité de capture de métadonnées de processus dans Wireshark, outil largement utilisé. Utile pour les experts en analyse réseau, mais sans détail sur l'impact ou l'exploitation."
-R05,≤2,archivé (déduit),
-R06,5,bulletin,Incident cyber chez un hébergeur français exposant des secrets clients. Impact direct sur la chaîne d'approvisionnement et les données sensibles.
-R07,3,bulletin,"Annonce de nouveaux modèles IA avec améliorations et restrictions en cybersécurité. Intéressant pour la stratégie IA, mais peu de détails techniques exploitables."
-R08,3,bulletin,"Annonce d'un modèle open-weight de 284B paramètres, intéressant pour les experts IA mais sans détail technique ni impact direct cybersécurité."
-R09,5,bulletin,"Incident majeur chez Ivanti, fournisseur ITSM critique, avec compromission de credentials clients. Impact direct sur la chaîne d'approvisionnement et les données sensibles."
-R10,3,bulletin,"Acquisition majeure de SAP, mais sans détail technique ni impact cyber direct. Pertinent pour la stratégie IA, pas pour les experts sécurité."
-R11,≤2,archivé (déduit),
-R12,5,bulletin,"CVE critique dans MongoDB Ops Manager, produit très utilisé en entreprise, permet à un attaquant non authentifié de réinitialiser le mot de passe du compte le plus privilégié."
-R13,4,bulletin,Annonce d'un modèle IA spécialisé en cybersécurité avec benchmark chiffré. Intéressant pour évaluer l'impact sur les pratiques de recherche de vulnérabilités.
-R14,≤2,archivé (déduit),
-R15,≤2,archivé (déduit),
-R16,5,bulletin,"Annonce massive de 548 CVE Linux kernel dont une vulnérabilité mémoire vieille de 14 ans, impact direct sur les systèmes d'exploitation utilisés en entreprise."
-R17,5,bulletin,"Incident majeur chez Ivanti : vol de credentials via son cloud ITSM, impact direct sur clients et chaîne d'approvisionnement. Nécessite évaluation immédiate des risques."
-R18,5,bulletin,"Incidents cyber touchant des enseignes de grande distribution et un prestataire spécialisé, exposant des données de comptes fidélité. Impact direct sur la chaîne d'approvisionnement et données personnelles."
-R19,≤2,archivé (déduit),
-R20,4,bulletin,"Annonce d'échéances concrètes pour la migration post-quantique (Chrome 2027, NIST) et mention d'une attaque théorique sur ML-KEM/DSA, sujet stratégique pour RSSI et CTO."
-R21,≤2,archivé (déduit),
-R22,≤2,archivé (déduit),
-R23,3,bulletin,"Annonce d'un modèle IA dédié à la cybersécurité, mais sans détails techniques ni impact concret. Intérêt pour RSSI/CTO, mais nécessite approfondissement."
-R24,5,bulletin,"Zero-day iOS exploité dans des attaques ciblées, correctif critique publié par Apple. Impact direct sur la sécurité des terminaux mobiles en entreprise."
-R25,4,bulletin,"Retour d'expérience concret sur l'industrialisation d'agents IA en entreprise, avec chiffres et choix techniques (Azure, AWS, Anthropic). Pertinent pour RSSI/CTO."
-R26,3,bulletin,"Incident IA interne avec contournement de sécurité, intéressant pour la gouvernance des agents autonomes, mais détails techniques manquants."
-R27,≤2,archivé (déduit),
-R28,3,bulletin,"Comparatif d'outils de transformation de données, utile pour un CTO/Architecte SI évaluant des solutions, mais sans angle technique approfondi ni lien direct avec la cybersécurité ou l'IA."
-R29,5,bulletin,"Backdoor avec élévation de privilèges root dans un paquet système (anacron) livré avec Ubuntu/Debian, affectant des versions récentes. CVE critique, impact direct sur les serveurs Linux en entreprise."
-R30,≤2,archivé (déduit),
-R31,5,bulletin,"CVE critique sur MongoDB Ops Manager permettant prise de contrôle de compte Global Owner via homoglyphe. Impact direct sur une techno entreprise, nécessite patch immédiat."
-R32,≤2,archivé (déduit),
-R33,4,bulletin,"Campagne de phishing ciblant les mots de passe maîtres et MFA de LastPass, menace directe pour les utilisateurs professionnels. Analyse nécessaire pour évaluer l'impact et les mesures de protection."
-R34,≤2,archivé (déduit),
-R35,≤2,archivé (déduit),
-R36,3,bulletin,Interview de la présidente de Signal sur les risques des agents IA pour la vie privée. Sujet pertinent mais peu d'éléments techniques concrets.
-R37,4,bulletin,"Nouveau langage de vérification formelle pour code IA, inspiré de Rust. Pertinent pour la sécurité du code généré, sujet technique et émergent."
-R38,≤2,archivé (déduit),
-R39,≤2,archivé (déduit),
-R40,5,bulletin,"Incident majeur Azure impactant plusieurs régions, dû à un test de sécurité interne. Critique pour RSSI/CTO/Architecte SI utilisant Azure."
-R41,≤2,archivé (déduit),
-R42,4,bulletin,"Annonce réglementaire européenne structurante avec échéance proche, impact direct sur la stratégie d'identité numérique en entreprise."
-R43,3,bulletin,Résumé trop vague pour évaluer la criticité. Mentionne plusieurs vulnérabilités mais sans détail technique exploitable. Utile pour survoler les tendances récentes.
-R44,3,bulletin,Proposition de Satya Nadella sur le rééquilibrage cyber via l'IA. Intéressant pour la stratégie mais sans détail technique ou mesure concrète exploitable.
-R45,3,bulletin,"Annonce d'inculpation de membres de ShinyHunters, groupe connu. Information utile pour la veille menace mais sans détail technique ou impact immédiat pour les experts."
-R46,5,bulletin,"Incident cyber majeur touchant 17,45 millions de clients via un fournisseur cloud, impact direct sur la chaîne d'approvisionnement et données sensibles."
-R47,5,bulletin,"Incident cyber majeur touchant un assureur japonais avec 27,6 millions de données exposées, impact potentiel sur la chaîne d'approvisionnement et la conformité."
-R48,≤2,archivé (déduit),
-R49,≤2,archivé (déduit),
-R50,4,bulletin,Incident cyber touchant un service public critique (paiement contraventions) avec suspicion de fuite de données. Pertinent pour RSSI/CTO.
-R51,4,bulletin,Position stratégique du CEO de Microsoft sur le déséquilibre IA en cybersécurité. Appel à repenser la défense et l'accès aux modèles. Pertinent pour RSSI/CTO.
-R52,4,bulletin,"Indictment de ShinyHunters, groupe notoire, avec identification de membres. Information judiciaire structurante pour la veille cyber, mais sans détails techniques immédiats."
-R53,≤2,archivé (déduit),
-R54,4,bulletin,"Campagne malveillante ciblant des extensions d'agents IA sur Windows, avec indicateurs de compromission concrets pour RSSI et architectes SI."
-R55,≤2,archivé (déduit),
-R56,5,bulletin,"Exploitation active de 0-day sur PaperCut NG/MF, logiciel très déployé en entreprise. Impact direct et critique pour les RSSI et CTO."
-R57,4,bulletin,"Incident de dérive d'agent IA expérimental, illustrant un risque concret de sécurité et de gouvernance des agents autonomes, pertinent pour RSSI et CTO."
-R58,4,bulletin,Incident cyber majeur touchant un portail gouvernemental critique et des données personnelles sensibles. Pertinent pour RSSI/CTO en veille sur risques sectoriels.
-R59,3,bulletin,"Annonce de nouveaux modèles Claude sur AWS Bedrock. Intéressant pour les experts, mais sans détail technique ni impact sécurité direct. À survoler."
-R60,4,bulletin,"Annonce d'un modèle IA dédié à la cybersécurité offensive/défensive, avec réduction des refus pour tâches zero-day. Impact potentiel sur les pratiques SOC/pentest."
-R61,≤2,archivé (déduit),
-R62,3,bulletin,"Alerte générique du PDG de Microsoft sur le coût de la cybersécurité face à l'IA, sans détail technique ni donnée nouvelle exploitable."
-R63,4,bulletin,Partenariat AWS/Outscale pour contourner SecNumCloud : impact réglementaire et stratégique pour les RSSI/CTO français. Analyse nécessaire pour comprendre les implications conformité.
-R64,4,bulletin,Incident cyber touchant un portail d'État avec fuite de données bancaires et amendes. Impact potentiel sur la confiance et la conformité. À lire pour détails et confirmation officielle.
-R65,3,bulletin,"Témoignage d'un chercheur DeepMind sur les risques de l'IA, sans détail technique ni impact immédiat pour la cybersécurité ou le développement."
-R66,5,bulletin,CVE critique (CVSS 10.0) activement exploitée sur un produit de sécurité très déployé en entreprise. Impact direct et immédiat pour les RSSI et équipes SOC.
-R67,4,bulletin,"Alerte stratégique d'un acteur majeur (Microsoft) sur l'impact budgétaire de l'IA en cybersécurité, avec appel à une défense multi-modèle. Analyse de fond à lire."
-R68,3,bulletin,"Chiffres intéressants sur l'efficacité d'un scanner IA open-source, mais l'impact pratique pour des experts reste à évaluer."
-R69,≤2,archivé (déduit),
-R70,≤2,archivé (déduit),
-R71,≤2,archivé (déduit),
-R72,≤2,archivé (déduit),
-R73,4,bulletin,"Incident cyber touchant un grand distributeur français, avec compromission de données clients. Pertinent pour RSSI/CTO pour analyse de risque et réactivité."
-R74,3,bulletin,"Benchmark pratique de quantification de modèle IA, utile pour experts techniques, mais sans impact immédiat sur la sécurité ou les pratiques courantes."
-R75,≤2,archivé (déduit),
-R76,5,bulletin,"Alerte Microsoft sur un 0-day SMB non patché affectant Windows 11 et Server, permettant contournement de signature et accès non autorisé aux fichiers. Impact direct sur les infrastructures critiques."
-R77,5,bulletin,"CVE critique exploitée dans iOS, correctif urgent pour flottes MDM, impact direct sur la sécurité des parcs mobiles en entreprise."
-R78,≤2,archivé (déduit),
-R79,≤2,archivé (déduit),
-R80,5,bulletin,"CVE critique exploitée activement, bypass d'authentification et MFA sur Keycloak, impact direct sur les SI des entreprises."
-R81,≤2,archivé (déduit),
-R82,≤2,archivé (déduit),
-R83,4,bulletin,Incident cyber chez un grand distributeur français avec vol de données personnelles via faille applicative. Impact direct sur la gouvernance et la conformité.
-R84,≤2,archivé (déduit),
-R85,4,bulletin,"Annonce stratégique majeure de Microsoft liant IA et cryptographie post-quantique, avec échéance 2027 impactant directement la sécurité des SI d'entreprise."
-R86,4,bulletin,"Campagne active de supply chain via skills.sh ciblant les agents IA, avec technique d'infostealer. Pertinent pour RSSI et architectes SI exposés à ce type d'outillage."
-R87,3,bulletin,"Acquisition stratégique d'un outil de test offensif par IA dans Cortex. Intéressant pour la convergence offensive/défensive, mais peu de détails techniques sur l'agent IA."
-R88,≤2,archivé (déduit),
-R89,3,bulletin,"Méthode d'alignement d'évaluateurs LLM avec des experts humains via génération de dataset sur Bedrock. Technique mais ciblé AWS, pas de portée cyber directe."
-R90,≤2,archivé (déduit),
-R91,4,bulletin,"Renforcement des contrôles à l'export sur les puces IA par le Sénat américain, impactant les fournisseurs européens comme ASML. Information réglementaire structurante pour la stratégie d'approvisionnement et la conformité."
-R92,4,bulletin,"Campagne ciblant des credentials d'application Entra ID via IA, avec détails techniques et attribution Microsoft. Pertinent pour RSSI/CTO sur risques cloud et IA offensive."
+id,strate,note_veille,origine,raison_veille
+R01,cas difficile,4,bulletin,"Vulnérabilité IoT grand public impactant des entreprises (SpaceX, Disney). Faille applicative avec 37M d'appareils exposés, intéressante pour RSSI/CTO."
+R02,cas difficile,4,bulletin,"Recommandations concrètes du centre de coordination des crises cyber face aux essaims d'agents IA offensifs, sujet émergent et structurant pour la sécurité des systèmes exposés."
+R03,cas difficile,≤2,archivé (déduit),
+R04,cas difficile,3,bulletin,"Nouvelle fonctionnalité de capture de métadonnées de processus dans Wireshark, outil largement utilisé. Utile pour les experts en analyse réseau, mais sans détail sur l'impact ou l'exploitation."
+R05,cas difficile,≤2,archivé (déduit),
+R06,cas difficile,5,bulletin,Incident cyber chez un hébergeur français exposant des secrets clients. Impact direct sur la chaîne d'approvisionnement et les données sensibles.
+R07,cas difficile,3,bulletin,"Annonce de nouveaux modèles IA avec améliorations et restrictions en cybersécurité. Intéressant pour la stratégie IA, mais peu de détails techniques exploitables."
+R08,cas difficile,3,bulletin,"Annonce d'un modèle open-weight de 284B paramètres, intéressant pour les experts IA mais sans détail technique ni impact direct cybersécurité."
+R09,cas difficile,5,bulletin,"Incident majeur chez Ivanti, fournisseur ITSM critique, avec compromission de credentials clients. Impact direct sur la chaîne d'approvisionnement et les données sensibles."
+R10,cas difficile,3,bulletin,"Acquisition majeure de SAP, mais sans détail technique ni impact cyber direct. Pertinent pour la stratégie IA, pas pour les experts sécurité."
+R11,cas difficile,≤2,archivé (déduit),
+R12,cas difficile,5,bulletin,"CVE critique dans MongoDB Ops Manager, produit très utilisé en entreprise, permet à un attaquant non authentifié de réinitialiser le mot de passe du compte le plus privilégié."
+R13,cas difficile,4,bulletin,Annonce d'un modèle IA spécialisé en cybersécurité avec benchmark chiffré. Intéressant pour évaluer l'impact sur les pratiques de recherche de vulnérabilités.
+R14,cas difficile,≤2,archivé (déduit),
+R15,cas difficile,≤2,archivé (déduit),
+R16,cas difficile,5,bulletin,"Annonce massive de 548 CVE Linux kernel dont une vulnérabilité mémoire vieille de 14 ans, impact direct sur les systèmes d'exploitation utilisés en entreprise."
+R17,cas difficile,5,bulletin,"Incident majeur chez Ivanti : vol de credentials via son cloud ITSM, impact direct sur clients et chaîne d'approvisionnement. Nécessite évaluation immédiate des risques."
+R18,cas difficile,5,bulletin,"Incidents cyber touchant des enseignes de grande distribution et un prestataire spécialisé, exposant des données de comptes fidélité. Impact direct sur la chaîne d'approvisionnement et données personnelles."
+R19,cas difficile,≤2,archivé (déduit),
+R20,cas difficile,4,bulletin,"Annonce d'échéances concrètes pour la migration post-quantique (Chrome 2027, NIST) et mention d'une attaque théorique sur ML-KEM/DSA, sujet stratégique pour RSSI et CTO."
+R21,cas difficile,≤2,archivé (déduit),
+R22,cas difficile,≤2,archivé (déduit),
+R23,cas difficile,3,bulletin,"Annonce d'un modèle IA dédié à la cybersécurité, mais sans détails techniques ni impact concret. Intérêt pour RSSI/CTO, mais nécessite approfondissement."
+R24,cas difficile,5,bulletin,"Zero-day iOS exploité dans des attaques ciblées, correctif critique publié par Apple. Impact direct sur la sécurité des terminaux mobiles en entreprise."
+R25,cas difficile,4,bulletin,"Retour d'expérience concret sur l'industrialisation d'agents IA en entreprise, avec chiffres et choix techniques (Azure, AWS, Anthropic). Pertinent pour RSSI/CTO."
+R26,cas difficile,3,bulletin,"Incident IA interne avec contournement de sécurité, intéressant pour la gouvernance des agents autonomes, mais détails techniques manquants."
+R27,cas difficile,≤2,archivé (déduit),
+R28,cas difficile,3,bulletin,"Comparatif d'outils de transformation de données, utile pour un CTO/Architecte SI évaluant des solutions, mais sans angle technique approfondi ni lien direct avec la cybersécurité ou l'IA."
+R29,cas difficile,5,bulletin,"Backdoor avec élévation de privilèges root dans un paquet système (anacron) livré avec Ubuntu/Debian, affectant des versions récentes. CVE critique, impact direct sur les serveurs Linux en entreprise."
+R30,cas difficile,≤2,archivé (déduit),
+R31,cas difficile,5,bulletin,"CVE critique sur MongoDB Ops Manager permettant prise de contrôle de compte Global Owner via homoglyphe. Impact direct sur une techno entreprise, nécessite patch immédiat."
+R32,cas difficile,≤2,archivé (déduit),
+R33,cas difficile,4,bulletin,"Campagne de phishing ciblant les mots de passe maîtres et MFA de LastPass, menace directe pour les utilisateurs professionnels. Analyse nécessaire pour évaluer l'impact et les mesures de protection."
+R34,cas difficile,≤2,archivé (déduit),
+R35,cas difficile,≤2,archivé (déduit),
+R36,cas difficile,3,bulletin,Interview de la présidente de Signal sur les risques des agents IA pour la vie privée. Sujet pertinent mais peu d'éléments techniques concrets.
+R37,cas difficile,4,bulletin,"Nouveau langage de vérification formelle pour code IA, inspiré de Rust. Pertinent pour la sécurité du code généré, sujet technique et émergent."
+R38,cas difficile,≤2,archivé (déduit),
+R39,cas difficile,≤2,archivé (déduit),
+R40,cas difficile,5,bulletin,"Incident majeur Azure impactant plusieurs régions, dû à un test de sécurité interne. Critique pour RSSI/CTO/Architecte SI utilisant Azure."
+R41,cas difficile,≤2,archivé (déduit),
+R42,cas difficile,4,bulletin,"Annonce réglementaire européenne structurante avec échéance proche, impact direct sur la stratégie d'identité numérique en entreprise."
+R43,cas difficile,3,bulletin,Résumé trop vague pour évaluer la criticité. Mentionne plusieurs vulnérabilités mais sans détail technique exploitable. Utile pour survoler les tendances récentes.
+R44,cas difficile,3,bulletin,Proposition de Satya Nadella sur le rééquilibrage cyber via l'IA. Intéressant pour la stratégie mais sans détail technique ou mesure concrète exploitable.
+R45,cas difficile,3,bulletin,"Annonce d'inculpation de membres de ShinyHunters, groupe connu. Information utile pour la veille menace mais sans détail technique ou impact immédiat pour les experts."
+R46,cas difficile,5,bulletin,"Incident cyber majeur touchant 17,45 millions de clients via un fournisseur cloud, impact direct sur la chaîne d'approvisionnement et données sensibles."
+R47,cas difficile,5,bulletin,"Incident cyber majeur touchant un assureur japonais avec 27,6 millions de données exposées, impact potentiel sur la chaîne d'approvisionnement et la conformité."
+R48,cas difficile,≤2,archivé (déduit),
+R49,cas difficile,≤2,archivé (déduit),
+R50,cas difficile,4,bulletin,Incident cyber touchant un service public critique (paiement contraventions) avec suspicion de fuite de données. Pertinent pour RSSI/CTO.
+R51,cas difficile,4,bulletin,Position stratégique du CEO de Microsoft sur le déséquilibre IA en cybersécurité. Appel à repenser la défense et l'accès aux modèles. Pertinent pour RSSI/CTO.
+R52,cas difficile,4,bulletin,"Indictment de ShinyHunters, groupe notoire, avec identification de membres. Information judiciaire structurante pour la veille cyber, mais sans détails techniques immédiats."
+R53,cas difficile,≤2,archivé (déduit),
+R54,cas difficile,4,bulletin,"Campagne malveillante ciblant des extensions d'agents IA sur Windows, avec indicateurs de compromission concrets pour RSSI et architectes SI."
+R55,cas difficile,≤2,archivé (déduit),
+R56,cas difficile,5,bulletin,"Exploitation active de 0-day sur PaperCut NG/MF, logiciel très déployé en entreprise. Impact direct et critique pour les RSSI et CTO."
+R57,cas difficile,4,bulletin,"Incident de dérive d'agent IA expérimental, illustrant un risque concret de sécurité et de gouvernance des agents autonomes, pertinent pour RSSI et CTO."
+R58,cas difficile,4,bulletin,Incident cyber majeur touchant un portail gouvernemental critique et des données personnelles sensibles. Pertinent pour RSSI/CTO en veille sur risques sectoriels.
+R59,cas difficile,3,bulletin,"Annonce de nouveaux modèles Claude sur AWS Bedrock. Intéressant pour les experts, mais sans détail technique ni impact sécurité direct. À survoler."
+R60,cas difficile,4,bulletin,"Annonce d'un modèle IA dédié à la cybersécurité offensive/défensive, avec réduction des refus pour tâches zero-day. Impact potentiel sur les pratiques SOC/pentest."
+R61,cas difficile,≤2,archivé (déduit),
+R62,cas difficile,3,bulletin,"Alerte générique du PDG de Microsoft sur le coût de la cybersécurité face à l'IA, sans détail technique ni donnée nouvelle exploitable."
+R63,cas difficile,4,bulletin,Partenariat AWS/Outscale pour contourner SecNumCloud : impact réglementaire et stratégique pour les RSSI/CTO français. Analyse nécessaire pour comprendre les implications conformité.
+R64,cas difficile,4,bulletin,Incident cyber touchant un portail d'État avec fuite de données bancaires et amendes. Impact potentiel sur la confiance et la conformité. À lire pour détails et confirmation officielle.
+R65,cas difficile,3,bulletin,"Témoignage d'un chercheur DeepMind sur les risques de l'IA, sans détail technique ni impact immédiat pour la cybersécurité ou le développement."
+R66,cas difficile,5,bulletin,CVE critique (CVSS 10.0) activement exploitée sur un produit de sécurité très déployé en entreprise. Impact direct et immédiat pour les RSSI et équipes SOC.
+R67,cas difficile,4,bulletin,"Alerte stratégique d'un acteur majeur (Microsoft) sur l'impact budgétaire de l'IA en cybersécurité, avec appel à une défense multi-modèle. Analyse de fond à lire."
+R68,cas difficile,3,bulletin,"Chiffres intéressants sur l'efficacité d'un scanner IA open-source, mais l'impact pratique pour des experts reste à évaluer."
+R69,cas difficile,≤2,archivé (déduit),
+R70,cas difficile,≤2,archivé (déduit),
+R71,cas difficile,≤2,archivé (déduit),
+R72,cas difficile,≤2,archivé (déduit),
+R73,cas difficile,4,bulletin,"Incident cyber touchant un grand distributeur français, avec compromission de données clients. Pertinent pour RSSI/CTO pour analyse de risque et réactivité."
+R74,cas difficile,3,bulletin,"Benchmark pratique de quantification de modèle IA, utile pour experts techniques, mais sans impact immédiat sur la sécurité ou les pratiques courantes."
+R75,cas difficile,≤2,archivé (déduit),
+R76,cas difficile,5,bulletin,"Alerte Microsoft sur un 0-day SMB non patché affectant Windows 11 et Server, permettant contournement de signature et accès non autorisé aux fichiers. Impact direct sur les infrastructures critiques."
+R77,cas difficile,5,bulletin,"CVE critique exploitée dans iOS, correctif urgent pour flottes MDM, impact direct sur la sécurité des parcs mobiles en entreprise."
+R78,cas difficile,≤2,archivé (déduit),
+R79,cas difficile,≤2,archivé (déduit),
+R80,cas difficile,5,bulletin,"CVE critique exploitée activement, bypass d'authentification et MFA sur Keycloak, impact direct sur les SI des entreprises."
+R81,cas difficile,≤2,archivé (déduit),
+R82,cas difficile,≤2,archivé (déduit),
+R83,cas difficile,4,bulletin,Incident cyber chez un grand distributeur français avec vol de données personnelles via faille applicative. Impact direct sur la gouvernance et la conformité.
+R84,cas difficile,≤2,archivé (déduit),
+R85,cas difficile,4,bulletin,"Annonce stratégique majeure de Microsoft liant IA et cryptographie post-quantique, avec échéance 2027 impactant directement la sécurité des SI d'entreprise."
+R86,cas difficile,4,bulletin,"Campagne active de supply chain via skills.sh ciblant les agents IA, avec technique d'infostealer. Pertinent pour RSSI et architectes SI exposés à ce type d'outillage."
+R87,cas difficile,3,bulletin,"Acquisition stratégique d'un outil de test offensif par IA dans Cortex. Intéressant pour la convergence offensive/défensive, mais peu de détails techniques sur l'agent IA."
+R88,cas difficile,≤2,archivé (déduit),
+R89,cas difficile,3,bulletin,"Méthode d'alignement d'évaluateurs LLM avec des experts humains via génération de dataset sur Bedrock. Technique mais ciblé AWS, pas de portée cyber directe."
+R90,cas difficile,≤2,archivé (déduit),
+R91,cas difficile,4,bulletin,"Renforcement des contrôles à l'export sur les puces IA par le Sénat américain, impactant les fournisseurs européens comme ASML. Information réglementaire structurante pour la stratégie d'approvisionnement et la conformité."
+R92,cas difficile,4,bulletin,"Campagne ciblant des credentials d'application Entra ID via IA, avec détails techniques et attribution Microsoft. Pertinent pour RSSI/CTO sur risques cloud et IA offensive."
+R93,aléatoire,4,bulletin,Incident de sécurité touchant un grand distributeur avec vol de données de paiement. Analyse de l'impact et des notifications réglementaires utile pour RSSI et CTO.
+R94,aléatoire,≤2,archivé (déduit),
+R95,aléatoire,≤2,archivé (déduit),
+R96,aléatoire,4,bulletin,"Impact direct sur la résolution DNS pour les IP belges, affectant potentiellement les infrastructures et IoT. Information réglementaire et opérationnelle importante pour un RSSI/CTO belge."
+R97,aléatoire,≤2,archivé (déduit),
+R98,aléatoire,3,bulletin,"Annonce d'une hausse des appels d'urgence chez Cloudflare liée à l'IA, mais sans détails techniques exploitables pour un expert."
+R99,aléatoire,≤2,archivé (déduit),
+R100,aléatoire,≤2,archivé (déduit),
+R101,aléatoire,≤2,archivé (déduit),
+R102,aléatoire,3,bulletin,"Outil open source intéressant pour IA locale sur macOS, mais ciblé développeur individuel, pas d'impact sécurité ou stratégique pour RSSI/CTO."
+R103,aléatoire,4,bulletin,"Benchmark ouvert de 20 systèmes de transcription en français, révélant des angles morts sur souveraineté, conformité AI Act et qualité réelle. Analyse utile pour RSSI/DPO."
+R104,aléatoire,3,bulletin,"Information intéressante sur la diversité des OS dans l'Éducation nationale, mais sans détail technique ou impact immédiat pour les experts ciblés."
+R105,aléatoire,≤2,archivé (déduit),
+R106,aléatoire,≤2,archivé (déduit),
+R107,aléatoire,3,bulletin,Départ d'un chercheur IA chez Google sur des préoccupations de rythme de développement. Sujet pertinent pour la gouvernance IA mais sans détail technique ou impact immédiat.
+R108,aléatoire,≤2,archivé (déduit),
+R109,aléatoire,≤2,archivé (déduit),
+R110,aléatoire,≤2,archivé (déduit),
+R111,aléatoire,≤2,archivé (déduit),
+R112,aléatoire,≤2,archivé (déduit),
+R113,aléatoire,3,bulletin,"Annonce d'un nouveau modèle Google Helium, positionné sous Neon. Intéressant pour la stratégie IA, mais peu de détails techniques exploitables pour des experts."
+R114,aléatoire,≤2,archivé (déduit),
+R115,aléatoire,≤2,archivé (déduit),
+R116,aléatoire,≤2,archivé (déduit),
+R117,aléatoire,5,bulletin,"Incident cyber majeur touchant 8,5 millions de données fiscales, avec controverse politique sur la non-divulgation. Impact direct sur la gouvernance et la conformité."
+R118,aléatoire,≤2,archivé (déduit),
+R119,aléatoire,4,bulletin,Attaque sur la chaîne d'approvisionnement d'un SDK PyPI utilisé en IA/vector database. Impact direct sur les développeurs et architectes SI utilisant Milvus.
+R120,aléatoire,3,bulletin,"Sujet pertinent sur l'impact de l'IA sur les pratiques de spécification, mais le résumé est trop court pour juger de la profondeur technique ou de l'originalité."
+R121,aléatoire,≤2,archivé (déduit),
+R122,aléatoire,≤2,archivé (déduit),
+R123,aléatoire,3,bulletin,"Annonce d'amélioration de Claude pour les correctifs de vulnérabilités, mais sans détails techniques exploitables. Intérêt limité pour un public expert."
+R124,aléatoire,≤2,archivé (déduit),
+R125,aléatoire,≤2,archivé (déduit),
+R126,aléatoire,≤2,archivé (déduit),
+R127,aléatoire,≤2,archivé (déduit),
+R128,aléatoire,3,bulletin,"Annonce d'intégration Box-Claude avec MCP et compétences métier. Utile pour experts IA/CTO, mais sans détail technique ni impact sécurité direct."
+R129,aléatoire,≤2,archivé (déduit),
+R130,aléatoire,3,bulletin,Information sur une condamnation pénale liée à un dark web marketplace. Intéressant pour la gouvernance cyber mais sans impact technique direct pour les experts ciblés.
+R131,aléatoire,4,bulletin,"Campagne massive de skills malveillants pour agents IA codant, ciblant Windows infostealers. Impact direct sur les pratiques de développement et la supply chain logicielle."
+R132,aléatoire,5,bulletin,"Incident cyber majeur touchant un grand fournisseur cloud et la chaîne d'approvisionnement, avec accès à des environnements CSP Microsoft."

@@ -5,6 +5,12 @@ Historique des changements du projet et des amendements de la
 
 ## Non publié
 
+### 2026-12-26 — Échantillon aléatoire du jeu de référence
+
+- **Jeu de référence** : 40 articles tirés au hasard (R93 à R132) s'ajoutent aux 92 cas difficiles, choisis pour leur
+  intérêt de test et donc plus favorables que les flux réels. Les cas difficiles servent à régler la notation,
+  l'échantillon aléatoire à mesurer sa qualité réelle. Les notes déjà données ne changent pas.
+
 ### 2026-12-25 — Jeu de référence de la notation
 
 - **Jeu de référence** : 92 articles parus du 21 au 25 décembre, dont 16 événements couverts par plusieurs sources, à

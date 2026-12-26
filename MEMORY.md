@@ -5,7 +5,7 @@ rejoint sa spec, et son historique rejoint `CHANGELOG.md`.
 
 ## En cours
 
-- **Jeu de référence** : 92 articles et 16 événements à noter par le propriétaire (`docs/jeu-reference/`), sur la page
+- **Jeu de référence** : 132 articles (92 cas difficiles, 40 tirés au hasard) et 16 événements à noter par le propriétaire (`docs/jeu-reference/`), sur la page
   de notation hébergée sur claude.ai. Une fois la notation terminée, il faut reporter les notes dans les CSV puis les
   comparer à celles de `veille`.
 - **Refonte de la notation** : remplacer la grille de 1 à 5 par des signaux pondérés à la manière d'un anti-spam. Le

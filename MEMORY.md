@@ -11,9 +11,16 @@ rejoint sa spec, et son historique rejoint `CHANGELOG.md`.
 - **Refonte de la notation** : remplacer la grille de 1 à 5 par des signaux pondérés à la manière d'un anti-spam. Le
   modèle repère des exclusions et des signaux, le code les pèse. Les sujets reçoivent un bonus de couverture selon le
   nombre de sources distinctes, et le seuil s'applique au sujet. Les poids sont à régler sur le jeu de référence avant
-  de modifier la spec 002. Décisions ouvertes :
+  de modifier la spec 002.
+  - Les signaux partent des quatre types d'élément stratégique (spec 002, FR-037).
+  - Les poids envisagés favorisaient trop la gravité technique. Sur les 79 premières notes, PaperCut, activement
+    exploité, a 3, alors que des mouvements d'acteurs ont 5. À confirmer quand les 132 notes seront données.
+
+  Décisions ouvertes :
   - le bonus de couverture ne compte-t-il que les nouveaux articles ? (recommandé : oui) ;
-  - les articles exclus figurent-ils dans le journal avec leur motif ? (recommandé : oui).
+  - les articles exclus figurent-ils dans le journal avec leur motif ? (recommandé : oui) ;
+  - la justesse de l'élément stratégique (spec 002, SC-007) devient-elle une condition de la bascule (spec 004, FR-013) ?
+    (recommandé : oui).
 - **Grille actuelle**, en attendant la refonte : appliquer les recommandations R1 à R8 de l'audit du 2026-12-25.
   - R1 : vérifier les exclusions avant de chercher la note la plus haute.
   - R2 : réserver la note 5 aux signaux vérifiables qui demandent une action.

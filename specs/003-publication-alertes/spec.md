@@ -37,9 +37,13 @@ standard.
 3. **Given** un titre d'article contenant des balises ou un lien non web, **When** le bulletin est publié,
    **Then** les balises s'affichent comme du texte et le lien n'est pas actif.
 4. **Given** un bulletin ouvert, **When** il s'affiche, **Then** le lecteur ne voit que les titres, un par ligne,
-   au bord gauche du texte, par exemple « ▶ 5/5 - Anthropic publie Rattle ».
-5. **Given** un titre replié, **When** le lecteur clique dessus, **Then** la synthèse et les liens vers les sources
-   apparaissent sous le titre ; un second clic les masque.
+   au bord gauche du texte, et chaque titre énonce l'élément stratégique du sujet, par exemple « ▶ 5/5 - Identité
+   européenne : banques, télécoms, énergie et transports concernés dès fin 2027 ».
+5. **Given** un titre replié, **When** le lecteur clique dessus, **Then** le résumé stratégique, les conséquences et les
+   liens vers les sources apparaissent sous le titre ; un second clic les masque.
+6. **Given** une entrée dont l'article écrit une conséquence, **When** elle est dépliée, **Then** le lecteur voit une ligne
+   « Conséquence explicite : … », puis une ligne « Conséquence déduite IA : … ». Si l'article n'en écrit aucune, seule la
+   seconde apparaît.
 
 ---
 
@@ -119,6 +123,8 @@ vérifier l'ordre, la présence des cinq sujets et l'absence de toute raison.
 7. **Given** une entrée qui réunit un nouvel article et deux articles publiés un jour précédent, **When** elle est
    publiée, **Then** son titre se termine par « (3*) » et le lecteur voit d'abord le lien du nouvel article, puis,
    à la ligne, « Déjà paru : 4/5 ZDNet France (20/12) · 4/5 Le Monde Informatique (19/12) ».
+8. **Given** un sujet du jour sans élément stratégique et un sujet de la veille qui en a un, tous deux notés 4, **When** le
+   bulletin est publié, **Then** celui de la veille vient en premier.
 
 ---
 
@@ -172,8 +178,13 @@ sans anomalie.
 - **FR-004**: Le système MUST neutraliser tout texte issu d'un flux ou d'un LLM et ne rendre actifs que des
   liens web.
 - **FR-005**: Chaque entrée MUST se présenter comme un titre « note/5 - titre », replié à l'ouverture du bulletin. Un
-  clic sur le titre MUST afficher en dessous la synthèse et les liens vers les sources, sans quitter le bulletin.
-- **FR-022**: Les entrées MUST former une seule liste, sans intertitre ni catégorie, classée par jour, du plus
+  clic sur le titre MUST afficher en dessous, dans cet ordre, le résumé stratégique, les conséquences et les liens vers les
+  sources, sans quitter le bulletin.
+- **FR-026**: Chaque conséquence (spec 002, FR-039) MUST occuper sa propre ligne et commencer par « Conséquence
+  explicite : » ou « Conséquence déduite IA : ». Ces libellés MUST être ajoutés par le système, jamais repris du texte de la
+  synthèse. Une conséquence absente n'a pas de ligne.
+- **FR-022**: Les entrées MUST former une seule liste, sans intertitre ni catégorie. Celles qui ont un élément stratégique
+  (spec 002, FR-037) MUST précéder toutes les autres. Dans chacun de ces deux groupes, elles sont classées par jour, du plus
   récent au plus ancien, puis par note décroissante, puis par nombre d'articles décroissant. Le jour d'une entrée est
   celui, à l'heure de Paris, de son nouvel article le plus récent ; sans date, c'est le jour du bulletin.
 - **FR-020**: Chaque lien MUST s'afficher sous le nom de sa source, cliquable. L'adresse de l'article MUST NOT
@@ -243,7 +254,7 @@ sans anomalie.
 ### Key Entities
 
 - **Bulletin** : identifiant, date, titre, entrées classées selon FR-022, pied éventuel.
-- **Entrée** : note, titre, nombre d'articles, synthèse éventuelle, liens vers les articles cités.
+- **Entrée** : note, titre, nombre d'articles, résumé stratégique et conséquences éventuels, liens vers les articles cités.
 - **Résultat de run** : l'une des cinq valeurs, avec une cause pour « dégradé » et « échec ».
 - **Panne** : date de début, cause initiale, dernière cause, nombre de runs en échec.
 - **Silence** : suite de journées sans bulletin ni échec, déduite de la date du dernier bulletin et des résultats

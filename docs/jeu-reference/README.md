@@ -30,6 +30,11 @@ Un article exclu reçoit quand même une note : elle sert à vérifier que l'exc
 | `meme_evenement` | `oui` si tous les articles listés rapportent bien le même événement, sinon `non` et les numéros à retirer en commentaire |
 | `note` | La note que mérite l'événement, compte tenu de sa couverture par plusieurs sources |
 
+### `exemples-strategiques.md` : rien à remplir
+
+Dix entrées de bulletin au format visé, tirées d'articles déjà notés. Elles montrent ce qu'on attend du modèle : la partie
+stratégique de l'article, et non son résumé.
+
 ## Contenu
 
 Le jeu a deux strates, indiquées dans `notes-veille.csv` :

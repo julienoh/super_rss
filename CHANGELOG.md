@@ -5,6 +5,19 @@ Historique des changements du projet et des amendements de la
 
 ## Non publié
 
+### 2026-12-28 — Partie stratégique au lieu d'un résumé
+
+- **But** : le propriétaire ne veut pas un résumé des articles, mais la seule partie utile à un décideur : obligation ou
+  échéance, risque pour l'entreprise, mouvement d'acteur, chiffre ou retour d'expérience (spec 002, FR-037).
+- **Notation** : le même appel extrait d'abord cette partie, avec la phrase de l'article qui la prouve, puis donne la note.
+  Le code vérifie que la phrase existe (spec 002, FR-033 et FR-038).
+- **Bulletin** : le titre énonce l'élément stratégique ; le clic affiche un résumé stratégique, la « Conséquence explicite »
+  si l'article l'écrit, puis la « Conséquence déduite IA » (spec 002, FR-039 ; spec 003, FR-005 et FR-026).
+- **Articles sans élément stratégique** : note de 4 au plus et fin de liste (spec 003, FR-022).
+- **Texte lu** : 12 000 caractères par défaut au lieu de 6 000 (spec 002, FR-020).
+- **Coût estimé** : 1,65 à 2,10 $ par mois, au lieu de 1,00 à 1,30 $. Le nombre d'appels ne change pas.
+- **Exemples** : dix entrées au format visé, tirées du jeu de référence (`docs/jeu-reference/exemples-strategiques.md`).
+
 ### 2026-12-26 — Échantillon aléatoire du jeu de référence
 
 - **Jeu de référence** : 40 articles tirés au hasard (R93 à R132) s'ajoutent aux 92 cas difficiles, choisis pour leur

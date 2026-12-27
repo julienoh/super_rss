@@ -24,6 +24,13 @@
 
 - Q: Le raisonnement préalable du modèle doit-il être désactivé aussi pour le regroupement et la synthèse ? → A: Il est réglable par rôle : désactivé par défaut pour la notation ; le regroupement et la synthèse gardent le comportement par défaut du modèle. Quand il est actif, son budget est borné et ne peut pas couper la réponse.
 
+### Session 2026-12-27
+
+- Q: Dans un article, qu'est-ce qui est stratégique pour un décideur ? → A: Une obligation ou une échéance, un risque pour l'entreprise, un mouvement d'acteur, un chiffre ou un retour d'expérience. Le reste de l'article n'est pas résumé.
+- Q: Le modèle doit-il s'en tenir à l'article ou en déduire la conséquence pour un décideur ? → A: Les deux, séparément : « Conséquence explicite » quand l'article l'écrit, puis « Conséquence déduite IA ». Les deux sont affichées, sauf si elles sont identiques.
+- Q: Où lire la partie stratégique dans le bulletin ? → A: Dans le titre lui-même ; le clic affiche un résumé stratégique, puis les conséquences (spec 003, FR-005 et FR-026).
+- Q: Que devient un article retenu sans élément stratégique ? → A: Il est publié en fin de liste, avec une note de 4 au plus (spec 003, FR-022).
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Ne garder que les articles utiles (Priority: P1)
@@ -46,15 +53,18 @@ lesquels sont retenus, archivés ou en échec.
    page, sans menus ni publicités, et non sur le seul résumé du flux.
 5. **Given** un article dont la page est bloquée, trop lente ou sans texte, **When** il est noté, **Then** sa note
    s'appuie sur le résumé du flux et le repli est journalisé avec sa cause.
-6. **Given** un article retenu, **When** son résultat de notation est reçu, **Then** il contient aussi une fiche des faits de
-   l'article, sans appel supplémentaire.
+6. **Given** un article retenu, **When** son résultat de notation est reçu, **Then** il contient aussi une fiche : élément
+   stratégique, conséquence écrite dans l'article et faits, sans appel supplémentaire.
+7. **Given** un article sans élément stratégique, **When** le modèle lui donne 5, **Then** sa note est ramenée à 4.
+8. **Given** un élément stratégique dont la phrase de preuve ne figure pas dans le texte lu, **When** la réponse est
+   contrôlée, **Then** la note reste valide et le cas est signalé dans le journal du run.
 
 ---
 
 ### User Story 2 - Lire une synthèse sans répétition (Priority: P1)
 
-Le lecteur trouve l'essentiel en français, sujet par sujet. Un événement couvert par plusieurs sources
-y apparaît une seule fois.
+Le lecteur trouve en français, sujet par sujet, la seule partie utile à un décideur, sans résumé du reste de l'article.
+Un événement couvert par plusieurs sources y apparaît une seule fois.
 
 **Why this priority**: la synthèse est ce que le lecteur lit réellement.
 
@@ -68,7 +78,8 @@ vérifier que la synthèse contient trois entrées et que la première cite ses 
 2. **Given** plusieurs articles sur le même événement, quelles que soient leurs sources, **When** la synthèse est
    produite, **Then** ils forment un seul sujet qui cite chaque source.
 3. **Given** 200 articles retenus, **When** la synthèse est produite, **Then** elle porte sur 140 articles au
-   plus, en commençant par les sujets les mieux notés, et les autres sont journalisés.
+   plus, en commençant par les sujets qui ont un élément stratégique, puis par les mieux notés, et les autres sont
+   journalisés.
 4. **Given** des articles retenus avec leur fiche, **When** le regroupement puis la synthèse sont demandés, **Then**
    ils reçoivent les fiches ou, si l'une manque, le résumé du flux, jamais le texte des pages.
 5. **Given** un lot de sujets dont la synthèse échoue, **When** le run se poursuit, **Then** les autres lots sont
@@ -77,6 +88,13 @@ vérifier que la synthèse contient trois entrées et que la première cite ses 
    sans texte et le run est « dégradé ». **Given** le même lot, mais un service en panne, **Then** le run est en échec.
 6. **Given** un regroupement en échec, **When** le run se poursuit, **Then** chaque article forme son propre sujet
    et le run est signalé en échec partiel.
+8. **Given** un long article dont un seul paragraphe annonce une obligation et sa date, **When** la synthèse est
+   produite, **Then** le titre énonce cette obligation et le texte ne résume pas le reste.
+9. **Given** un article qui écrit une conséquence pour les entreprises, **When** la synthèse est produite, **Then** elle
+   contient cette conséquence et, à part, celle que le modèle déduit. **Given** un article qui n'en écrit aucune, **Then**
+   elle ne contient que la conséquence déduite.
+10. **Given** un sujet sans élément stratégique, **When** la synthèse est produite, **Then** son texte est une phrase
+    factuelle, sans conséquence.
 
 ---
 
@@ -177,7 +195,11 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 - **Page illisible et article sans résumé** : il est noté sur son titre et sa source.
 - **Page réservée aux abonnés** : le texte visible est utilisé, même partiel.
 - **Fiche absente alors que l'article est retenu** : la note reste valide ; le résumé du flux, coupé à la
-  taille d'une fiche, la remplace ou, à défaut, le titre seul. Le cas est journalisé.
+  taille d'une fiche, la remplace ou, à défaut, le titre seul. L'article compte comme sans élément stratégique et le
+  cas est journalisé.
+- **Article qui rapporte une opinion ou une promesse** : elle peut être stratégique, si elle est attribuée à son auteur.
+- **Conséquences identiques** : seule la conséquence explicite est conservée.
+- **Conséquence manquante dans la réponse de synthèse** : le sujet est publié sans elle et le cas est journalisé.
 - **Réponse vide** : elle compte comme un échec, sans nouvelle tentative pendant ce run.
 - **Contenu refusé par la modération** : seul l'article concerné est en échec ; les appels continuent.
 - **Modèle inconnu ou configuration invalide** : détecté avant le premier appel payant (FR-035) ; sinon, même
@@ -203,8 +225,19 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 
 - **FR-001**: Le système MUST attribuer à chaque article une note entière de 1 à 5 et une raison de 300
   caractères au plus.
-- **FR-033**: Pour un article retenu, la même réponse MUST contenir une fiche en français de 800 caractères au plus : qui,
-  quoi, produits, versions, chiffres et dates, uniquement d'après l'article. Aucun appel n'est ajouté.
+- **FR-033**: La même réponse MUST contenir, en français et uniquement d'après l'article, l'élément stratégique en 300
+  caractères au plus, vide s'il n'y en a pas, et la conséquence pour un décideur en 200 caractères au plus, vide si
+  l'article ne l'écrit pas. Pour un article retenu, elle MUST aussi contenir les faits en 500 caractères au plus : qui,
+  quoi, produits, versions, chiffres et dates. L'ensemble forme la fiche. L'élément stratégique MUST être demandé avant
+  la note, pour que la note en tienne compte. Aucun appel n'est ajouté.
+- **FR-037**: Est stratégique ce qui aide un décideur (RSSI, DSI, CTO) à décider : une obligation ou une échéance, un
+  risque pour l'entreprise, un mouvement d'acteur (position, prix, règles, alliance, rachat), un chiffre ou un retour
+  d'expérience. Une opinion ou une promesse MUST être attribuée à son auteur. Un article sans élément stratégique MUST NOT
+  avoir une note supérieure à 4 : le système y ramène une note de 5. Un sujet a un élément stratégique dès qu'un de ses
+  nouveaux articles en a un.
+- **FR-038**: Avec chaque élément stratégique, la réponse MUST citer mot pour mot la phrase de l'article qui le prouve. Le
+  système MUST vérifier que cette phrase figure dans le texte transmis, puis la jeter (FR-024). Si elle est introuvable,
+  l'article garde sa note et sa fiche, et le journal du run le signale à vérifier.
 - **FR-002**: Le système MUST retenir les articles de note 4 ou plus et archiver les autres. Ce seuil est
   configurable et la note est l'unique critère : aucune décision distincte n'est demandée au LLM.
 - **FR-003**: Le système MUST traiter comme un échec toute réponse illisible, vide ou à la note invalide, et
@@ -219,33 +252,42 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 - **FR-026**: Le même appel MUST rapprocher les articles retenus des sujets publiés depuis 14 jours. Un article
   rapproché rejoint le sujet publié ; un sujet publié sans nouvel article MUST NOT réapparaître.
 - **FR-027**: Le système MUST conserver chaque sujet publié pendant 14 jours après sa dernière parution : dernier
-  titre, dernière synthèse obtenue, date, et pour chaque article son adresse, sa source, sa note et sa date de publication
-  dans le bulletin. Un article paru depuis plus de 14 jours MUST quitter le sujet. Cette mémoire MUST NOT être
+  titre, dernière synthèse obtenue sans sa conséquence déduite, date, et pour chaque article son adresse, sa source, sa
+  note et sa date de publication dans le bulletin. Un article paru depuis plus de 14 jours MUST quitter le sujet. Cette mémoire MUST NOT être
   modifiée par un run qui ne publie pas de bulletin.
 - **FR-028**: La note d'un sujet MUST être la plus élevée de ses nouveaux articles, sans tenir compte des anciens.
   Son nombre d'articles MUST inclure les nouveaux et les anciens.
 - **FR-029**: Pour un sujet déjà publié, la synthèse MUST recevoir la dernière synthèse publiée et mettre en avant,
-  dans le titre et le texte, les éléments nouveaux. Les pages des anciens articles ne sont pas relues.
+  dans le titre et le texte, les éléments nouveaux, à commencer par ce qui est stratégique. Les pages des anciens
+  articles ne sont pas relues.
 - **FR-025**: Un article absent du regroupement MUST former son propre sujet. Si le regroupement échoue, chaque
   article forme le sien, sans rapprochement, et l'échec est signalé comme partiel, sans compter comme échec des articles.
 - **FR-005**: Le système MUST produire, par lots de 20 articles au plus et sans répartir un sujet sur deux lots, une
   synthèse en français par sujet, fondée uniquement sur les fiches ou résumés fournis et sur la
-  dernière synthèse publiée du sujet. Un run compte 14 lots au plus.
+  dernière synthèse publiée du sujet. Le titre MUST énoncer l'élément stratégique du sujet et le texte le développer,
+  sans résumer le reste des articles. Sans élément stratégique, le texte est une phrase factuelle. Un run compte 14 lots
+  au plus.
+- **FR-039**: La synthèse d'un sujet qui a un élément stratégique MUST contenir, séparées du texte, la conséquence
+  explicite, si un article l'écrit, et une conséquence déduite par le modèle pour un décideur. La consigne MUST interdire
+  à la conséquence déduite tout nom, chiffre ou date absent des fiches. Si les deux sont identiques, le système MUST ne
+  garder que l'explicite. La conséquence déduite MUST NOT être conservée ni transmise à un appel ultérieur, pour qu'une
+  déduction ne devienne pas un fait.
 - **FR-007**: Le système MUST retirer d'une synthèse tout lien absent des articles fournis.
 - **FR-008**: Le système MUST signaler comme échec partiel une synthèse coupée par la limite de taille.
 - **FR-009**: L'échec de la synthèse d'un lot MUST NOT empêcher celle des autres.
 - **FR-010**: Les sujets d'un lot dont la synthèse a échoué MUST être publiés sans texte (spec 003, FR-017) ; leurs
   articles sont alors traités. Seule exception : si toutes les synthèses échouent à cause du service (FR-017), le run est
   en échec (spec 003, FR-008), rien n'est publié et les articles sont notés de nouveau au run suivant (spec 001).
-- **FR-011**: Le système MUST limiter la synthèse à 140 nouveaux articles par run, en prenant les sujets par note
-  décroissante, puis par nombre d'articles, puis du plus récent au plus ancien. Cet ordre ne sert qu'à
+- **FR-011**: Le système MUST limiter la synthèse à 140 nouveaux articles par run, en prenant d'abord les
+  sujets qui ont un élément stratégique, puis par note décroissante, par nombre d'articles et du plus récent au plus ancien. Cet ordre ne sert qu'à
   choisir les sujets ; celui du bulletin est fixé par la spec 003 (FR-022). Les articles des autres sujets sont
   écartés, journalisés et considérés comme traités.
 
 **Lecture des pages**
 
 - **FR-020**: Avant la notation, le système MUST lire la page de chaque article à noter, en extraire le texte
-  principal et le limiter à une longueur réglable, 6 000 caractères par défaut. La notation se fonde sur ce texte. Chaque page est lue une seule fois.
+  principal et le limiter à une longueur réglable, 12 000 caractères par défaut. La notation se fonde sur ce texte. Chaque
+  page est lue une seule fois.
 - **FR-021**: Si la page ne peut être lue, si son texte est plus court que le résumé du flux, ou si un contrôle indique
   que ce texte n'est probablement pas celui de l'article (menu, liste d'articles liés), le système MUST
   utiliser ce résumé et journaliser la cause. Ce repli n'est pas un échec de l'article ni du run.
@@ -294,14 +336,16 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 
 ### Key Entities
 
-- **Résultat de notation** : note, raison et, pour un article retenu, fiche.
-- **Fiche** : faits d'un article, écrits pendant sa notation ; matière du regroupement et de la synthèse, remplacée
-  par le résumé du flux si elle manque.
+- **Résultat de notation** : note, raison, élément stratégique et conséquence explicite éventuels et, pour un article
+  retenu, faits.
+- **Élément stratégique** : partie d'un article utile à un décideur, selon FR-037 ; absent de certains articles.
+- **Fiche** : élément stratégique, conséquence explicite et faits d'un article retenu, écrits pendant sa notation ;
+  matière du regroupement et de la synthèse, remplacée par le résumé du flux si elle manque.
 - **Contenu d'article** : texte de la page ou, à défaut, résumé du flux ; n'existe que pendant le run.
 - **Sujet** : un ou plusieurs articles sur le même événement, dont au moins un nouveau ; note et nombre d'articles
   selon FR-028.
 - **Sujet publié** : dernière parution d'un sujet, conservée 14 jours (FR-027).
-- **Synthèse** : titre et texte d'un sujet, indicateur d'échec partiel.
+- **Synthèse** : titre, texte, conséquence explicite et conséquence déduite d'un sujet, indicateur d'échec partiel.
 - **Rôle LLM** : notation, regroupement ou synthèse, associé par la configuration à un modèle et à un réglage de
   raisonnement (FR-036).
 
@@ -316,6 +360,8 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
   n'y ont qu'une entrée.
 - **SC-006**: Pendant l'essai, au moins 80 % des articles notés le sont à partir de leur page.
 - **SC-005**: Aucun lien publié dans une synthèse n'est absent des articles fournis.
+- **SC-007**: Pendant l'essai, sur 30 entrées tirées au hasard, le propriétaire juge dans au moins 80 % des cas que
+  l'élément stratégique est le bon, ou que l'article n'en contient pas.
 
 ## Assumptions
 
@@ -333,8 +379,13 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 - Lire toutes les pages avant la notation est rapide et gratuit : le 2026-12-22, 141 des 143 articles parus en 24 heures
   ont donné un texte exploitable, en 5 secondes depuis un poste personnel. Le résumé du flux, lui, compte 255 caractères
   en médiane et moins de 200 pour un article sur trois. Le temps de lecture depuis GitHub reste à mesurer.
-- Un détail absent de la fiche manque à la synthèse. Si l'essai montre des pertes gênantes, la synthèse recevra de
-  nouveau le texte de la page, pour environ 0,60 $ de plus par mois (estimation).
+- L'élément stratégique est extrait pendant la notation, seul appel qui lit le texte de l'article. Ce que la fiche omet
+  manque à la synthèse. Si SC-007 n'est pas atteint, on ajuste d'abord la consigne de notation, puis on change son modèle.
+- Le contrôle de FR-038 prouve que la phrase citée existe, pas que l'élément stratégique est le bon : seul SC-007 le mesure.
+- La limite de 12 000 caractères remplace celle de 6 000, que dépassaient 30 textes sur 141 le 2026-12-22. L'élément
+  stratégique peut se trouver n'importe où : entre 9 % et 86 % du texte dans les exemples de
+  `docs/jeu-reference/exemples-strategiques.md`, qui fixent aussi le format attendu.
+- L'extraction porte la dépense estimée de 1,00 à 1,30 $ à environ 1,65 à 2,10 $ par mois (`docs/notes-plan.md`).
 - **Hors périmètre** : pages exigeant une connexion ou un navigateur, classement par
   thème ou catégorie, apprentissage des préférences, notation par lots.
 - **Dépendances** : la spec 001 fournit les articles ; la spec 003 publie et fixe le résultat du run.

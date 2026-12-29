@@ -5,6 +5,15 @@ Historique des changements du projet et des amendements de la
 
 ## Non publié
 
+### 2026-12-29 — Notation sur fiche et système de points proposé
+
+- **Jeu de référence** : le propriétaire note désormais 148 fiches (132 articles et 16 événements) au format du bulletin, et
+  non plus les articles (`docs/jeu-reference/fiches.csv`). Ses 98 notes sur les articles sont conservées pour comparaison.
+- **Système de notation proposé** : l'IA répond à des critères, le code additionne des points et en tire la note
+  (`docs/jeu-reference/systeme-notation.md`). Les specs ne changent pas avant le réglage des points et la validation du
+  propriétaire.
+- **Technologies suivies** : la liste `technologies.txt` sera ajoutée après relecture par le propriétaire.
+
 ### 2026-12-28 — Partie stratégique au lieu d'un résumé
 
 - **But** : le propriétaire ne veut pas un résumé des articles, mais la seule partie utile à un décideur : obligation ou

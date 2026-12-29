@@ -8,7 +8,26 @@ obtenues aux vôtres.
 
 **Ne pas ouvrir `notes-veille.csv` avant d'avoir fini** : voir les notes de `veille` influencerait les vôtres.
 
-### `articles.csv` : une note par article
+Depuis le 2026-12-29, vous notez **les fiches**, c'est-à-dire ce que montrera le bulletin, et non plus les articles. Vos
+98 notes sur les articles sont conservées et affichées à côté de chaque fiche, pour comparaison.
+
+### `fiches.csv` : une note par fiche, sur la page de notation
+
+Notez la fiche telle que vous la liriez dans le bulletin, avec l'échelle de `articles.csv` ci-dessous. Deux boutons
+facultatifs : « Payant », si l'article est réservé aux abonnés, et « Fiche à côté du sujet », si elle manque l'essentiel.
+
+Le fichier contient 148 fiches : une par article et une par événement, écrites selon la spec 002 (FR-005, FR-037 à FR-039).
+
+| Colonne | Contenu |
+|---|---|
+| `titre`, `resume`, `consequence_explicite`, `consequence_deduite` | La fiche. Sans élément stratégique : une phrase, sans conséquence |
+| `origine` | `page` : texte lu sur la page. `flux` : page refusée ou sans texte, fiche tirée du résumé du flux. `titre` : aucun texte. `articles` : fiche d'événement |
+| `payant` | `lisible` : payant, mais l'essentiel se lit. `illisible` : à exclure |
+| `hors_perimetre` à `promotion` | Réponses aux critères de [`systeme-notation.md`](systeme-notation.md). Ne pas les lire avant d'avoir noté |
+
+Ces fiches montrent le format visé, pas la qualité du futur modèle : elles ont été écrites par Claude.
+
+### `articles.csv` : une note par article (98 notes données, étape close)
 
 Notez chaque article seul, comme s'il était le seul à parler de son sujet. Ouvrez le lien si le titre et le résumé ne
 suffisent pas.
@@ -21,7 +40,7 @@ suffisent pas.
 
 Un article exclu reçoit quand même une note : elle sert à vérifier que l'exclusion est juste.
 
-### `evenements.csv` : une note par événement
+### `evenements.csv` : une note par fiche d'événement
 
 16 événements sont couverts par plusieurs articles du jeu. Ils servent à régler le bonus de couverture.
 
@@ -29,6 +48,10 @@ Un article exclu reçoit quand même une note : elle sert à vérifier que l'exc
 |---|---|
 | `meme_evenement` | `oui` si tous les articles listés rapportent bien le même événement, sinon `non` et les numéros à retirer en commentaire |
 | `note` | La note que mérite l'événement, compte tenu de sa couverture par plusieurs sources |
+
+### `systeme-notation.md` : à lire après avoir noté
+
+Le système de points proposé, avec un premier essai sur les 98 notes.
 
 ### `exemples-strategiques.md` : rien à remplir
 
@@ -71,4 +94,8 @@ Les articles sont mélangés au hasard pour que leur ordre ne suggère pas de no
 - `veille` ne publiait que les notes 3 à 5. Un article paru pendant la période, absent des bulletins, a été archivé :
   sa note `≤2` est déduite. Certains sont des doublons écartés par sa déduplication, et non des articles mal notés.
 - Le résumé est celui du flux, coupé à 300 caractères ; 18 articles n'en ont pas, leur flux ne le donnant plus.
+- 20 fiches viennent du résumé du flux : 19 pages ont refusé la lecture automatique, et une est une vidéo. Ces refus ne
+  sont pas contournés. R30 n'a aucun texte.
+- Les fiches ont été écrites en connaissant les 98 notes, et l'ancienne note est visible pendant la notation : l'accord
+  mesuré sera un peu optimiste.
 - Les pages peuvent changer ou disparaître : le jeu garde l'adresse, pas le texte (spec 002, FR-024).

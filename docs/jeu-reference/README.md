@@ -1,57 +1,54 @@
 # Jeu de référence de la notation
 
-132 articles notés par le propriétaire, qui servent d'étalon pour régler et vérifier la notation : prompt, signaux,
-poids, seuil et bonus de couverture. On les rejoue à chaque changement de prompt ou de modèle, et l'on compare les notes
+132 articles notés par le propriétaire, qui servent d'étalon pour régler et vérifier la notation : prompt, critères,
+points, seuil et relèvement selon le nombre de sources. On les rejoue à chaque changement de prompt ou de modèle, et l'on compare les notes
 obtenues aux vôtres.
 
-## À remplir
+## Fichiers
 
-**Ne pas ouvrir `notes-veille.csv` avant d'avoir fini** : voir les notes de `veille` influencerait les vôtres.
+La notation est terminée depuis le 2026-12-29 : 98 articles notés après lecture, puis les 132 fiches et les 16 événements.
+**Les notes qui font référence sont celles des fiches**, car la fiche est ce que montre le bulletin.
 
-Depuis le 2026-12-29, vous notez **les fiches**, c'est-à-dire ce que montrera le bulletin, et non plus les articles. Vos
-98 notes sur les articles sont conservées et affichées à côté de chaque fiche, pour comparaison.
+Échelle : 5, à lire aujourd'hui, une action peut être nécessaire. 4, je veux le voir dans le digest. 3, limite, je m'en
+passe. 2, sans intérêt pour moi. 1, bruit.
 
-### `fiches.csv` : une note par fiche, sur la page de notation
+### `articles.csv`
 
-Notez la fiche telle que vous la liriez dans le bulletin, avec l'échelle de `articles.csv` ci-dessous. Deux boutons
-facultatifs : « Payant », si l'article est réservé aux abonnés, et « Fiche à côté du sujet », si elle manque l'essentiel.
+| Colonne | Contenu |
+|---|---|
+| `note_fiche`, `payant_fiche`, `commentaire_fiche` | **Notes de référence**, données sur les fiches |
+| `note`, `exclusion`, `commentaire` | Notes données sur les articles, pour comparaison ; vides pour 34 articles |
 
-Le fichier contient 148 fiches : une par article et une par événement, écrites selon la spec 002 (FR-005, FR-037 à FR-039).
+### `evenements.csv`
+
+16 événements couverts par plusieurs articles, notés sur leur fiche fusionnée.
+
+| Colonne | Contenu |
+|---|---|
+| `meme_evenement` | `oui`, `non` ou `en partie`, avec les articles concernés en commentaire. Sert à tester le regroupement |
+| `note` | La note de l'événement, compte tenu de sa couverture par plusieurs sources |
+
+### `fiches.csv`
+
+148 fiches : une par article et une par événement, écrites par Claude selon la spec 002 (FR-005, FR-037 à FR-039). Elles
+montrent le format visé, pas la qualité du futur modèle.
 
 | Colonne | Contenu |
 |---|---|
 | `titre`, `resume`, `consequence_explicite`, `consequence_deduite` | La fiche. Sans élément stratégique : une phrase, sans conséquence |
 | `origine` | `page` : texte lu sur la page. `flux` : page refusée ou sans texte, fiche tirée du résumé du flux. `titre` : aucun texte. `articles` : fiche d'événement |
 | `payant` | `lisible` : payant, mais l'essentiel se lit. `illisible` : à exclure |
-| `hors_perimetre` à `promotion` | Réponses aux critères de [`systeme-notation.md`](systeme-notation.md). Ne pas les lire avant d'avoir noté |
+| `hors_perimetre` à `promotion` | Réponses aux critères, écrites avant les notes des fiches et non modifiées depuis |
+| `incident_france`, `sujet_ia`, `produit_attaque` | Critères ajoutés après lecture des notes, pour les articles seulement. `opinion` n'est plus utilisé |
 
-Ces fiches montrent le format visé, pas la qualité du futur modèle : elles ont été écrites par Claude.
+### `systeme-notation.md`
 
-### `articles.csv` : une note par article (98 notes données, étape close)
+Comment les points ont été réglés sur ces notes, avec les résultats et les limites. La règle en vigueur est dans la
+spec 002.
 
-Notez chaque article seul, comme s'il était le seul à parler de son sujet. Ouvrez le lien si le titre et le résumé ne
-suffisent pas.
+### `notes-veille.csv`
 
-| Colonne | À remplir |
-|---|---|
-| `note` | 5 : à lire aujourd'hui, une action peut être nécessaire. 4 : je veux le voir dans le digest. 3 : limite, je m'en passe. 2 : sans intérêt pour moi. 1 : bruit |
-| `exclusion` | Vide, ou un code si l'article ne doit jamais compter, quel que soit son sujet : `recapitulatif`, `promotion`, `rumeur`, `hors_perimetre`, `opinion_sans_faits` |
-| `commentaire` | Facultatif : ce qui a décidé la note |
-
-Un article exclu reçoit quand même une note : elle sert à vérifier que l'exclusion est juste.
-
-### `evenements.csv` : une note par fiche d'événement
-
-16 événements sont couverts par plusieurs articles du jeu. Ils servent à régler le bonus de couverture.
-
-| Colonne | À remplir |
-|---|---|
-| `meme_evenement` | `oui` si tous les articles listés rapportent bien le même événement, sinon `non` et les numéros à retirer en commentaire |
-| `note` | La note que mérite l'événement, compte tenu de sa couverture par plusieurs sources |
-
-### `systeme-notation.md` : à lire après avoir noté
-
-Le système de points proposé, avec un premier essai sur les 98 notes.
+Les notes de `veille` sur les mêmes articles, pour comparaison.
 
 ### `exemples-strategiques.md` : rien à remplir
 
@@ -62,7 +59,7 @@ stratégique de l'article, et non son résumé.
 
 Le jeu a deux strates, indiquées dans `notes-veille.csv` :
 
-- **Cas difficiles** (R01 à R92) : choisis pour leur intérêt de test. Ils servent à régler les poids et la frontière
+- **Cas difficiles** (R01 à R92) : choisis pour leur intérêt de test. Ils servent à régler les points et la frontière
   entre les notes 3 et 4. Ils ne représentent pas les flux réels : les articles bien notés y sont surreprésentés.
 - **Échantillon aléatoire** (R93 à R132) : 40 articles tirés au hasard parmi les 380 autres articles de la période,
   sans choix humain. Il sert à mesurer la qualité réelle de la notation (taux d'accord, faux positifs, volume). Ses
@@ -78,7 +75,7 @@ Cas difficiles :
 | Archivés (1 ou 2) | 33 | Avis du CERT-FR, newsletters, promotions, hors sujet, et doublons écartés par `veille` |
 
 Les événements mêlent des articles bien et mal notés par `veille`, par exemple le discours de Satya Nadella (5 sources,
-notes de 4 à « archivé ») ou le service de traduction de Proton (3 sources, tous archivés). Le bonus de couverture doit
+notes de 4 à « archivé ») ou le service de traduction de Proton (3 sources, tous archivés). Le relèvement doit
 faire monter le premier sans faire monter le second.
 
 Les articles sont mélangés au hasard pour que leur ordre ne suggère pas de note.

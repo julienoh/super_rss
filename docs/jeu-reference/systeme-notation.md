@@ -1,99 +1,74 @@
-# Système de notation proposé
+# Réglage de la notation
 
-Proposition du 2026-12-29, pas encore appliquée aux specs. Les points sont des valeurs de départ : ils seront réglés sur
-vos notes des fiches, puis validés par vous.
+Comment les points ont été réglés sur les notes du propriétaire, et ce qu'on peut en attendre. **La règle en vigueur est
+dans la spec 002** (FR-001, FR-040 à FR-042) ; ce document en garde les preuves.
 
-## Principe
+## Points de départ et points retenus
 
-1. L'IA lit l'article et répond à des questions précises, au lieu de choisir une note.
-2. Le code additionne les points et en tire une note de 1 à 5.
-3. Un sujet paraît à partir de 4, comme aujourd'hui.
-
-Le détail des points sera lisible dans le journal : une note surprenante pourra être expliquée, puis corrigée. Aucun appel
-n'est ajouté, car les réponses remplacent la note dans l'appel actuel.
-
-## Critères
-
-| Critère | Question posée | Qui répond | Points |
+| Critère | Départ | Retenu | Raison du changement |
 |---|---|---|---|
-| Obligation | L'article annonce-t-il une règle ou une échéance à respecter ? | IA | +2 |
-| Risque | Décrit-il un risque pour une entreprise type : produit courant, fournisseur partagé, France, leçon valable ailleurs ? | IA | +2 |
-| Mouvement | Un acteur change-t-il un prix, une règle, une offre ou une dépendance ? | IA | +2 |
-| Chiffre | Donne-t-il un chiffre ou un retour d'expérience réutilisable ? | IA | +1 |
-| Action | Y a-t-il quelque chose à prévoir (+1) ou à faire tout de suite (+2) ? | IA | +1 ou +2 |
-| Technologie suivie | Le titre ou l'essentiel cite-t-il une ligne de `technologies.txt` ? | Code | +1 |
-| Couverture | Au moins deux sources distinctes en parlent-elles ? | Code | +1 |
-| Effet limité | L'effet se limite-t-il à un autre pays ou à un secteur éloigné ? | IA | −1 |
-| Opinion | Est-ce une opinion sans faits ? | IA | −1 |
-| Promotion | Est-ce un contenu promotionnel ? | IA | −2 |
+| Sujet IA | — | +2 | 39 articles sur 54 ont 4 ou 5 |
+| Incident en France | — | +2 | Les 8 articles ont 4 ou 5 |
+| Obligation | +2 | +2 | |
+| Mouvement d'acteur | +2 | +2 | |
+| Risque | +2 | +1 | Seul, il faisait paraître trop d'articles |
+| Action à prévoir / immédiate | +1 / +2 | +1 / +2 | |
+| Chiffre ou retour d'expérience | +1 | +1 | |
+| Effet limité | −1 | −1 | |
+| Promotion | −2 | −3 | |
+| Opinion sans faits | −1 | retiré | Des prises de position sur l'IA ont 4 |
+| Technologie citée | +1 | remplacé | Le produit attaqué donne 5 s'il est suivi, 2 sinon |
+| Plusieurs sources | +1 point | +1 ou +2 sur la note | Décision du propriétaire, voir plus bas |
 
-- **Risque et effet limité s'excluent** : un incident à l'étranger dont la leçon vaut ailleurs est un risque, sans malus.
-- **Gravité technique ou exploitation active** : aucun point à elles seules.
+## Résultat
 
-| Points | 0 ou moins | 1 | 2 | 3 ou 4 | 5 et plus |
-|---|---|---|---|---|---|
-| Note | 1 | 2 | 3 | 4 | 5 |
+Nombre de fois où la décision « paraît ou non » est celle du propriétaire :
 
-## Exclusions, avant tout calcul
-
-- **Hors périmètre** : ni IA, ni cybersécurité, ni informatique d'entreprise.
-- **Payant illisible** : l'essentiel est réservé aux abonnés. Un article payant dont l'essentiel est lisible est gardé, avec
-  la mention « payant ».
-- **Récapitulatif** : pas exclu d'office, car vous avez donné 5 à R34.
-
-Un article exclu est journalisé avec son motif.
-
-## Couverture
-
-Le bonus s'applique au sujet, après regroupement : points du meilleur article, plus 1. Les articles notés 3 doivent donc
-aussi entrer dans le regroupement, sinon un événement très repris ne pourrait jamais passer de 3 à 4.
-
-## Exemples
-
-| Article | Calcul | Note calculée | Votre note sur l'article |
+| | 92 cas difficiles (réglage) | 40 au hasard (vérification) | Total |
 |---|---|---|---|
-| R09 Ivanti ITSM piraté | risque 2 + tout de suite 2 + technologie 1 = 5 | 5 | 5 |
-| R63 AWS vend SecNumCloud | mouvement 2 + à prévoir 1 + technologie 1 = 4 | 4 | 5 |
-| R40 Panne d'Azure | risque 2 + technologie 1 = 3 | 4 | 4 |
-| R25 Société Générale | chiffre 1 + technologie 1 = 2 | 3 | 4 |
-| R52 ShinyHunters inculpés | effet limité −1 | 1 | 3 |
+| Points de départ | 62 | 27 | 89 (67 %) |
+| **Règle retenue** | **79** | **30** | **109 (83 %)** |
+| `veille`, au même seuil de 4 | 53 | 24 | 77 (58 %) |
+| Ne rien publier | 34 | 25 | 59 (45 %) |
 
-## Premier essai
+- **Erreurs** : 11 articles paraissent à tort et 12 sont écartés à tort. Trois de ces 12 portent sur Ivanti : le
+  propriétaire leur avait donné 4 ou 5, puis a choisi la règle des produits non suivis.
+- **Par sujet**, comme dans le bulletin, avec le relèvement : 87 décisions justes sur 106 (82 %).
+- **À attendre en réel : 75 à 80 %.** L'échantillon au hasard donne 75 %, et un réglage refait en cachant une partie des cas
+  difficiles donnait 81 %.
+- **Maximum réaliste : environ 90 %.** Entre un article et sa fiche, le propriétaire prend lui-même la même décision 89 fois
+  sur 98.
 
-Les critères de chaque fiche sont dans `fiches.csv`. Je les ai remplis moi-même, puis comparés à vos 98 notes **sur les
-articles**. Les points n'ont pas été ajustés après ce calcul.
+## Ce que disent les notes
 
-| Mesure | 98 articles notés | dont 24 tirés au hasard |
-|---|---|---|
-| Même décision « paraît ou non » | 71 | 19 |
-| Paraît à tort | 17 | 3 |
-| Écarté à tort | 10 | 2 |
-| Même note | 26 | 8 |
+- **Fiche ou article** : 70 notes sur 98 sont identiques, 94 à un point près. La fiche suffit donc à décider.
+- **Failles** : la gravité ne compte pas, le produit compte. Les 9 articles sur Apple, Windows, le noyau Linux, Trellix et
+  Keycloak ont 4 ou 5. Les 11 sur MongoDB, PaperCut, PingAM, LastPass, anacron, PyMilvus et Govee ont tous 3.
+- **Incidents** : les 8 articles sur une organisation française ont 4 ou 5. KFC Japon, Sompo et Guitar Center ont 2, mais
+  deux services publics étrangers ont 4 : le portail japonais (R58) et le fisc britannique (R117).
+- **Volume** : sur la période, le propriétaire garderait environ 40 articles par jour, la règle 47 et `veille` 21.
+- **Regroupement** : E07 et E13 ne sont pas un même événement ; R18 et R81 sont à sortir de E09 et E11. Ces réponses
+  serviront à tester le regroupement.
 
-Pour comparer : tout publier donnerait la bonne décision 55 fois sur 98. Le système fait mieux, mais il n'est pas prêt.
+## Relèvement selon le nombre de sources
 
-Ce que les écarts montrent, à confirmer avec vos notes des fiches :
+Le propriétaire a choisi de relever la note quand plusieurs sources reprennent un événement. L'ampleur a été réglée sur les
+14 événements confirmés : +1 à partir de 2 sources, +2 à partir de 4.
 
-- **Trop de 5** : 27 calculés, contre 17 donnés. Une faille avec action immédiate sur une technologie suivie atteint déjà 5.
-- **Failles surnotées** : PaperCut (R56), la faille SMB de Windows (R71) et la porte dérobée d'anacron (R29) obtiennent 5 ;
-  vous leur aviez donné 3.
-- **Retours d'expérience sous-notés** : R25 obtient 3 et R126 obtient 2, alors que vous leur aviez donné 4 et 5. Un chiffre
-  seul ne vaut sans doute pas assez.
-- **Prises de position sous-notées** : R19, R65 et R107, sur la sécurité de l'IA, obtiennent 2 ; vous leur aviez donné 4.
-- **Bonus de couverture trop facile** : le service de traduction de Proton passe de 3 à 4, ce que le jeu cherche à éviter.
-- **Liste des technologies trop large** : 63 articles sur 132 en citent une, dont 23 seulement OpenAI, Anthropic ou
-  Mistral AI. Y garder ce que vous utilisez vraiment rendra ce point utile.
-
-## Suite
-
-1. Vous notez les fiches et corrigez `technologies.txt`.
-2. Les points sont réglés sur les cas difficiles (R01 à R92), en nombres entiers.
-3. Le réglage est vérifié sur les 40 articles tirés au hasard (R93 à R132), qui n'y servent pas.
-4. Après votre validation, les specs sont modifiées une seule fois.
+- **Produits non suivis** : MongoDB, Ivanti et PaperCut passent de 2 à 3, soit exactement la note donnée à leur événement.
+- **+1 par source supplémentaire** est écarté : MongoDB et PaperCut paraîtraient, alors que leur événement a 3.
+- **+2 à partir de 4 sources** n'est pas vérifié : aucun événement du jeu sur un produit non suivi n'atteint 4 sources. Ce
+  palier laisse paraître une faille majeure d'un produit oublié dans la liste.
+- **Effet limité ailleurs** : 13 décisions justes sur 14, avec ou sans relèvement. Il fait surtout passer des 4 à 5.
 
 ## Limites
 
-- Je connaissais vos 98 notes en écrivant les fiches et les critères, et vous verrez l'ancienne note en notant : l'accord
-  mesuré sera un peu optimiste.
-- Le futur modèle peut répondre autrement que moi aux critères. Seul un essai avec lui le dira.
-- Avec 132 notes, un réglage plus fin que le point entier ne serait pas fiable.
+- **Le 5 n'est pas fiable** : sur 32 articles calculés à 5, 9 ont 5 chez le propriétaire. La règle sait dire ce qui paraît,
+  pas ce qui est le plus important.
+- **Critères ajoutés après coup** : « Sujet IA », « Incident en France » et la règle des produits viennent de la lecture des
+  notes. L'échantillon au hasard ne contient aucun incident français et presque aucune faille de produit : il ne vérifie
+  pas ces deux points.
+- **Technologies suivies déduites des notes** : le propriétaire doit compléter `technologies.txt`. Une technologie oubliée
+  donne 2 à ses failles.
+- **Critères remplis par Claude**, en connaissant les 98 premières notes : le futur modèle peut répondre autrement. Il
+  devra atteindre 75 % sur ce jeu avant la bascule (spec 002, SC-008).

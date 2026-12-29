@@ -5,6 +5,23 @@ Historique des changements du projet et des amendements de la
 
 ## Non publié
 
+### 2026-12-29 — Note calculée par points
+
+- **Notation** : le LLM ne donne plus de note, il répond à des critères. Le système additionne les points et en tire la
+  note (spec 002, FR-001). Le détail du calcul remplace la raison dans le journal (spec 004, FR-008).
+- **Failles de produits** : 5 si le produit est dans `technologies.txt`, sinon 2, quelle que soit la gravité (spec 002,
+  FR-041).
+- **Plusieurs sources** : la note du sujet monte de 1 à partir de 2 sources, de 2 à partir de 4. Le regroupement a donc lieu
+  avant la sélection (spec 002, FR-006 et FR-042).
+- **Articles exclus** : hors périmètre, ou payants dont l'essentiel n'est pas lisible. Les autres payants portent la mention
+  « (payant) » (spec 002, FR-040 ; spec 003, FR-027).
+- **Bascule** : le modèle doit prendre la même décision que le propriétaire sur au moins 75 % du jeu de référence (spec 002,
+  SC-008 ; spec 004, FR-013).
+- **Réglage** : la règle est d'accord avec le propriétaire pour 109 articles sur 132, contre 77 pour `veille`
+  (`docs/jeu-reference/systeme-notation.md`). Ses notes, 98 sur les articles, 132 sur les fiches et 16 sur les événements,
+  sont reportées dans le jeu.
+- **Coût estimé** : 2,40 à 2,85 $ par mois, au lieu de 1,65 à 2,10 $, car environ deux fois plus d'articles sont retenus.
+
 ### 2026-12-29 — Notation sur fiche et système de points proposé
 
 - **Jeu de référence** : le propriétaire note désormais 148 fiches (132 articles et 16 événements) au format du bulletin, et

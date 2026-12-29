@@ -6,8 +6,8 @@
 
 **Status**: Draft
 
-**Input**: Noter chaque article de 1 à 5, garder les notes de 4 et plus, regrouper les articles d'un même
-événement, puis rédiger une synthèse par sujet, avec une dépense bornée.
+**Input**: Noter chaque article de 1 à 5, regrouper les articles d'un même événement, garder les sujets notés 4 et plus,
+puis rédiger une synthèse par sujet, avec une dépense bornée.
 
 ## Clarifications
 
@@ -31,6 +31,13 @@
 - Q: Où lire la partie stratégique dans le bulletin ? → A: Dans le titre lui-même ; le clic affiche un résumé stratégique, puis les conséquences (spec 003, FR-005 et FR-026).
 - Q: Que devient un article retenu sans élément stratégique ? → A: Il est publié en fin de liste, avec une note de 4 au plus (spec 003, FR-022).
 
+### Session 2026-12-29
+
+- Q: Qui fixe la note d'un article ? → A: Le LLM répond à des critères précis, puis le système additionne des points et en tire la note. Les points sont réglés sur les 132 fiches notées par le propriétaire.
+- Q: Comment noter la faille d'un produit ? → A: 5 si le produit figure dans le fichier des technologies suivies, sinon 2, quelle que soit sa gravité.
+- Q: Que change un événement repris par plusieurs sources ? → A: Il relève la note du sujet. C'est ainsi qu'une faille d'un produit non suivi peut paraître.
+- Q: Que faire d'un article payant ? → A: Le garder avec la mention « payant » si l'essentiel est lisible, sinon l'exclure et le journaliser.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Ne garder que les articles utiles (Priority: P1)
@@ -39,25 +46,33 @@ Le lecteur, responsable sécurité ou technique, ne voit que les articles qui m�
 
 **Why this priority**: le tri est la raison d'être du projet.
 
-**Independent Test**: noter un lot d'articles avec des réponses simulées donnant une note de 1 à 5, et vérifier
-lesquels sont retenus, archivés ou en échec.
+**Independent Test**: noter un lot d'articles avec des réponses simulées aux critères, et vérifier la note calculée et
+lesquels sont retenus, archivés, exclus ou en échec.
 
 **Acceptance Scenarios**:
 
-1. **Given** un article noté, **When** sa note est de 4 ou 5, **Then** il est retenu pour la
-   synthèse.
-2. **Given** un article noté, **When** sa note est de 1, 2 ou 3, **Then** il est archivé.
-3. **Given** une réponse illisible ou une note hors de 1 à 5, **When** elle est reçue, **Then**
+1. **Given** un sujet formé, **When** sa note est de 4 ou 5, **Then** ses articles sont retenus pour la synthèse.
+2. **Given** un sujet formé, **When** sa note est de 1, 2 ou 3, **Then** ses articles sont archivés.
+3. **Given** une réponse illisible ou à laquelle un critère manque, **When** elle est reçue, **Then**
    la notation compte comme un échec, jamais comme un rejet.
 4. **Given** un article dont la page est lisible, **When** il est noté, **Then** sa note s'appuie sur le texte de la
    page, sans menus ni publicités, et non sur le seul résumé du flux.
 5. **Given** un article dont la page est bloquée, trop lente ou sans texte, **When** il est noté, **Then** sa note
    s'appuie sur le résumé du flux et le repli est journalisé avec sa cause.
-6. **Given** un article retenu, **When** son résultat de notation est reçu, **Then** il contient aussi une fiche : élément
-   stratégique, conséquence écrite dans l'article et faits, sans appel supplémentaire.
-7. **Given** un article sans élément stratégique, **When** le modèle lui donne 5, **Then** sa note est ramenée à 4.
+6. **Given** un article non exclu, **When** son résultat de notation est reçu, **Then** il contient aussi une fiche :
+   élément stratégique, conséquence écrite dans l'article et faits, sans appel supplémentaire.
+7. **Given** un article sans élément stratégique, **When** ses points donnent 5, **Then** sa note est ramenée à 4.
 8. **Given** un élément stratégique dont la phrase de preuve ne figure pas dans le texte lu, **When** la réponse est
    contrôlée, **Then** la note reste valide et le cas est signalé dans le journal du run.
+9. **Given** un article sur un sujet IA qui annonce un changement de prix, **When** il est noté, **Then** il a 4 points
+   et la note 4.
+10. **Given** Windows dans le fichier des technologies suivies, **When** un article annonce une faille de Windows, **Then**
+    il est noté 5.
+11. **Given** MongoDB absent de ce fichier, **When** une faille critique de MongoDB est rapportée par trois sources,
+    **Then** ses articles sont notés 2, le sujet 3, et il est archivé. **Given** quatre sources, **Then** le sujet est
+    noté 4 et paraît.
+12. **Given** un article hors périmètre, ou payant et dont l'essentiel n'est pas lisible, **When** il est contrôlé,
+    **Then** il est exclu sans note et journalisé avec son motif.
 
 ---
 
@@ -80,7 +95,7 @@ vérifier que la synthèse contient trois entrées et que la première cite ses 
 3. **Given** 200 articles retenus, **When** la synthèse est produite, **Then** elle porte sur 140 articles au
    plus, en commençant par les sujets qui ont un élément stratégique, puis par les mieux notés, et les autres sont
    journalisés.
-4. **Given** des articles retenus avec leur fiche, **When** le regroupement puis la synthèse sont demandés, **Then**
+4. **Given** des articles notés avec leur fiche, **When** le regroupement puis la synthèse sont demandés, **Then**
    ils reçoivent les fiches ou, si l'une manque, le résumé du flux, jamais le texte des pages.
 5. **Given** un lot de sujets dont la synthèse échoue, **When** le run se poursuit, **Then** les autres lots sont
    synthétisés et les sujets du lot en échec sont publiés sans texte.
@@ -115,7 +130,7 @@ Le mainteneur connaît d'avance le nombre maximal d'appels payants d'un run, mê
 3. **Given** un run au plafond d'articles, **When** il se termine, **Then** le nombre d'appels ne dépasse
    pas 400 notations, 1 regroupement, 14 synthèses et 20 nouvelles tentatives.
 4. **Given** un service lent, **When** le run dure depuis 20 minutes, **Then** les articles non notés sont
-   reportés et les articles déjà retenus sont synthétisés.
+   reportés et les articles déjà notés sont regroupés, puis synthétisés s'ils sont retenus.
 5. **Given** une clé refusée ou un nom de modèle erroné pour l'un des trois rôles, **When** le run commence, **Then** il
    s'arrête en échec avant tout appel payant, avec la cause.
 6. **Given** le raisonnement actif pour la synthèse, **When** le modèle raisonne longuement, **Then** ses tokens de
@@ -142,6 +157,8 @@ configuration et le prompt ont été modifiés.
    **Then** chaque rôle utilise le sien.
 4. **Given** un modèle de regroupement à essayer, **When** le mainteneur change ce seul réglage, **Then** le run
    suivant l'utilise, la notation et la synthèse gardent leur modèle, et le journal du run montre les groupes obtenus.
+5. **Given** une technologie ajoutée au fichier des technologies suivies, **When** le run suivant s'exécute, **Then** une
+   faille de ce produit est notée 5, sans autre modification.
 
 ---
 
@@ -193,7 +210,14 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 ### Edge Cases
 
 - **Page illisible et article sans résumé** : il est noté sur son titre et sa source.
-- **Page réservée aux abonnés** : le texte visible est utilisé, même partiel.
+- **Page réservée aux abonnés** : le texte visible est utilisé, même partiel. Si l'essentiel s'y lit, l'article est noté et
+  signalé « payant » ; sinon il est exclu (FR-040).
+- **Faille d'un outil d'IA ou compromission d'un prestataire français, hors du fichier des technologies suivies** : la note
+  de 2 ne s'applique pas ; elle est calculée par points (FR-041).
+- **Fichier des technologies suivies vide** : aucune technologie n'est suivie ; le journal du run l'indique.
+- **Deux flux d'un même site** : ils comptent pour une seule source (FR-042).
+- **Événement repris sur plusieurs jours, une source par jour** : seuls les nouveaux articles du run comptent, donc la
+  note n'est pas relevée. Limite acceptée.
 - **Fiche absente alors que l'article est retenu** : la note reste valide ; le résumé du flux, coupé à la
   taille d'une fiche, la remplace ou, à défaut, le titre seul. L'article compte comme sans élément stratégique et le
   cas est journalisé.
@@ -208,9 +232,11 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
   les sujets manquants y figurent sans texte (spec 003, FR-017).
 - **Regroupement imparfait** : un doublon peut subsister ; aucun article ne disparaît, car un article non classé
   forme son propre sujet.
+- **Regroupement en échec** : aucune note n'est relevée ; seuls paraissent les articles notés 4 ou plus.
 - **Aucun article retenu** : aucune synthèse n'est demandée.
-- **Un seul article retenu** : le regroupement n'est demandé que s'il existe des sujets publiés depuis 14 jours.
-- **Suite notée sous le seuil** : l'article est archivé comme les autres ; le sujet déjà publié ne réapparaît pas.
+- **Un seul article noté 2 ou plus** : le regroupement n'est demandé que s'il existe des sujets publiés depuis 14 jours.
+- **Suite dont la note reste sous le seuil** : ses articles sont archivés comme les autres ; le sujet déjà publié ne
+  réapparaît pas.
 - **Reprise sans élément nouveau** : le sujet réapparaît ; sa synthèse le dit en une phrase.
 - **Groupe rapproché de plusieurs sujets publiés** : il est rattaché au plus récent.
 - **Mémoire des sujets absente ou illisible** : le run continue sans rapprochement ; une mémoire illisible est
@@ -223,39 +249,70 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 
 **Notation**
 
-- **FR-001**: Le système MUST attribuer à chaque article une note entière de 1 à 5 et une raison de 300
-  caractères au plus.
+- **FR-001**: Le système MUST attribuer à chaque article non exclu une note entière de 1 à 5. Le LLM MUST répondre aux
+  critères ci-dessous ; il ne propose ni note ni points. Le système MUST calculer la note, par la première règle
+  applicable :
+  1. l'article porte sur une faille ou une attaque visant un produit : FR-041 ;
+  2. sinon, la somme des points : 0 ou moins donne 1, 1 donne 2, 2 donne 3, 3 ou 4 donnent 4, 5 et plus donnent 5.
+
+| Critère | Question | Points |
+|---|---|---|
+| Sujet IA | Le sujet principal est-il l'IA : capacités, sécurité, coûts, règles ou usage en entreprise ? | +2 |
+| Incident en France | Un incident touche-t-il une organisation française ? | +2 |
+| Obligation | L'article annonce-t-il une règle ou une échéance à respecter ? | +2 |
+| Mouvement | Un acteur change-t-il un prix, une règle, une offre, une alliance ou une dépendance ? | +2 |
+| Risque | Décrit-il un risque pour une entreprise type ? | +1 |
+| Action | Y a-t-il quelque chose à prévoir (+1) ou à faire tout de suite (+2) ? | +1 ou +2 |
+| Chiffre | Donne-t-il un chiffre ou un retour d'expérience réutilisable ? | +1 |
+| Effet limité | L'effet se limite-t-il à un autre pays ou à un secteur éloigné ? | −1 |
+| Promotion | Est-ce un contenu promotionnel ? | −3 |
+
+- **FR-041**: Quand l'essentiel d'un article est une faille, un piège ou une compromission visant un produit ou un service
+  informatique précis, le LLM MUST nommer ce produit. L'organisation victime n'est pas un produit. Le système MUST le
+  chercher, par son nom ou l'un de ses autres noms, dans le fichier des technologies suivies : trouvé, l'article est noté
+  5 ; absent, il est noté 2, sans tenir compte de la gravité ni de l'exploitation de la faille. Exception : un article
+  absent du fichier mais qui remplit « Sujet IA » ou « Incident en France » est noté par points. Ce fichier, unique, MUST
+  accepter une technologie par ligne, avec ses autres noms. S'il est absent ou illisible, le run est en échec avant tout
+  appel payant (spec 003, FR-008).
+- **FR-040**: Avant tout calcul, le système MUST exclure un article hors périmètre (ni IA, ni cybersécurité, ni
+  informatique d'entreprise) et un article payant dont l'essentiel n'est pas lisible, d'après la réponse du LLM. Un article
+  exclu n'a pas de note, compte comme traité et est journalisé avec son motif. Un article payant dont l'essentiel est
+  lisible MUST être noté et signalé comme payant dans le bulletin (spec 003, FR-027).
 - **FR-033**: La même réponse MUST contenir, en français et uniquement d'après l'article, l'élément stratégique en 300
-  caractères au plus, vide s'il n'y en a pas, et la conséquence pour un décideur en 200 caractères au plus, vide si
-  l'article ne l'écrit pas. Pour un article retenu, elle MUST aussi contenir les faits en 500 caractères au plus : qui,
-  quoi, produits, versions, chiffres et dates. L'ensemble forme la fiche. L'élément stratégique MUST être demandé avant
-  la note, pour que la note en tienne compte. Aucun appel n'est ajouté.
+  caractères au plus, vide s'il n'y en a pas, la conséquence pour un décideur en 200 caractères au plus, vide si
+  l'article ne l'écrit pas, et les faits en 500 caractères au plus : qui, quoi, produits, versions, chiffres et dates.
+  L'ensemble forme la fiche. L'élément stratégique MUST être demandé avant les critères, pour que les réponses en tiennent
+  compte. Aucun appel n'est ajouté.
 - **FR-037**: Est stratégique ce qui aide un décideur (RSSI, DSI, CTO) à décider : une obligation ou une échéance, un
   risque pour l'entreprise, un mouvement d'acteur (position, prix, règles, alliance, rachat), un chiffre ou un retour
   d'expérience. Une opinion ou une promesse MUST être attribuée à son auteur. Un article sans élément stratégique MUST NOT
-  avoir une note supérieure à 4 : le système y ramène une note de 5. Un sujet a un élément stratégique dès qu'un de ses
-  nouveaux articles en a un.
+  avoir une note supérieure à 4 : le système y ramène une note de 5. La même limite vaut pour un sujet, qui a un élément
+  stratégique dès qu'un de ses nouveaux articles en a un.
 - **FR-038**: Avec chaque élément stratégique, la réponse MUST citer mot pour mot la phrase de l'article qui le prouve. Le
   système MUST vérifier que cette phrase figure dans le texte transmis, puis la jeter (FR-024). Si elle est introuvable,
   l'article garde sa note et sa fiche, et le journal du run le signale à vérifier.
-- **FR-002**: Le système MUST retenir les articles de note 4 ou plus et archiver les autres. Ce seuil est
-  configurable et la note est l'unique critère : aucune décision distincte n'est demandée au LLM.
-- **FR-003**: Le système MUST traiter comme un échec toute réponse illisible, vide ou à la note invalide, et
-  le journaliser.
-- **FR-004**: Le système MUST garder les critères de notation et les consignes de synthèse séparés de la
-  logique du pipeline.
+- **FR-002**: Le système MUST retenir les articles des sujets de note 4 ou plus (FR-028) et archiver les autres. Ce seuil
+  est configurable et la note est l'unique critère : aucune décision distincte n'est demandée au LLM.
+- **FR-003**: Le système MUST traiter comme un échec toute réponse illisible, vide ou incomplète, c'est-à-dire sans
+  réponse valide à un critère, et le journaliser.
+- **FR-004**: Les critères, les points, le seuil, les technologies suivies et les consignes de synthèse MUST être
+  modifiables sans toucher à la logique du pipeline.
 
 **Synthèse**
 
-- **FR-006**: Avant la synthèse, le système MUST regrouper par un seul appel les articles retenus qui portent sur
-  le même événement, à partir de leur titre et de leur fiche. Chaque article MUST appartenir à un seul sujet.
-- **FR-026**: Le même appel MUST rapprocher les articles retenus des sujets publiés depuis 14 jours. Un article
-  rapproché rejoint le sujet publié ; un sujet publié sans nouvel article MUST NOT réapparaître.
+- **FR-006**: Après la notation, le système MUST regrouper par un seul appel les articles notés 2 ou plus qui portent sur
+  le même événement, à partir de leur titre et de leur fiche. Chaque article MUST appartenir à un seul sujet. Un article
+  noté 1 est archivé sans regroupement : même relevée, sa note resterait sous le seuil de 4.
+- **FR-042**: Le système MUST relever la note d'un sujet selon le nombre de sources distinctes de ses nouveaux articles :
+  +1 à partir de 2 sources, +2 à partir de 4, sans dépasser 5. Deux flux d'un même site comptent pour une seule source.
+- **FR-026**: Le même appel MUST rapprocher ces articles des sujets publiés depuis 14 jours. Un article
+  rapproché rejoint le sujet publié ; un sujet publié sans nouvel article retenu MUST NOT réapparaître.
 - **FR-027**: Le système MUST conserver chaque sujet publié pendant 14 jours après sa dernière parution : dernier
   titre, dernière synthèse obtenue sans sa conséquence déduite, date, et pour chaque article son adresse, sa source, sa
   note et sa date de publication dans le bulletin. Un article paru depuis plus de 14 jours MUST quitter le sujet. Cette mémoire MUST NOT être
   modifiée par un run qui ne publie pas de bulletin.
-- **FR-028**: La note d'un sujet MUST être la plus élevée de ses nouveaux articles, sans tenir compte des anciens.
+- **FR-028**: La note d'un sujet MUST être la plus élevée de ses nouveaux articles, relevée selon FR-042, sans tenir
+  compte des anciens.
   Son nombre d'articles MUST inclure les nouveaux et les anciens.
 - **FR-029**: Pour un sujet déjà publié, la synthèse MUST recevoir la dernière synthèse publiée et mettre en avant,
   dans le titre et le texte, les éléments nouveaux, à commencer par ce qui est stratégique. Les pages des anciens
@@ -315,7 +372,7 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 - **FR-019**: Le système MUST mener plusieurs appels de notation ou lots de synthèse en même temps, 10 au plus. Les limites de FR-013,
   FR-014 et FR-018 valent pour l'ensemble des appels du run ; les appels déjà en cours peuvent se terminer.
 - **FR-017**: Pour la notation comme pour la synthèse, le système MUST distinguer les échecs de contenu (réponse
-  illisible, vide ou à la note invalide, contenu ou demande refusés) de ceux du service (délai, réseau, limite de débit,
+  illisible, vide ou incomplète, contenu ou demande refusés) de ceux du service (délai, réseau, limite de débit,
   indisponibilité). Un échec de contenu lors d'une notation est propre à l'article (spec 001, FR-009).
 - **FR-018**: Le système MUST NOT commencer de notation plus de 20 minutes après le début du run, ni aucun
   appel, nouvelle tentative comprise, après 25 minutes. Les articles non notés sont reportés et journalisés
@@ -336,14 +393,15 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 
 ### Key Entities
 
-- **Résultat de notation** : note, raison, élément stratégique et conséquence explicite éventuels et, pour un article
-  retenu, faits.
+- **Résultat de notation** : exclusion éventuelle, caractère payant, produit attaqué éventuel, réponses aux critères et
+  fiche. Le système en tire les points et la note.
+- **Technologies suivies** : fichier des produits dont une faille est toujours publiée, avec leurs autres noms (FR-041).
 - **Élément stratégique** : partie d'un article utile à un décideur, selon FR-037 ; absent de certains articles.
-- **Fiche** : élément stratégique, conséquence explicite et faits d'un article retenu, écrits pendant sa notation ;
+- **Fiche** : élément stratégique, conséquence explicite et faits d'un article, écrits pendant sa notation ;
   matière du regroupement et de la synthèse, remplacée par le résumé du flux si elle manque.
 - **Contenu d'article** : texte de la page ou, à défaut, résumé du flux ; n'existe que pendant le run.
 - **Sujet** : un ou plusieurs articles sur le même événement, dont au moins un nouveau ; note et nombre d'articles
-  selon FR-028.
+  selon FR-028 et FR-042.
 - **Sujet publié** : dernière parution d'un sujet, conservée 14 jours (FR-027).
 - **Synthèse** : titre, texte, conséquence explicite et conséquence déduite d'un sujet, indicateur d'échec partiel.
 - **Rôle LLM** : notation, regroupement ou synthèse, associé par la configuration à un modèle et à un réglage de
@@ -362,15 +420,24 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 - **SC-005**: Aucun lien publié dans une synthèse n'est absent des articles fournis.
 - **SC-007**: Pendant l'essai, sur 30 entrées tirées au hasard, le propriétaire juge dans au moins 80 % des cas que
   l'élément stratégique est le bon, ou que l'article n'en contient pas.
+- **SC-008**: Sur les 132 articles du jeu de référence, le modèle de notation prend la même décision que le propriétaire,
+  note de 4 ou plus ou non, dans au moins 75 % des cas. La mesure est refaite à chaque changement de modèle, de consigne
+  de notation ou de points.
 
 ## Assumptions
 
-- La grille de notation et le public visé sont repris de `veille`, sans les thèmes ni la « décision de lecture ».
-- Le seuil de 4 représente, d'après deux mois de `veille` sans arXiv, une médiane de 37 articles par jour de semaine
-  (72 au plus) et de 7 le week-end, contre 63 et 10 avec un seuil de 3.
+- Le public visé est repris de `veille`. Sa grille est remplacée par des critères et des points, réglés sur les notes du
+  propriétaire ; la méthode, les résultats et les limites sont dans `docs/jeu-reference/systeme-notation.md`.
+- Le seuil de 75 % de SC-008 tient compte de ces résultats : 83 % avec des critères remplis par Claude, 58 % pour `veille`,
+  et environ 90 % pour le propriétaire comparé à lui-même.
+- Volume attendu : environ deux fois plus d'articles qu'avec `veille` au même seuil, soit 75 par jour de semaine au lieu
+  de 37. Estimation d'après le jeu de référence, où le propriétaire en garderait lui-même presque autant.
+- Le relèvement de FR-042 n'a pu être réglé que sur 14 événements, dont aucun d'un produit non suivi repris par 4 sources.
 - Un seul fournisseur LLM (constitution, II) ; les modèles de départ sont ceux de `veille`. Le
   regroupement commence avec le même modèle que la notation ; le propriétaire en choisira un autre après des essais.
 - Si SC-004 n'est pas atteint, on ajuste d'abord la consigne de regroupement, puis on change son modèle.
+- Le regroupement précède la sélection, car le nombre de sources peut faire paraître un sujet. Il porte sur environ 70 %
+  des articles notés, au lieu des seuls articles notés 4 ou 5.
 - Sans catégories, le regroupement est une étape à part : tous les articles retenus ne tiennent pas dans un seul
   appel de synthèse, et des lots formés au hasard sépareraient les articles d'un même événement.
 - L'extraction du texte utilise trafilatura (choix du propriétaire, 2026-12-21). Lors d'un test sur le digest de
@@ -385,7 +452,7 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 - La limite de 12 000 caractères remplace celle de 6 000, que dépassaient 30 textes sur 141 le 2026-12-22. L'élément
   stratégique peut se trouver n'importe où : entre 9 % et 86 % du texte dans les exemples de
   `docs/jeu-reference/exemples-strategiques.md`, qui fixent aussi le format attendu.
-- L'extraction porte la dépense estimée de 1,00 à 1,30 $ à environ 1,65 à 2,10 $ par mois (`docs/notes-plan.md`).
+- Dépense estimée : environ 2,40 à 2,85 $ par mois (`docs/notes-plan.md`), surtout à cause du volume attendu.
 - **Hors périmètre** : pages exigeant une connexion ou un navigateur, classement par
   thème ou catégorie, apprentissage des préférences, notation par lots.
 - **Dépendances** : la spec 001 fournit les articles ; la spec 003 publie et fixe le résultat du run.

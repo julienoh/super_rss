@@ -5,40 +5,17 @@ rejoint sa spec, et son historique rejoint `CHANGELOG.md`.
 
 ## En cours
 
-- **Jeu de référence** : 132 fiches d'articles et 16 fiches d'événements à noter par le propriétaire
-  (`docs/jeu-reference/fiches.csv`), sur la page de notation hébergée sur claude.ai. Ensuite : reporter les notes dans les
-  CSV, régler les points proposés dans `docs/jeu-reference/systeme-notation.md`, puis comparer à `veille`.
-- **Refonte de la notation** : remplacer la grille de 1 à 5 par des signaux pondérés à la manière d'un anti-spam. Le
-  modèle repère des exclusions et des signaux, le code les pèse. Les sujets reçoivent un bonus de couverture selon le
-  nombre de sources distinctes, et le seuil s'applique au sujet. Les poids sont à régler sur le jeu de référence avant
-  de modifier la spec 002.
-  - Les signaux partent des quatre types d'élément stratégique (spec 002, FR-037).
-  - Les poids envisagés favorisaient trop la gravité technique. Sur les 79 premières notes, PaperCut, activement
-    exploité, a 3, alors que des mouvements d'acteurs ont 5. À confirmer quand les 132 notes seront données.
+- **Technologies suivies** : `technologies.txt` est une ébauche déduite des notes, à compléter par le propriétaire avant
+  d'être poussée. Une technologie oubliée donne 2 à ses failles.
+- **Essai du modèle de notation** : la règle est dans la spec 002, mais ses critères n'ont été remplis que par Claude. Il
+  reste à mesurer l'accord du modèle prévu sur le jeu de référence (spec 002, SC-008).
 
-  Décisions du propriétaire (2026-12-29), à reporter dans les specs une fois les points réglés :
-  - le jeu de référence est noté de 1 à 5 sur des fiches (titre, résumé stratégique, conséquences explicite et
-    déduite) et non plus sur les articles ; les notes déjà données sont gardées et affichées pour comparaison ;
-  - le modèle répond à des critères précis, le code additionne des points et en tire la note ;
-  - un article payant est gardé avec la mention « payant » si l'essentiel est lisible, sinon exclu et journalisé ;
-  - une faille ou un incident compte s'il touche une entreprise type ou une technologie suivie (`technologies.txt`).
+## Questions ouvertes
 
-  Décisions ouvertes :
-  - passage à un dépôt privé, voulu pour protéger la liste des technologies : vérifier d'abord ce que l'abonnement
-    GitHub permet pour Pages et les minutes d'Actions ;
-  - le bonus de couverture ne compte-t-il que les nouveaux articles ? (recommandé : oui) ;
-  - les articles exclus figurent-ils dans le journal avec leur motif ? (recommandé : oui) ;
-  - la justesse de l'élément stratégique (spec 002, SC-007) devient-elle une condition de la bascule (spec 004, FR-013) ?
-    (recommandé : oui).
-- **Grille actuelle**, en attendant la refonte : appliquer les recommandations R1 à R8 de l'audit du 2026-12-25.
-  - R1 : vérifier les exclusions avant de chercher la note la plus haute.
-  - R2 : réserver la note 5 aux signaux vérifiables qui demandent une action.
-  - R3 : remonter en note 4 les retours d'expérience et l'open source utile.
-  - R4 : préciser les critères IA.
-  - R5 : noter l'événement, pas le ton de l'article.
-  - R6 : constituer le jeu de référence (fait, fiches à noter).
-  - R7 : ajouter à la spec 002 un critère d'accord avec le jeu de référence, et en faire une condition de la bascule.
-  - R8 : écrire la grille complète dans `docs/notes-plan.md`.
+- Passage à un dépôt privé, voulu pour protéger la liste des technologies : vérifier d'abord ce que l'abonnement GitHub
+  permet pour Pages et les minutes d'Actions. Le journal public montre aussi cette liste.
+- La justesse de l'élément stratégique (spec 002, SC-007) devient-elle une condition de la bascule (spec 004, FR-013) ?
+  (recommandé : oui)
 
 ## Backlog
 
@@ -62,4 +39,4 @@ Approche retenue :
 - **Suivre un événement** : les suites d'un événement suivi reçoivent un bonus pendant 14 jours, en s'appuyant sur la
   mémoire des sujets publiés (spec 002, FR-027).
 
-Prérequis : la notation par signaux pondérés et le jeu de référence en service.
+Prérequis : la notation par points et le jeu de référence en service.

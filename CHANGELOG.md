@@ -12,6 +12,7 @@ Historique des changements du projet et des amendements de la
 - **GitHub Actions** : `tests.yml` lance les tests à chaque push, `digest.yml` produit et met en ligne le digest. Reste l'essai réel.
 - **Tests et réglages** : les tests utilisent leurs propres valeurs (`tests/reglages_figes.py`). Changer un réglage ou l'adresse du site ne les
   fait plus échouer, donc ne bloque plus le digest.
+- **Nouvelles tentatives** : leur message nomme l'article concerné, ou le nombre d'articles d'un regroupement ou d'un lot.
 - **Réponses coupées** : chaque appel au LLM garde cette information, pour le journal.
 
 ### 2026-12-31 — Plan de l'exploitation

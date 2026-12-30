@@ -277,14 +277,14 @@ def detail(bilan):
             f"Sujet : {neutraliser(s.titre)}, note {s.note}, {compter(s.sources, 'source', 'sources')}, {sort}"
             + (f", suite de « {neutraliser(s.publie['titre'])} »" if s.publie else ""), *appels))
 
-    # Les notés d'abord, par note décroissante, puis les autres.
-    notations = sorted(e.notations, key=lambda n: -(n.note or 0))
+    notes = sorted((n for n in e.notations if n.etat == "noté"), key=lambda n: -n.note)
     regroupement = [decrire_appel(a) for a in bilan.appels if a.role == "regroupement"]
-    return "".join(map(bloc, notations)) + lignes(
-        *(f"reporté : {neutraliser(motif)} - {nommer(a)}" for a, motif in bilan.collecte.reportes)) + lignes(
+    return "".join(map(bloc, notes)) + lignes(
         f"Regroupement : {neutraliser(e.regroupement) or ('correct' if regroupement else 'aucun appel')}", *regroupement) + "".join(
         lignes(f"Lot {i}, {neutraliser(resultat)} : {' | '.join(neutraliser(s.titre) for s in lot)}",
-               *par_objet["synthese", *(n.article.identifiant for s in lot for n in s.nouveaux)]) for i, (lot, resultat) in enumerate(e.lots, 1))
+               *par_objet["synthese", *(n.article.identifiant for s in lot for n in s.nouveaux)]) for i, (lot, resultat) in enumerate(e.lots, 1)) + "".join(
+        bloc(n) for n in e.notations if n.etat != "noté") + lignes(
+        *(f"reporté : {neutraliser(motif)} - {nommer(a)}" for a, motif in bilan.collecte.reportes))
 
 
 def valeurs(bilan):

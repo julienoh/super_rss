@@ -259,5 +259,6 @@ class Appels:
                 if attente > reglages.ATTENTE_MAX or not self.tentatives:
                     raise echec
                 self.tentatives -= 1
-            journal.warning("%s : nouvelle tentative dans %g s : %s", role, attente, echec)
+            cible = objet[0] if len(objet) == 1 else f"{len(objet)} articles"
+            journal.warning("%s, %s : nouvelle tentative dans %g s : %s", role, cible, attente, echec)
             self.arrete.wait(attente)

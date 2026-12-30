@@ -218,7 +218,8 @@ class PartiesRepliees(unittest.TestCase):
                         "exclu : hors périmètre", "échec du service : délai dépassé, article abandonné", "reporté : plafond par source",
                         "Regroupement : réponse coupée", "Lot 1, partiel : Article 1.", "modele/synthese"):
             self.assertIn(attendu, texte)
-        ordre = [texte.index(f"Article {n}.") for n in (1, 2, 3, 4, 5, 6, 7)]
+        ordre = [texte.index(repere) for repere in (*(f"Article {n}." for n in (1, 2, 3, 4)), "Regroupement : ", "Lot 1, ",
+                                                    *(f"Article {n}." for n in (5, 6, 7)))]
         self.assertEqual(ordre, sorted(ordre))
 
     def test_reglages(self):

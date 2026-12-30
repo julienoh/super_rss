@@ -5,6 +5,13 @@ Historique des changements du projet et des amendements de la
 
 ## Non publié
 
+### 2026-12-31 — Plan de l'exploitation
+
+- **Plan** : quatrième et dernier plan écrit, pour la spec 004 (`specs/004-exploitation-bascule/plan.md`).
+- **Notes techniques** : `docs/notes-plan.md` est supprimé, car ses décisions sont désormais dans les quatre `research.md`.
+- **Enchaînement d'un run** : il est décrit à un seul endroit, dans les contrats de la spec 004. La clôture de l'état précède désormais le
+  bulletin, pour que le journal liste les articles abandonnés.
+
 ### 2026-12-30 — Publication et alertes codées
 
 - **Résultat du run** : `resultat.py` donne à chaque run l'un des cinq résultats, avec la cause d'un échec et l'action attendue (spec 003).

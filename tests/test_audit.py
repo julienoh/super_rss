@@ -106,10 +106,11 @@ class ListeEtPurge(unittest.TestCase):
 
     def test_purge(self):
         with tempfile.TemporaryDirectory() as dossier:
-            for nom in ("2026-11-29_06h17_0.031-USD.html", "2026-11-30_06h17_0.031-USD.html", "2026-12-30_06h17_0.031-USD.html"):
+            for nom in ("2026-11-29_06h17_0.031-USD.html", "2026-11-30_06h17_0.031-USD.html", "2026-12-30_06h17_0.031-USD.html",
+                        "index.html", "copie-2026-11-29_06h17_0.031-USD.html"):
                 (Path(dossier) / nom).touch()
             audit.purger(Path(dossier), MAINTENANT)
-            self.assertEqual(sorted(f.name[:10] for f in Path(dossier).iterdir()), ["2026-11-30", "2026-12-30"])
+            self.assertEqual(sorted(f.name[:10] for f in Path(dossier).iterdir()), ["2026-11-30", "2026-12-30", "copie-2026", "index.html"])
             audit.purger(Path(dossier) / "absent", MAINTENANT)
 
 

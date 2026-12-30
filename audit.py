@@ -323,5 +323,9 @@ def composer_liste(runs):
 def purger(dossier, maintenant):
     """D'après la date du nom, et non la liste : un état illisible la viderait, et tous les journaux avec elle."""
     for journal in dossier.glob("*.html"):
-        if (jour(maintenant) - date.fromisoformat(journal.name[:10])).days > reglages.JOURS_RUNS:
+        try:
+            date_journal = date.fromisoformat(journal.name[:10])
+        except ValueError:
+            continue  # Fichier étranger : il ne doit pas faire échouer un run déjà payé.
+        if (jour(maintenant) - date_journal).days > reglages.JOURS_RUNS:
             journal.unlink()

@@ -15,7 +15,7 @@
 | Champ | Contenu |
 |---|---|
 | `identifiant` | Adresse normalisée ou, à défaut, `titre:` suivi du titre ([research.md](./research.md), R4) |
-| `titre` | Espaces réduits ; peut être vide |
+| `titre` | Sans balises HTML, espaces réduits ; peut être vide |
 | `adresse` | Adresse d'origine, celle qui sera publiée ; vide si ce n'est pas une adresse web valide |
 | `resume` | Résumé du flux, sans balises HTML, espaces réduits ; peut être vide |
 | `date` | Date en UTC, ou aucune (absente, invalide, postérieure au run, ou article mis à jour) |
@@ -52,7 +52,7 @@ Résultat d'une collecte, transmis aux specs 002 à 004.
 
 - `derniere_lecture` : dernière lecture réussie par un run non en échec ; absente si la source n'a jamais été lue.
 - `traites[].empreinte` : 12 premiers caractères du SHA-256 du titre et du résumé de la version traitée (`Article.titre`,
-  `Article.resume`).
+  `Article.resume`), sans aucun espace : une balise retirée peut en laisser un.
 - `traites[].vu` et `echecs[].vu` : jour, à l'heure de Paris, de la dernière apparition de l'article dans un flux.
 - Un article abandonné est un article dont `nombre` atteint 3. Il n'a pas d'autre marque.
 - Les specs suivantes ajoutent leurs propres clés ; ce module conserve celles qu'il ne connaît pas.

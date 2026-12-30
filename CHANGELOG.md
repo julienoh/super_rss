@@ -5,6 +5,11 @@ Historique des changements du projet et des amendements de la
 
 ## Non publié
 
+### 2026-12-30 — Collecte codée
+
+- **Collecte** : premier code du projet (`collecte.py`, `etat.py`, `reglages.py`), avec ses tests (spec 001).
+- **Sources** : `sources.opml` contient les 41 sources de départ.
+
 ### 2026-12-30 — Plan de la collecte
 
 - **Plan** : premier plan écrit, pour la spec 001 (`specs/001-collecte-sources/plan.md`).

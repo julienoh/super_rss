@@ -12,19 +12,7 @@ est supprimé : les décisions retenues vivent alors dans les `research.md`.
 
 ## Spec 001 — Collecte
 
-- Télécharger avec `urllib` et les en-têtes de `feedparser` : schneier.com refuse `httpx` (403).
-- Décompresser les réponses gzip : deepmind.google en envoie aux en-têtes de `feedparser`, et le flux non
-  décompressé donne zéro article (vérifié le 2026-12-22).
-- `feedparser` ne lève pas d'erreur sur un flux illisible ; il faut lire `bozo`. `bozo` avec des entrées
-  n'est qu'un avertissement.
-- Pas de `pending.json` : la fenêtre de 72 h et la mémoire des articles traités suffisent. Seul ajout, un
-  petit compteur d'échecs de notation par article ; sans lui, un article qui échoue toujours reviendrait indéfiniment et
-  pourrait, seul un jour calme, mettre chaque run en échec.
-- Télécharger les sources avec un `ThreadPoolExecutor` de 10 threads : 75 s au pire pour 42 sources, au lieu
-  de 11 minutes. Traiter les réponses dans l'ordre du fichier de sources. Le délai de `urllib` vaut par
-  lecture, pas pour tout le téléchargement : borner aussi la durée totale à 15 s.
-- Copier `sources.opml` depuis `veille`, sans les deux flux arXiv ni les catégories. À vérifier avant : Microsoft AI, VentureBeat, AI News (en erreur)
-  et The DFIR Report (muette).
+Choix faits et mesurés : [research.md](../specs/001-collecte-sources/research.md).
 
 ## Spec 002 — Notation et synthèse
 

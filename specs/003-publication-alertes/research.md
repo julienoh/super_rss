@@ -11,6 +11,9 @@ Choix techniques. Le comportement attendu est dans [spec.md](./spec.md).
 - **Caractères interdits** : `xml.etree` écrit sans erreur des caractères que XML interdit (contrôles, U+FFFE, U+FFFF), et le flux entier
   devient illisible. `llm.ligne` retire les contrôles, mais **pas U+FFFE ni U+FFFF** (même essai). L'écriture du flux retire donc
   elle-même tout caractère interdit, à un seul endroit.
+- **Validateur du W3C** (SC-005), le 2026-12-31 : aucune erreur sur cinq flux (vide, bulletin seul, panne seule, panne ou silence avec
+  bulletin). Seul avertissement, une date peu plausible, car les flux d'exemple sont datés dans le futur. Le site étant en panne, son
+  [code](https://github.com/w3c/feedvalidator) (`e270098`) a été lancé en local ; il signale bien les fautes d'un flux témoin.
 - **Écartés** : `feedgen` ; `content:encoded` en plus de `description`, qui répéterait le même contenu.
 
 ## R2. HTML d'une entrée
@@ -19,6 +22,8 @@ Choix techniques. Le comportement attendu est dans [spec.md](./spec.md).
   format exact est dans [contracts/flux.md](./contracts/flux.md).
 - **Raison** : ce sont les balises que NetNewsWire replie (vérifié le 2026-12-21, avec un seul `<p>`). Les `<p>` gardent les parties
   séparées si le lecteur retire les balises de dépliage.
+- **Essai dans NetNewsWire**, par le propriétaire, le 2026-12-31, avec plusieurs `<p>` par entrée : **réussi**. Titres seuls visibles et
+  sans retrait, dépliage au clic, alerte avant le bulletin, balises d'un titre piégé affichées comme du texte.
 - **Limite** : un lecteur qui filtre comme `feedparser` retire `<summary>` et garde `<details>` ; le titre pourrait y être masqué.
 - **Neutralisation** : chaque texte passe par `llm.ligne`, puis `html.escape`. Une adresse n'est active que si elle commence par
   `http://` ou `https://` ; sinon, le nom de la source s'affiche sans lien.
@@ -54,7 +59,8 @@ Choix techniques. Le comportement attendu est dans [spec.md](./spec.md).
   2026-12-30.
 - **Conséquence** : panne et silence s'excluent d'eux-mêmes, car un échec du jour ramène N à 0.
 - **Limite acceptée** : les runs ne sont gardés que 30 jours. Après 30 jours de silence sans aucun bulletin connu, ou après un échec
-  plus ancien, N est approximatif. L'alerte reste présente.
+  plus ancien, N est approximatif et l'alerte peut changer d'identifiant,
+  donc réapparaître comme nouvelle.
 - **Écarté** : un compteur conservé dans l'état, alors qu'il se déduit.
 
 ## R7. Adresse

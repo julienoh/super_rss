@@ -30,8 +30,8 @@ tient à jour l'état. Le flux est reconstruit en entier à chaque run, à parti
 
 **Scale/Scope**: 140 articles nouveaux au plus par bulletin, un lecteur
 
-Aucun point « NEEDS CLARIFICATION ». Deux essais manuels restent à faire une fois le code écrit : NetNewsWire et validateur RSS
-([quickstart.md](./quickstart.md)).
+Aucun point « NEEDS CLARIFICATION ». Les essais dans NetNewsWire et avec le validateur RSS sont faits
+([research.md](./research.md), R1 et R2).
 
 ## Constitution Check
 

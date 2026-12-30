@@ -1,4 +1,4 @@
-"""Faux OpenRouter local, et fabriques communes aux tests de la spec 002."""
+"""Faux OpenRouter local, et fabriques communes aux tests des specs 002 et 003."""
 
 import json
 import logging
@@ -14,13 +14,14 @@ from unittest import mock
 import llm
 import reglages
 from collecte import Article
-from flux import il_y_a
+from flux import MAINTENANT, il_y_a
+from notation import Notation
 from pages import Lecture
 
 CLE = "sk-or-secrete"
 ROLES = {role: {"modele": f"modele/{role}", "raisonnement": "low", "reponse": 100, "budget_raisonnement": 50}
          for role in ("notation", "regroupement", "synthese")}
-for nom in ("pages", "llm", "notation", "sujets"):  # évite d'afficher les avertissements attendus
+for nom in ("pages", "llm", "notation", "sujets", "publication"):  # évite d'afficher les avertissements attendus
     logging.getLogger(nom).addHandler(logging.NullHandler())
 
 
@@ -59,6 +60,18 @@ def article(n, titre="", source="", **champs):
     defauts = {"identifiant": f"https://site{n}.org/a", "adresse": f"https://site{n}.org/a", "resume": f"Résumé {n}",
                "date": il_y_a(hours=1)}
     return Article(titre=titre or f"Article {n}.", source=source or f"Source {n}", **(defauts | champs))
+
+
+def noter(n, note=4, essentiel="Essentiel", consequence="", faits="Faits", **champs):
+    return Notation(article(n, **champs), Lecture("PAGE", "page", "", 4), note=note, essentiel=essentiel,
+                    consequence=consequence, faits=faits)
+
+
+def publie(titre="Ancien titre", jours=6, articles=(90, 91), **champs):
+    paru = (MAINTENANT - timedelta(days=jours)).date().isoformat()
+    return {"titre": titre, "texte": "Ancien texte.", "explicite": "Ancienne conséquence.", "articles": {
+        f"https://site{n}.org/a": {"adresse": f"https://site{n}.org/a", "source": f"Source {n}", "note": 4, "payant": False,
+                                   "paru": paru} for n in articles}} | champs
 
 
 def lire(articles, depart):

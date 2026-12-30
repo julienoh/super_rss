@@ -5,6 +5,12 @@ Historique des changements du projet et des amendements de la
 
 ## Non publié
 
+### 2026-12-30 — Publication et alertes codées
+
+- **Résultat du run** : `resultat.py` donne à chaque run l'un des cinq résultats, avec la cause d'un échec et l'action attendue (spec 003).
+- **Bulletin et alertes** : `publication.py` compose le bulletin, suit les pannes et les silences, et écrit le flux RSS (spec 003).
+  Essais réussis dans NetNewsWire et avec le validateur du W3C.
+
 ### 2026-12-30 — Plan de la publication
 
 - **Plan** : troisième plan écrit, pour la spec 003 (`specs/003-publication-alertes/plan.md`). Les notes techniques de

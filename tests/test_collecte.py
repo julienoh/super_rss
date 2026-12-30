@@ -47,8 +47,9 @@ class LireSources(unittest.TestCase):
         for encodage in ("inconnu", "shift_jis"):  # inconnu de Python, puis non géré par l'analyseur XML
             with self.subTest(encodage), self.assertRaisesRegex(SourcesIllisibles, "sources.opml : .*encoding"):
                 self.lire('<outline text="A" xmlUrl="https://a.org"/>', f'<?xml version="1.0" encoding="{encodage}"?>')
-        with self.assertRaisesRegex(SourcesIllisibles, "absent.opml"):
-            collecte.lire_sources("absent.opml")
+        # Le message paraît dans le flux public : il ne montre pas le chemin.
+        with self.assertRaisesRegex(SourcesIllisibles, "^absent.opml : [^/]+$"):
+            collecte.lire_sources("/dossier/prive/absent.opml")
 
 
 class Telecharger(unittest.TestCase):

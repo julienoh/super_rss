@@ -56,3 +56,12 @@ ATTENTE_MAX = 60  # si le service demande d'attendre plus, l'appel est abandonn�
 FIN_NOTATION = timedelta(minutes=20)  # aucune notation lancée ensuite, depuis le début du run (spec 002, FR-018)
 FIN_APPELS = timedelta(minutes=25)  # aucun appel lancé ensuite, depuis le début du run (spec 002, FR-018)
 DEPENSE_MAX = 1  # dollars au plus par run (spec 002, FR-043)
+
+# --- Publication et alertes (spec 003) ---
+
+ADRESSE_SITE = "https://julienoh.github.io/super_rss/"  # accueil du site : la liste des runs (spec 003, FR-024)
+ADRESSE_FLUX = ADRESSE_SITE + "feed.xml"  # à ne plus changer : il faudrait se réabonner (spec 003, FR-001)
+DEBUT_JOURNEE = timedelta(hours=6)  # une journée va de 6 h à 6 h, heure de Paris (spec 004, FR-016)
+JOURS_SILENCE = 2  # journées sans bulletin avant l'alerte de silence (spec 003, FR-025)
+RUNS_CITES = 5  # derniers runs cités au plus dans l'alerte de silence (spec 003, FR-025)
+JOURS_RUNS = 30  # jours de conservation des runs (spec 004, FR-010)

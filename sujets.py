@@ -144,7 +144,8 @@ def former(nouveaux, publie=None, relever=True):
         note = min(note, reglages.NOTE_SANS_STRATEGIE)
     identifiants = {n.article.identifiant for n in nouveaux}
     anciens = {i: a for i, a in publie["articles"].items() if i not in identifiants} if publie else {}
-    return Sujet(nouveaux, anciens, publie, note, sources, nouveaux[0].article.titre or nouveaux[0].article.adresse)
+    premier = nouveaux[0].article
+    return Sujet(nouveaux, anciens, publie, note, sources, premier.titre or f"Article de {premier.source}")
 
 
 def regrouper(notations, publies, appels):

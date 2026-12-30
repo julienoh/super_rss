@@ -7,7 +7,7 @@ est supprimé : les décisions retenues vivent alors dans les `research.md`.
 ## Général
 
 - Python 3.12, tests avec `unittest`, appels HTTP et LLM remplacés par des doublures.
-- Trois dépendances visées : `feedparser`, `feedgen` et `trafilatura` (lecture des pages, spec 002). Ni `httpx`, ni SDK `openai` ou `anthropic`.
+- Deux dépendances : `feedparser` et `trafilatura` (lecture des pages, spec 002). Ni `httpx`, ni SDK `openai` ou `anthropic`.
 - Une fonction par étape autour d'un bilan de run, au lieu d'une fonction d'orchestration de 300 lignes.
 
 ## Spec 001 — Collecte
@@ -21,19 +21,7 @@ Choix faits et mesurés : [research.md](../specs/002-evaluation-synthese/researc
 
 ## Spec 003 — Publication
 
-- Une seule liste : sujets avec un élément stratégique, puis les autres, chaque groupe classé par jour, note, puis nombre
-  d'articles (spec 003, FR-022), sans intertitre ni annexe des notes. Une entrée, sans `<ul>` ni `<li>` :
-  `<details><summary><strong>5/5 - Titre (2)</strong></summary><p>Résumé stratégique.</p><p>Conséquence explicite : …</p>
-  <p>Conséquence déduite IA : …</p><p>5/5 <a href="…">Source A</a> · 4/5 <a href="…">Source B</a></p></details>`. Les `<p>`
-  gardent le titre et le texte séparés si le lecteur retire les balises de dépliage.
-- Libellés des conséquences ajoutés par le code (spec 003, FR-026).
-- Sujet qui revient : ajouter `<br>Déjà paru : 4/5 <a href="…">Source</a> (20/12) · …` avant le dernier `</p>` (spec 003,
-  FR-023).
-- Le dépliage fonctionne dans NetNewsWire, vérifié avec un seul `<p>` ; à revoir avec plusieurs. À retester en cas de changement de lecteur : `feedparser` retire
-  `<summary>` mais garde `<details>`, ce qui masquerait les titres dans un lecteur qui filtre de la même façon.
-- Notes, nombre d'articles et liens viennent du code, à partir des sujets formés avant la synthèse (spec 002). Construire le HTML directement, sans passer par du Markdown échappé.
-- Règle de résultat dans une fonction pure, comme `outcome.py`.
-- Identifiant d'alerte dérivé de la date de début de panne.
+Choix faits : [research.md](../specs/003-publication-alertes/research.md).
 
 ## Spec 004 — Exploitation
 

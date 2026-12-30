@@ -4,7 +4,7 @@ Digest de veille IA et cybersécurité : un LLM trie des flux RSS et en extrait,
 décideur. Le résultat est publié dans un flux RSS. Successeur simplifié de [veille](https://github.com/julienoh/veille).
 
 **État** : la collecte (spec 001), la notation et la synthèse (spec 002) sont codées et essayées sur de vrais
-articles. Restent la publication (spec 003) et l'exécution planifiée (spec 004). Aucun digest n'est encore produit.
+articles. La publication et les alertes (spec 003) sont codées et essayées sur un flux d'exemple. Reste l'exécution planifiée (spec 004). Aucun digest n'est encore produit.
 
 ## Spécifications
 
@@ -37,6 +37,9 @@ sont dans [prompts/](prompts/).
 **Notation et synthèse** : les essais avec les vrais modèles sont **payants** et demandent une clé OpenRouter et la liste des
 technologies suivies, qui ne doit jamais entrer dans le dépôt. Les commandes sont dans
 [quickstart.md](specs/002-evaluation-synthese/quickstart.md).
+
+**Publication** : le flux sera à l'adresse `https://julienoh.github.io/super_rss/feed.xml` une fois le projet en service. Pour voir
+un flux d'exemple dans un lecteur RSS, suivre [quickstart.md](specs/003-publication-alertes/quickstart.md).
 
 ## Notes techniques
 

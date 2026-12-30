@@ -11,22 +11,9 @@ import etat
 import reglages
 import sujets
 from collecte import Collecte
-from faux_llm import CLE, ROLES, AvecLLM, Reponse, article, erreur, fiche, lire, synthese
+from faux_llm import CLE, ROLES, AvecLLM, Reponse, article, erreur, fiche, lire, noter, publie, synthese
 from flux import MAINTENANT, il_y_a
-from notation import Notation
 from pages import Lecture
-
-
-def noter(n, note=4, essentiel="Essentiel", consequence="", faits="Faits", **champs):
-    return Notation(article(n, **champs), Lecture("PAGE", "page", "", 4), note=note, essentiel=essentiel,
-                    consequence=consequence, faits=faits)
-
-
-def publie(titre="Ancien titre", jours=6, articles=(90, 91), **champs):
-    paru = (MAINTENANT - timedelta(days=jours)).date().isoformat()
-    return {"titre": titre, "texte": "Ancien texte.", "explicite": "Ancienne conséquence.", "articles": {
-        f"https://site{n}.org/a": {"adresse": f"https://site{n}.org/a", "source": f"Source {n}", "note": 4, "payant": False,
-                                   "paru": paru} for n in articles}} | champs
 
 
 def groupes(formes):

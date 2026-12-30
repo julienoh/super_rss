@@ -7,11 +7,12 @@ rejoint sa spec, et son historique rejoint `CHANGELOG.md`.
 
 - **Technologies suivies** : liste à compléter par le propriétaire et à placer dans un secret GitHub, sans jamais la commiter
   (spec 002, FR-041). Une technologie oubliée donne 2 à ses failles.
+- **Essais payants de la spec 002** : à lancer par le propriétaire avec sa clé (T048, `quickstart.md`).
 
 ## Questions ouvertes
 
-- **Durée de la synthèse** : un lot de 20 sujets tient-il en 60 secondes avec DeepSeek V4 Pro, sans raisonnement ? À mesurer une fois le code
-  écrit (spec 002, `research.md`, R14).
+- **Durée de la synthèse** : un lot de 20 sujets tient-il en 60 secondes avec DeepSeek V4 Pro, sans raisonnement ? À mesurer lors des
+  essais payants (spec 002, T048 et `research.md`, R14).
 
 ## Backlog
 

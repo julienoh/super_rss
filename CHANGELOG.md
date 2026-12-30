@@ -5,6 +5,15 @@ Historique des changements du projet et des amendements de la
 
 ## Non publié
 
+### 2026-12-30 — Notation et synthèse codées
+
+- **Notation et synthèse** : lecture des pages (`pages.py`), appels au LLM (`llm.py`), notes (`notation.py`), regroupement, synthèse et
+  mémoire des sujets (`sujets.py`), avec leurs tests (spec 002). Les essais avec les vrais modèles restent à faire.
+- **Consignes** : elles passent de `docs/notes-plan.md` à `prompts/`, sans changement de texte.
+- **Mesure de la notation** : `mesure.py` utilise le code du pipeline et, par défaut, le modèle réglé dans `reglages.py` ; les
+  limites d'un run s'y appliquent, dont 60 secondes par appel et 1 $.
+- **Articles piégés** : `docs/jeu-reference/pieges.json` contient cinq articles fictifs et leur version saine (spec 002, FR-032).
+
 ### 2026-12-30 — Plan de la notation
 
 - **Plan** : deuxième plan écrit, pour la spec 002 (`specs/002-evaluation-synthese/plan.md`). Les notes techniques de

@@ -2,9 +2,8 @@
 
 ## Fichiers
 
-`prompts/notation.txt`, `prompts/regroupement.txt` et `prompts/synthese.txt`. Jusqu'à leur création, le texte des trois
-consignes est dans [docs/notes-plan.md](../../../docs/notes-plan.md). Il est ensuite retiré de ce fichier, et `mesure.py` lit
-celui de la notation dans `prompts/`.
+`prompts/notation.txt`, `prompts/regroupement.txt` et `prompts/synthese.txt`. `mesure.py`
+lit aussi le premier.
 
 - Une ligne `---` sépare la partie fixe, envoyée en message `system`, de la partie propre à l'appel, envoyée en message `user`.
 - Seuls les noms entre accolades prévus ci-dessous sont remplacés, en un seul passage. Les autres accolades restent telles

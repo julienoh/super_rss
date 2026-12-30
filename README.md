@@ -3,8 +3,8 @@
 Digest de veille IA et cybersécurité : un LLM trie des flux RSS et en extrait, en français, la seule partie utile à un
 décideur. Le résultat est publié dans un flux RSS. Successeur simplifié de [veille](https://github.com/julienoh/veille).
 
-**État** : la collecte (spec 001) est codée. La notation, la publication et l'exécution planifiée restent à faire ; aucun
-digest n'est encore produit.
+**État** : la collecte (spec 001), la notation et la synthèse (spec 002) sont codées ; leurs essais avec les vrais modèles restent
+à faire, comme la publication et l'exécution planifiée. Aucun digest n'est encore produit.
 
 ## Spécifications
 
@@ -19,7 +19,7 @@ La [constitution](.specify/memory/constitution.md) fixe les principes. Les specs
 
 ## Utilisation
 
-Prérequis : [uv](https://docs.astral.sh/uv/), qui fournit Python 3.12 et `feedparser`.
+Prérequis : [uv](https://docs.astral.sh/uv/), qui fournit Python 3.12 et les dépendances.
 
 ```sh
 # Tests, sans accès à internet
@@ -31,7 +31,12 @@ uv run --python 3.12 --with-requirements requirements.txt python collecte.py
 
 **Sources** : ajouter ou retirer une ligne `outline` dans [sources.opml](sources.opml) suffit. Le format est décrit dans
 [son contrat](specs/001-collecte-sources/contracts/sources-opml.md). Les valeurs réglables sont dans
-[reglages.py](reglages.py).
+[reglages.py](reglages.py) : modèles, points de notation, seuil, limites de dépense et de durée. Les consignes données aux modèles
+sont dans [prompts/](prompts/).
+
+**Notation et synthèse** : les essais avec les vrais modèles sont **payants** et demandent une clé OpenRouter et la liste des
+technologies suivies, qui ne doit jamais entrer dans le dépôt. Les commandes sont dans
+[quickstart.md](specs/002-evaluation-synthese/quickstart.md).
 
 ## Notes techniques
 

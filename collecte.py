@@ -10,7 +10,7 @@ import threading
 import urllib.request
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -84,26 +84,42 @@ def lire_sources(chemin):
     return sources
 
 
-def telecharger(adresse, delai):
-    resultat = []
+def limiter(fonction, delai):
+    """Résultat de `fonction`, ou TimeoutError : le délai d'urllib vaut par opération réseau, pas pour l'ensemble."""
+    futur = Future()
 
-    def lire():
+    def lancer():
         try:
-            requete = urllib.request.Request(adresse, headers={
-                "User-Agent": feedparser.USER_AGENT, "Accept": feedparser.http.ACCEPT_HEADER})
-            # Ce délai vaut par opération réseau : il ne sert qu'à terminer un fil déjà abandonné.
-            with urllib.request.urlopen(requete, timeout=2 * delai) as reponse:
-                contenu = reponse.read()
-            if contenu.startswith(b"\x1f\x8b"):  # deepmind.google envoie du gzip sans qu'on le demande
-                contenu = gzip.decompress(contenu)
-            resultat.append((contenu, "" if contenu else "réponse vide"))
-        except Exception as e:
-            resultat.append((b"", f"{type(e).__name__} : {e}"))
+            futur.set_result(fonction())
+        except BaseException as e:
+            futur.set_exception(e)
 
-    fil = threading.Thread(target=lire, daemon=True)
-    fil.start()
-    fil.join(delai)
-    return resultat[0] if resultat else (b"", f"délai dépassé ({delai} s)")
+    threading.Thread(target=lancer, daemon=True).start()
+    try:
+        return futur.result(delai)
+    except TimeoutError:
+        if futur.done():
+            raise
+        raise TimeoutError(f"délai dépassé ({delai} s)") from None
+
+
+def telecharger(adresse, delai):
+    def lire():
+        requete = urllib.request.Request(adresse, headers={
+            "User-Agent": feedparser.USER_AGENT, "Accept": feedparser.http.ACCEPT_HEADER})
+        # Ce délai vaut par opération réseau : il ne sert qu'à terminer un fil déjà abandonné.
+        with urllib.request.urlopen(requete, timeout=2 * delai) as reponse:
+            contenu = reponse.read()
+        # deepmind.google envoie du gzip sans qu'on le demande
+        return gzip.decompress(contenu) if contenu.startswith(b"\x1f\x8b") else contenu
+
+    try:
+        contenu = limiter(lire, delai)
+    except TimeoutError as e:
+        return b"", str(e)
+    except Exception as e:
+        return b"", f"{type(e).__name__} : {e}"
+    return contenu, "" if contenu else "réponse vide"
 
 
 def jour(moment):

@@ -19,7 +19,7 @@ Choix techniques, avec leurs mesures. Le comportement attendu est dans [spec.md]
   phrase si possible.
 - **Mesure du 2026-12-30**, depuis un poste personnel, sur les 257 articles du jour : 257 textes exploitables, en 43 s ; page
   la plus lente 9,4 s ; plus grosse page 1,62 Mo ; extraction 0,11 s au plus ; 4 539 caractères en médiane, 30 textes au-delà
-  de 12 000. Non mesuré depuis GitHub.
+  de 12 000. Avec le code final, le même jour : 257 pages sur 258 en 24 s, une erreur 429. Non mesuré depuis GitHub.
 - **Options de trafilatura** (9 réglages comparés sur 80 pages le 2026-12-22) : sans les tableaux, un avis du CERT-FR perd sa
   ligne « Exploitation, CISA KEV » ; `favor_precision` perd du contenu ; `include_links` allonge le texte ; `favor_recall`,
   `deduplicate` et `fast` ne changent presque rien.
@@ -42,7 +42,8 @@ Choix techniques, avec leurs mesures. Le comportement attendu est dans [spec.md]
 - **Raison** : le contrôle s'applique ainsi à chaque redirection. Vérifier le nom avant d'ouvrir laisserait un serveur DNS
   piégé donner une adresse publique au contrôle, puis une adresse privée à la connexion.
 - **Essai du 2026-12-30** : `127.0.0.1`, `localhost` et `2130706433` (la même adresse écrite en un seul nombre) refusés,
-  aucune requête reçue par le serveur local ; 257 pages réelles sur 257 acceptées. Les redirections restent à tester.
+  aucune requête reçue par le serveur local ; 257 pages réelles sur 257 acceptées. Redirection vers une adresse
+  locale refusée elle aussi (`tests/test_pages.py`).
 - **À refuser aussi** : les adresses IPv6 `64:ff9b::/96`, que `ipaddress` dit publiques mais qui peuvent désigner une adresse
   IPv4 privée sur un réseau qui les traduit.
 

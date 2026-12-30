@@ -37,7 +37,7 @@ caractères, la remplace ou, à défaut, le titre. L'article compte comme sans �
 | Champ | Contenu |
 |---|---|
 | `nouveaux` | Notations de ses nouveaux articles, par note décroissante ; au moins une |
-| `anciens` | Articles déjà parus, sans ceux qui figurent parmi les nouveaux |
+| `anciens` | Articles déjà parus, par identifiant, sans ceux qui figurent parmi les nouveaux ; mêmes champs que dans `etat.json` |
 | `publie` | Le sujet publié auquel il se rattache, ou aucun |
 | `note` | Note du sujet, voir plus bas |
 | `sources` | Nombre de sources distinctes de ses nouveaux articles : nom de domaine ou, sans adresse, nom de la source |
@@ -47,7 +47,7 @@ caractères, la remplace ou, à défaut, le titre. L'article compte comme sans �
 
 ### Appel
 
-Un par requête envoyée, nouvelles tentatives comprises : `role`, `objet` (articles concernés), `modele`, `duree`, `envoyes`,
+Un par requête envoyée, nouvelles tentatives comprises : `role`, `objet` (articles concernés), `modele`, `fournisseur`, `duree`, `envoyes`,
 `cache`, `recus`, `raisonnement`, `prix` (aucun si inconnu), `erreur`.
 
 ### Evaluation

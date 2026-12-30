@@ -5,6 +5,13 @@ Historique des changements du projet et des amendements de la
 
 ## Non publié
 
+### 2026-12-30 — Plan de la publication
+
+- **Plan** : troisième plan écrit, pour la spec 003 (`specs/003-publication-alertes/plan.md`). Les notes techniques de
+  `docs/notes-plan.md` sur la publication rejoignent ses documents.
+- **Dépendances** : `feedgen` n'est pas ajouté ; la bibliothèque standard suffit pour écrire le flux.
+- **Silence** : une journée sans aucun run compte comme une journée sans bulletin (spec 003, FR-025).
+
 ### 2026-12-30 — Réglages après les essais
 
 - **Sécurité** : l'adresse interne d'Azure est refusée aussi sous sa forme IPv6, et d'autres caractères invisibles sont retirés des

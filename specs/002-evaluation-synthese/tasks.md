@@ -234,3 +234,7 @@ lisible, il faut aussi l'US2 et l'US3, de même priorité : sans l'US3, aucun ap
 - La liste des technologies ne figure dans aucun fichier du dépôt, tests compris : ceux-ci utilisent des noms fictifs ou
   ceux déjà cités dans la spec.
 - Le résultat du run, le bulletin et le journal relèvent des specs 003 et 004.
+
+## Phase 10: Convergence
+
+- [X] T049 Dans `sujets.py`, ne pas relever la note d'un sujet selon ses sources quand le regroupement a échoué, même si des articles mis à jour y sont réunis par leur adresse, et ajouter à `tests/test_sujets.py` le cas de deux articles notés 3, mis à jour, de sources différentes et du même sujet publié : après une erreur 500, ils forment un seul sujet noté 3, donc archivé, per FR-025 et cas limite « Regroupement en échec » (contradicts)

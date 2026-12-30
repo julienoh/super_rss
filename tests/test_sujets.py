@@ -122,6 +122,12 @@ class Regroupement(AvecSujets):
         formes, _ = self.regrouper([noter(1)], "AUCUN", [publie("Vieux", 9, [1]), publie("Récent", 2, [1])])
         self.assertEqual(formes[0].publie["titre"], "Récent")
 
+    def test_note_non_relevee_si_le_regroupement_echoue(self):
+        for reponse, note in ((erreur(500), 3), ("AUCUN", 4)):
+            with self.subTest(reponse):
+                formes, _ = self.regrouper([noter(1, 3), noter(2, 3)], reponse, [publie(articles=[1, 2])])
+                self.assertEqual([(len(s.nouveaux), s.sources, s.note) for s in formes], [(2, 2, note)])
+
     def test_groupes_rattaches_au_meme_sujet_reunis(self):
         formes, _ = self.regrouper([noter(1, 3), noter(2, 3), noter(3), noter(90, 3)], "1, P1\n2, P1", [publie()])
         self.assertEqual((groupes(formes), formes[0].note, list(formes[0].anciens)),

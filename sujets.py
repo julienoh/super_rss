@@ -134,10 +134,12 @@ def nombre_sources(nouveaux):
     return len({(urlsplit(n.article.adresse).hostname or "").removeprefix("www.") or n.article.source for n in nouveaux})
 
 
-def former(nouveaux, publie=None):
+def former(nouveaux, publie=None, relever=True):
     nouveaux = sorted(nouveaux, key=lambda n: n.note, reverse=True)
     sources = nombre_sources(nouveaux)
-    note = min(5, nouveaux[0].note + next((points for minimum, points in reglages.RELEVEMENTS if sources >= minimum), 0))
+    note = nouveaux[0].note
+    if relever:
+        note = min(5, note + next((points for minimum, points in reglages.RELEVEMENTS if sources >= minimum), 0))
     if not any(n.essentiel for n in nouveaux):
         note = min(note, reglages.NOTE_SANS_STRATEGIE)
     identifiants = {n.article.identifiant for n in nouveaux}
@@ -178,7 +180,7 @@ def regrouper(notations, publies, appels):
         else:
             rattaches[publie] = nouveaux
             formes.append((nouveaux, publies[publie]))
-    sujets = [former(nouveaux, publie) for nouveaux, publie in formes]
+    sujets = [former(nouveaux, publie, relever=not cause) for nouveaux, publie in formes]
     for s in sujets:
         if len(s.nouveaux) > 1 or s.publie:
             journal.info("groupe%s : %s", f", suite de « {s.publie['titre']} »" if s.publie else "",

@@ -102,7 +102,7 @@ Première ligne applicable :
 | Rôle | Modèle | Raisonnement | Réponse | Budget de raisonnement |
 |---|---|---|---|---|
 | Notation | `mistralai/mistral-5-nano` | `low` | 1 500 | 8 000 |
-| Regroupement | `mistralai/mistral-5-nano` | `low` | 2 000 | 8 000 |
+| Regroupement | `mistralai/mistral-5-nano` | `low` | 2 000 | 14 000 |
 | Synthèse | `deepseek/deepseek-v4-pro` | `none` (désactivé) | 6 000 | 0 |
 
 - **Mesure** (132 articles, Nano `low`) : raisonnement 1 547 tokens en médiane et 6 112 au plus ; réponse 405 au plus ; durée
@@ -228,4 +228,5 @@ Mesure du regroupement sur `evenements.csv`, le 2026-12-30, 110 articles, 5 pass
   événements ne met son cas à l'épreuve. La version à trois phrases n'a pas été mesurée.
 - **Groupes mêlés** : 3 à chaque passage, sur des annonces de produits que le propriétaire a séparées (E07, E11, E13).
 - **Taille** : jusqu'à 9 433 tokens reçus sur 10 000 autorisés, en 33,5 s au plus. La marge est presque nulle à 110 articles, et un run
-  peut en compter 400.
+  peut en compter 400. Décision du propriétaire : 16 000 tokens, à peu près ce que 60 secondes permettent à ce débit. Tenue
+  au-delà de 110 articles à vérifier.

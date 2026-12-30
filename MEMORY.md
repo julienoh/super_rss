@@ -12,8 +12,8 @@ rejoint sa spec, et son historique rejoint `CHANGELOG.md`.
 
 ## Questions ouvertes
 
-- **Taille du regroupement** : 9 433 tokens reçus sur 10 000 pour 110 articles. Faut-il relever `budget_raisonnement` dans
-  `reglages.py` ? Le délai de 60 secondes limite aussi la réponse, à environ 16 000 tokens au débit mesuré (`research.md`, R14).
+- **Taille du regroupement** : la limite de 16 000 tokens suffit-elle au-delà de 110 articles ? Un run peut en compter 400, et le
+  délai de 60 secondes ne permet guère plus (`research.md`, R14).
 
 ## Backlog
 

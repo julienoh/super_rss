@@ -323,7 +323,8 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
   modifiée par un run qui ne publie pas de bulletin.
 - **FR-028**: La note d'un sujet MUST être la plus élevée de ses nouveaux articles, relevée selon FR-042, sans tenir
   compte des anciens.
-  Son nombre d'articles MUST inclure les nouveaux et les anciens.
+  Son nombre d'articles MUST inclure les nouveaux et les anciens. Un article mis à jour (spec 001, FR-017) compte une seule
+  fois, parmi les nouveaux.
 - **FR-029**: Pour un sujet déjà publié, la synthèse MUST recevoir la dernière synthèse publiée et mettre en avant,
   dans le titre et le texte, les éléments nouveaux, à commencer par ce qui est stratégique. Les pages des anciens
   articles ne sont pas relues.

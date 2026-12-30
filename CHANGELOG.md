@@ -5,6 +5,20 @@ Historique des changements du projet et des amendements de la
 
 ## Non publié
 
+### 2026-12-30 — Plan de la collecte
+
+- **Plan** : premier plan écrit, pour la spec 001 (`specs/001-collecte-sources/plan.md`).
+- **Sources** : AI News, qui refuse la lecture automatique, est retiré ; la liste de départ en compte 41. VentureBeat la
+  refuse aussi, mais reste (spec 001).
+- **Dates futures** : un article daté après le run est traité comme un article sans date, donc classé en dernier (spec 001,
+  FR-010).
+- **Articles mis à jour** : un article déjà traité revient à chaque changement de son titre ou de son résumé, comme les
+  alertes « [Màj] » de CERT-FR (spec 001, FR-017).
+- **Reprise après une panne** : la collecte d'une source repart de 72 heures avant sa dernière lecture réussie, et non plus de
+  cette lecture, qui faisait perdre les articles datés d'avant leur parution (spec 001, FR-004).
+- **Fichier de sources** : une adresse corrigée repart sur 72 heures ; une source mal saisie est ignorée et signalée au pied
+  du bulletin, sans bloquer le digest (specs 001, FR-001, et 003, FR-006).
+
 ### 2026-12-30 — Clarification des quatre specs
 
 - **Technologies suivies** : la liste passe dans un secret GitHub, et le dépôt reste public. Le journal n'en montre que le

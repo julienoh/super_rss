@@ -205,7 +205,8 @@ sans anomalie.
 - **FR-027**: Le nom de la source d'un article signalé comme payant (spec 002, FR-040) MUST être suivi de « (payant) ».
 - **FR-023**: Dans une entrée qui réunit des articles nouveaux et anciens, les liens des nouveaux MUST venir en
   premier. Les anciens MUST suivre sur une ligne « Déjà paru : », du plus récent au plus ancien, chacun avec sa note,
-  sa source cliquable et la date du bulletin où il a paru.
+  sa source cliquable et la date du bulletin où il a paru. Un article mis à jour (spec 001, FR-017) figure seulement parmi les
+  nouveaux.
 - **FR-015**: Les entrées MUST s'afficher sans puce, tabulation ni retrait, hormis la flèche de dépliage ajoutée par
   le lecteur RSS.
 - **FR-016**: La note d'une entrée MUST être celle de son sujet (spec 002, FR-028). Elle peut dépasser celle de ses
@@ -221,7 +222,8 @@ sans anomalie.
   disponible dans le journal du run (spec 004, FR-008).
 - **FR-006**: Le système MUST ajouter un pied au bulletin seulement si des sources sont à vérifier ou si le
   run est dégradé. Si plus de la moitié des sources sont en erreur, le pied MUST lister chacune avec sa cause, qu'elle
-  soit défaillante ou non (spec 001, FR-012).
+  soit défaillante ou non (spec 001, FR-012). Une source mal saisie MUST toujours y figurer avec sa cause (spec 001,
+  FR-001).
 - **FR-024**: Le bulletin MUST se terminer par deux liens : le journal de son run, avec sa date et son prix, et la liste des runs
   (spec 004, FR-007 et FR-008), par exemple « Journal du 22/12/2026 (0,031 $) · Tous les journaux ». Si le
   journal n'a pas pu être produit, seul le second lien figure.

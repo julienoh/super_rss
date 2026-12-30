@@ -7,8 +7,8 @@ rejoint sa spec, et son historique rejoint `CHANGELOG.md`.
 
 - **Technologies suivies** : liste à compléter par le propriétaire et à placer dans un secret GitHub, sans jamais la commiter
   (spec 002, FR-041). Une technologie oubliée donne 2 à ses failles.
-- **Essais payants de la spec 002** : relancer l'essai de 100 articles, pour vérifier le regroupement avec le raisonnement `low`
-  (T048, `quickstart.md`).
+- **Essais payants de la spec 002** : toutes les durées sont tenues ; il reste à relancer l'essai de 100 articles avec la consigne
+  de regroupement précisée, puis à juger les groupes et les articles piégés (T048, `research.md`, R14).
 
 ## Questions ouvertes
 

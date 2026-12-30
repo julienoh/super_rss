@@ -201,3 +201,10 @@ Second essai sur 100 articles réels, le 2026-12-30, avec des lots de 10 (0,10 $
   écrire de réponse. Chaque article a formé son sujet, comme prévu (FR-025), donc avec des doublons. Le premier essai avait réussi
   en 35,3 s : le réglage est trop juste, et un run peut compter jusqu'à 400 articles. Décision du
   propriétaire : raisonnement `low` (spec, FR-036). Durée et justesse des groupes à mesurer.
+
+Troisième essai sur 100 articles réels, le 2026-12-30, avec le regroupement en `low` (0,08 $) :
+
+- **Durées** : **atteint**. Regroupement 17,3 s, 7 lots de synthèse sur 7 complets en 34,9 s au plus, notation 19,7 s au plus.
+- **Groupes** : 8 formés, 7 semblent justes. Le plus gros, 11 articles, est **trop large** : il réunit le piratage de l'Assemblée
+  nationale, les annonces du Premier ministre et des articles généraux, alors qu'un autre article sur ces annonces reste à part.
+  Décision du propriétaire : préciser la consigne (`prompts/regroupement.txt`). Effet à mesurer.

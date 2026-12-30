@@ -7,13 +7,10 @@ rejoint sa spec, et son historique rejoint `CHANGELOG.md`.
 
 - **Technologies suivies** : liste à compléter par le propriétaire et à placer dans un secret GitHub, sans jamais la commiter
   (spec 002, FR-041). Une technologie oubliée donne 2 à ses failles.
-- **Essai du modèle de notation** : premières mesures d'accord faites le 2026-12-30 (spec 002, SC-008) ; reste à choisir le
-  modèle, voir les questions ouvertes.
 
 ## Questions ouvertes
 
-- Modèle de notation de départ : la spec 002 reprend ceux de `veille`, mais DeepSeek V4.1 Flash n'atteint pas SC-008 (97
-  accords sur 132, il en faut 99). À choisir au plan (`docs/jeu-reference/comparaison-modeles.md`).
+Aucune.
 
 ## Backlog
 

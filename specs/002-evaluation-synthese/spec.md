@@ -43,6 +43,8 @@ puis rédiger une synthèse par sujet, avec une dépense bornée.
 - Q: Où conserver la liste des technologies suivies, pour qu'un inconnu ne puisse pas la lire ? → A: Dans un secret GitHub du dépôt, qui reste public. Le journal n'affiche ni la liste, ni la mention « suivi ou non » (spec 004, FR-020).
 - Q: Avant la bascule, faut-il vérifier les notes du modèle sur des articles nouveaux, qui n'ont pas servi à régler la notation ? → A: Non, l'accord de 75 % sur les 132 articles du jeu de référence suffit (SC-008).
 - Q: Quelle dépense maximale accepter pour les appels LLM de super_rss ? → A: 1 $ par run (FR-043).
+- Q: Quel modèle doit noter les articles au démarrage ? → A: Mistral 5 Nano, raisonnement au minimum : 101 décisions sur 132 identiques à celles du propriétaire, pour 99 exigées (SC-008).
+- Q: Quand une source met à jour un article déjà publié, comment retrouver son sujet ? → A: Par son adresse, sans le demander au LLM.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -214,6 +216,8 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 4. **Given** un sujet publié pour la dernière fois il y a plus de 14 jours, **When** un article sur le même événement
    est retenu, **Then** il forme un sujet nouveau, sans étoile.
 5. **Given** un sujet déjà publié, **When** aucun nouvel article ne le concerne, **Then** il ne réapparaît pas.
+6. **Given** un article publié il y a 6 jours puis mis à jour par sa source, **When** il est de nouveau retenu, même si le
+   regroupement a échoué, **Then** il rejoint son sujet publié et y compte une seule fois.
 
 ### Edge Cases
 
@@ -247,7 +251,8 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 - **Suite dont la note reste sous le seuil** : ses articles sont archivés comme les autres ; le sujet déjà publié ne
   réapparaît pas.
 - **Reprise sans élément nouveau** : le sujet réapparaît ; sa synthèse le dit en une phrase.
-- **Groupe rapproché de plusieurs sujets publiés** : il est rattaché au plus récent.
+- **Groupe rapproché de plusieurs sujets publiés** : il est rattaché au plus récent, y compris si ce sont des articles mis à
+  jour qui l'y relient.
 - **Mémoire des sujets absente ou illisible** : le run continue sans rapprochement ; une mémoire illisible est
   journalisée comme erreur.
 - **Sujet de plus de 20 articles** : son texte se fonde sur les 20 mieux notés, mais tous sont cités.
@@ -317,6 +322,8 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
   +1 à partir de 2 sources, +2 à partir de 4, sans dépasser 5. Deux flux d'un même site comptent pour une seule source.
 - **FR-026**: Le même appel MUST rapprocher ces articles des sujets publiés depuis 14 jours. Un article
   rapproché rejoint le sujet publié ; un sujet publié sans nouvel article retenu MUST NOT réapparaître.
+  Un article mis à jour (spec 001, FR-017) qui figure dans un sujet publié MUST y être rattaché par le système, d'après
+  son adresse normalisée (spec 001, FR-016) ; ce lien l'emporte sur la réponse du LLM.
 - **FR-027**: Le système MUST conserver chaque sujet publié pendant 14 jours après sa dernière parution : dernier
   titre, dernière synthèse obtenue sans sa conséquence déduite, date, et pour chaque article son adresse, sa source, sa
   note et sa date de publication dans le bulletin. Un article paru depuis plus de 14 jours MUST quitter le sujet. Cette mémoire MUST NOT être
@@ -329,7 +336,7 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
   dans le titre et le texte, les éléments nouveaux, à commencer par ce qui est stratégique. Les pages des anciens
   articles ne sont pas relues.
 - **FR-025**: Un article absent du regroupement MUST former son propre sujet. Si le regroupement échoue, chaque
-  article forme le sien, sans rapprochement, et l'échec est signalé comme partiel, sans compter comme échec des articles.
+  article forme le sien, sans autre rapprochement que celui des articles mis à jour (FR-026), et l'échec est signalé comme partiel, sans compter comme échec des articles.
 - **FR-005**: Le système MUST produire, par lots de 20 articles au plus et sans répartir un sujet sur deux lots, une
   synthèse en français par sujet, fondée uniquement sur les fiches ou résumés fournis et sur la
   dernière synthèse publiée du sujet. Le titre MUST énoncer l'élément stratégique du sujet et le texte le développer,
@@ -376,7 +383,8 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 - **FR-034**: Dans chaque appel de notation, les consignes MUST précéder l'article et être identiques d'un article à l'autre,
   pour que le fournisseur puisse les facturer au tarif réduit des contenus répétés.
 - **FR-036**: Le raisonnement préalable du modèle, facturé en sortie, MUST être réglable par rôle, par la seule
-  configuration. Par défaut, il est désactivé pour la notation, quand le modèle le permet, et le regroupement et la
+  configuration. Par défaut, il est désactivé pour la notation ou, si le modèle ne le permet pas, réglé à son
+  niveau le plus bas, et le regroupement et la
   synthèse gardent le comportement par défaut de leur modèle. Quand il est actif, son budget MUST être borné et
   distinct de la taille de la réponse (FR-012), pour qu'il ne puisse pas la couper.
 - **FR-035**: Avant le premier appel payant, le système MUST vérifier sans frais que la clé est acceptée et que le modèle
@@ -452,8 +460,10 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 - Volume attendu : environ deux fois plus d'articles qu'avec `veille` au même seuil, soit 75 par jour de semaine au lieu
   de 37. Estimation d'après le jeu de référence, où le propriétaire en garderait lui-même presque autant.
 - Le relèvement de FR-042 n'a pu être réglé que sur 14 événements, dont aucun d'un produit non suivi repris par 4 sources.
-- Un seul fournisseur LLM (constitution, II) ; les modèles de départ sont ceux de `veille`. Le
+- Un seul fournisseur LLM (constitution, II) ; la notation commence avec Mistral 5 Nano (choix du propriétaire,
+  2026-12-30, d'après `docs/jeu-reference/comparaison-modeles.md`) et la synthèse avec le modèle de `veille`. Le
   regroupement commence avec le même modèle que la notation ; le propriétaire en choisira un autre après des essais.
+- Mistral 5 Nano raisonne toujours et n'a qu'un fournisseur. Son prix profite d'une remise de 50 % sans date de fin annoncée.
 - Si SC-004 n'est pas atteint, on ajuste d'abord la consigne de regroupement, puis on change son modèle.
 - Le regroupement précède la sélection, car le nombre de sources peut faire paraître un sujet. Il porte sur environ 70 %
   des articles notés, au lieu des seuls articles notés 4 ou 5.
@@ -471,7 +481,8 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 - La limite de 12 000 caractères remplace celle de 6 000, que dépassaient 30 textes sur 141 le 2026-12-22. L'élément
   stratégique peut se trouver n'importe où : entre 9 % et 86 % du texte dans les exemples de
   `docs/jeu-reference/exemples-strategiques.md`, qui fixent aussi le format attendu.
-- Dépense estimée : environ 2,40 à 2,85 $ par mois (`docs/notes-plan.md`), surtout à cause du volume attendu.
+- Dépense estimée : environ 3,43 $ par mois avec Mistral 5 Nano (`docs/jeu-reference/comparaison-modeles.md`), surtout à
+  cause du volume attendu.
 - **Hors périmètre** : pages exigeant une connexion ou un navigateur, classement par
   thème ou catégorie, apprentissage des préférences, notation par lots.
 - **Dépendances** : la spec 001 fournit les articles ; la spec 003 publie et fixe le résultat du run.

@@ -50,7 +50,7 @@ Choix faits et mesurés : [research.md](../specs/001-collecte-sources/research.m
 - Source distincte (FR-042) : comparer le nom de domaine des articles, pas le nom du flux. Le Monde Informatique a deux flux.
 - Le nombre d'appels est borné par construction (400 notations, 1 regroupement, 14 lots de synthèse). La dépense l'est par
   un cumul de `usage.cost`, protégé par le même verrou : arrêt des appels à 1 $ (spec 002, FR-043).
-- Trois réglages de modèle, un par rôle. Départ : `deepseek/deepseek-v4-flash` pour la notation et le regroupement,
+- Trois réglages de modèle, un par rôle. Départ : Mistral 5 Nano, raisonnement `low`, pour la notation et le regroupement,
   `deepseek/deepseek-v4-pro` pour la synthèse. Chacun est renseigné explicitement, sans repli de l'un sur l'autre.
 - Regroupement, tarifs OpenRouter du 2026-12-22, un appel par jour de 15 000 tokens : environ 0,04 $ par mois avec
   v4-flash et 0,33 $ avec v4-pro, hors raisonnement facturé. Comparer surtout la justesse des groupes.

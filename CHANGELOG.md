@@ -5,6 +5,13 @@ Historique des changements du projet et des amendements de la
 
 ## Non publié
 
+### 2026-12-30 — Clarification de la notation
+
+- **Modèle de notation** : Mistral 5 Nano remplace le modèle de `veille`, qui n'atteignait pas le seuil d'accord ; il sert
+  aussi au regroupement au départ (spec 002, FR-036 et hypothèses).
+- **Articles mis à jour** : un article déjà publié rejoint son sujet d'après son adresse, sans passer par le LLM (spec 002,
+  FR-026).
+
 ### 2026-12-30 — Collecte codée
 
 - **Collecte** : premier code du projet (`collecte.py`, `etat.py`, `reglages.py`), avec ses tests (spec 001).

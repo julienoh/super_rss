@@ -5,17 +5,15 @@ rejoint sa spec, et son historique rejoint `CHANGELOG.md`.
 
 ## En cours
 
-- **Technologies suivies** : `technologies.txt` est une ébauche déduite des notes, à compléter par le propriétaire avant
-  d'être poussée. Une technologie oubliée donne 2 à ses failles.
-- **Essai du modèle de notation** : la règle est dans la spec 002, mais ses critères n'ont été remplis que par Claude. Il
-  reste à mesurer l'accord du modèle prévu sur le jeu de référence (spec 002, SC-008).
+- **Technologies suivies** : liste à compléter par le propriétaire et à placer dans un secret GitHub, sans jamais la commiter
+  (spec 002, FR-041). Une technologie oubliée donne 2 à ses failles.
+- **Essai du modèle de notation** : premières mesures d'accord faites le 2026-12-30 (spec 002, SC-008) ; reste à choisir le
+  modèle, voir les questions ouvertes.
 
 ## Questions ouvertes
 
-- Passage à un dépôt privé, voulu pour protéger la liste des technologies : vérifier d'abord ce que l'abonnement GitHub
-  permet pour Pages et les minutes d'Actions. Le journal public montre aussi cette liste.
-- La justesse de l'élément stratégique (spec 002, SC-007) devient-elle une condition de la bascule (spec 004, FR-013) ?
-  (recommandé : oui)
+- Modèle de notation de départ : la spec 002 reprend ceux de `veille`, mais DeepSeek V4.1 Flash n'atteint pas SC-008 (97
+  accords sur 132, il en faut 99). À choisir au plan (`docs/jeu-reference/comparaison-modeles.md`).
 
 ## Backlog
 

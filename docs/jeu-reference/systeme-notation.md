@@ -68,7 +68,7 @@ Le propriétaire a choisi de relever la note quand plusieurs sources reprennent 
 - **Critères ajoutés après coup** : « Sujet IA », « Incident en France » et la règle des produits viennent de la lecture des
   notes. L'échantillon au hasard ne contient aucun incident français et presque aucune faille de produit : il ne vérifie
   pas ces deux points.
-- **Technologies suivies déduites des notes** : le propriétaire doit compléter `technologies.txt`. Une technologie oubliée
+- **Technologies suivies déduites des notes** : le propriétaire doit compléter la liste secrète. Une technologie oubliée
   donne 2 à ses failles.
 - **Critères remplis par Claude**, en connaissant les 98 premières notes : le futur modèle peut répondre autrement. Il
   devra atteindre 75 % sur ce jeu avant la bascule (spec 002, SC-008).

@@ -5,6 +5,21 @@ Historique des changements du projet et des amendements de la
 
 ## Non publié
 
+### 2026-12-30 — Clarification des quatre specs
+
+- **Technologies suivies** : la liste passe dans un secret GitHub, et le dépôt reste public. Le journal n'en montre que le
+  nombre. Une liste absente ou vide met le run en échec (spec 002, FR-041 ; specs 003 et 004).
+- **Sources en erreur** : un run sans article retenu, avec plus de la moitié des sources en erreur, est en échec au lieu de
+  « rien de pertinent » ou « rien de nouveau » (spec 003, FR-008).
+- **Dépense** : les appels cessent à 1 $ par run, et le run est en échec s'il en restait à faire (spec 002, FR-043).
+- **Bascule** : l'accord de 75 % sur le jeu de référence suffit, sans vérification sur des articles nouveaux. La justesse de
+  l'élément stratégique est mesurée sans être une condition. Un échec dû à des sources inaccessibles ne compte pas
+  (spec 002, SC-008 ; spec 004, FR-013).
+- **Correction** : les articles exclus comptent comme traités dans la spec 001 aussi (FR-007).
+- **Mesure des modèles** : premiers essais sur le jeu de référence et consigne de notation resserrée
+  (`docs/jeu-reference/comparaison-modeles.md`). `mesure.py` lit les technologies suivies dans une variable
+  d'environnement.
+
 ### 2026-12-29 — Note calculée par points
 
 - **Notation** : le LLM ne donne plus de note, il répond à des critères. Le système additionne les points et en tire la

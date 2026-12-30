@@ -13,9 +13,13 @@ explicite et prévenir une seule fois par panne, dans le flux et par l'outil d'e
 
 ### Session 2026-12-25
 
-- Q: Quand plus de la moitié des sources sont en erreur pendant un run, mais pas toutes, quel résultat le run doit-il avoir ? → A: « Dégradé » ; le pied du bulletin liste les sources en erreur de ce run.
+- Q: Quand plus de la moitié des sources sont en erreur pendant un run, mais pas toutes, quel résultat le run doit-il avoir ? → A: « Dégradé » si un bulletin paraît ; le pied du bulletin liste les sources en erreur de ce run. Sans bulletin, voir la session du 2026-12-30.
 - Q: Faut-il signaler dans le flux une suite de digests quotidiens sans bulletin, et à partir de combien de jours ? → A: Oui, après 2 journées de suite sans bulletin, par une alerte « Aucun bulletin depuis N jours » qui n'est pas un échec et disparaît au bulletin suivant.
 - Q: Un run lancé à la demande après le digest du jour doit-il remplacer le bulletin dans le flux ? → A: Oui, le dernier bulletin remplace toujours le précédent ; limite acceptée.
+
+### Session 2026-12-30
+
+- Q: Quand plus de la moitié des sources sont en erreur et qu'aucun article n'est à publier, le run doit-il être en échec ? → A: Oui : alerte immédiate dans le flux, notification et nouvel essai au créneau suivant.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -91,6 +95,8 @@ Le mainteneur voit d'un coup d'œil si un run a publié, n'avait rien à publier
    et non « rien de nouveau ».
 5. **Given** 30 sources en erreur sur 42 et un bulletin publié, **When** le run se termine, **Then** son résultat est
    « dégradé » et le pied du bulletin liste ces 30 sources avec leur cause, sans attendre 3 jours.
+6. **Given** 30 sources en erreur sur 42 et aucun article retenu, **When** le run se termine, **Then** son résultat est
+   « échec », et non « rien de pertinent » ni « rien de nouveau », et le créneau suivant de la journée fait un nouvel essai.
 
 ---
 
@@ -232,11 +238,12 @@ sans anomalie.
 | 4 | Dégradé | Bulletin publié, avec au moins un échec de notation, de regroupement ou de synthèse, même partiel, un report faute de temps, ou plus de la moitié des sources en erreur |
 | 5 | Publié | Bulletin publié sans échec |
 
-- **FR-008**: Un run MUST être en échec si les appels LLM ont été arrêtés (spec 002, FR-013), si plus de la
+- **FR-008**: Un run MUST être en échec si les appels LLM ont été arrêtés (spec 002, FR-013 et FR-043), si plus de la
   moitié des notations ont échoué, si aucun des articles à noter n'a pu l'être, si toutes les
-  synthèses ont échoué à cause du service (spec 002, FR-017), si toutes les sources sont en erreur, si le fichier de
-  sources ou celui des technologies suivies est absent ou illisible, si le bulletin ou l'état ne peut être
-  enregistré, ou en cas d'erreur imprévue.
+  synthèses ont échoué à cause du service (spec 002, FR-017), si toutes les sources sont en erreur, si plus de
+  la moitié des sources sont en erreur et qu'aucun article n'est retenu, si le fichier de sources est absent ou
+  illisible, si la liste des technologies suivies est absente, vide ou illisible (spec 002, FR-041), si le bulletin ou
+  l'état ne peut être enregistré, ou en cas d'erreur imprévue.
 - **FR-009**: Un run en échec MUST NOT publier de bulletin.
 - **FR-010**: Le résultat « rien de pertinent » MUST mentionner les éventuels échecs de notation et reports
   faute de temps.

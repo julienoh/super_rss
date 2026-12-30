@@ -50,6 +50,11 @@ spec 002.
 
 Les notes de `veille` sur les mêmes articles, pour comparaison.
 
+### `comparaison-modeles.md`, `mesure.py` et `mesures/`
+
+Accord et prix des modèles essayés sur ces notes. `mesure.py` refait la mesure (mode d'emploi en tête du fichier) ;
+`mesures/` contient les réponses de chaque modèle, sans le texte des articles.
+
 ### `exemples-strategiques.md` : rien à remplir
 
 Dix entrées de bulletin au format visé, tirées d'articles déjà notés. Elles montrent ce qu'on attend du modèle : la partie

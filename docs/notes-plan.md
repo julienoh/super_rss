@@ -55,11 +55,13 @@ est supprimé : les décisions retenues vivent alors dans les `research.md`.
 - Température 0. `finish_reason` permet de détecter une synthèse coupée.
 - Réglages de la note dans un seul module de configuration : points de chaque critère, passage des points à la note,
   relèvement par nombre de sources et `NOTE_MIN = 4`. Le calcul est une fonction pure, testée sans LLM (spec 002, FR-001).
-- Technologies suivies : `technologies.txt` à la racine, `Nom : autre nom, autre nom`, `#` pour un commentaire. Chercher
+- Technologies suivies : dans un secret GitHub, jamais commitées (spec 002, FR-041), une par ligne, `Nom : autre nom, autre
+  nom`, `#` pour un commentaire. Un secret absent est lu comme une chaîne vide : échec dans les deux cas. Chercher
   chaque nom comme un mot entier dans le champ `produit` de la réponse, sans tenir compte de la casse. Ne pas le chercher
   dans le titre : « Windows » y apparaît souvent sans être le produit attaqué.
 - Source distincte (FR-042) : comparer le nom de domaine des articles, pas le nom du flux. Le Monde Informatique a deux flux.
-- Le budget est borné par construction (400 notations, 1 regroupement, 14 lots de synthèse) : pas de cas « budget épuisé ».
+- Le nombre d'appels est borné par construction (400 notations, 1 regroupement, 14 lots de synthèse). La dépense l'est par
+  un cumul de `usage.cost`, protégé par le même verrou : arrêt des appels à 1 $ (spec 002, FR-043).
 - Trois réglages de modèle, un par rôle. Départ : `deepseek/deepseek-v4-flash` pour la notation et le regroupement,
   `deepseek/deepseek-v4-pro` pour la synthèse. Chacun est renseigné explicitement, sans repli de l'un sur l'autre.
 - Regroupement, tarifs OpenRouter du 2026-12-22, un appel par jour de 15 000 tokens : environ 0,04 $ par mois avec
@@ -171,8 +173,11 @@ Réponds uniquement avec un JSON valide, sans Markdown :
 - "payant" : "non" ; "lisible" si la suite est réservée aux abonnés mais que l'essentiel se lit ; "illisible"
   si l'essentiel est dans la partie réservée.
 - "produit" : si l'essentiel est une faille, un piège ou une compromission visant un produit ou un service
-  informatique précis, son nom et son éditeur (« Ops Manager, MongoDB »). L'organisation victime n'est pas un
-  produit. Chaîne vide dans tous les autres cas, même si l'article cite des produits.
+  informatique précis, son nom et son éditeur (« Ops Manager, MongoDB »). Si la faille est dans un composant d'un
+  système d'exploitation, nomme aussi ce système (« Print Spooler, Windows, Microsoft »), mais ne cite pas un
+  système où le produit est seulement installé. Chaîne vide dans tous les autres cas, même si l'article cite des
+  produits : attaque racontée du côté de l'organisation victime, dont le site ou le portail n'est pas un produit,
+  ou récapitulatif de plusieurs sujets.
 
 Pour les critères, réponds true seulement si l'article l'établit clairement. En cas de doute, réponds false.
 
@@ -181,10 +186,18 @@ Pour les critères, réponds true seulement si l'article l'établit clairement. 
 - "incident_france" : un incident (attaque, fuite, panne) touche une organisation française.
 - "obligation" : l'article annonce une règle ou une échéance à respecter.
 - "mouvement" : un acteur change un prix, une règle, une offre, une alliance ou une dépendance.
-- "risque" : l'article décrit un risque pour une entreprise type : outil courant, fournisseur partagé, ou leçon
-  valable ailleurs.
-- "action" : "immediate" s'il faut agir tout de suite, "a_prevoir" s'il faut préparer une décision, sinon "aucune".
-- "chiffre" : l'article donne un chiffre ou un retour d'expérience qu'un décideur peut réutiliser.
+- "risque" : l'article décrit un événement ou une faiblesse qui peut causer un dommage à une entreprise type :
+  attaque, fuite, panne, dépendance ou non-conformité, par un outil courant, un fournisseur partagé ou une erreur
+  qu'elle peut commettre aussi. Réponds false pour une annonce de produit, un rachat, un procès ou une arrestation,
+  sauf si l'article y décrit lui-même un tel dommage.
+- "action" : "immediate" si une entreprise concernée doit agir dans les jours qui viennent : corriger, couper,
+  changer des identifiants. "a_prevoir" si l'article donne une raison précise de préparer une décision : échéance,
+  nouvelle règle, changement de prix ou de contrat, fin d'un service, mesure recommandée par une autorité. Sinon
+  "aucune" : s'informer, surveiller ou réfléchir au sujet n'est pas une action.
+- "chiffre" : l'article donne un repère qu'un décideur peut appliquer à sa propre entreprise : coût, délai, taux ou
+  gain mesuré, ou leçon tirée d'un projet ou d'un incident. Presque tous les articles contiennent des nombres, qui
+  ne suffisent pas : réponds false pour une date, une version, un score de gravité, un nombre de victimes ou de
+  clients, un montant de rachat ou de levée de fonds, ou la taille d'un modèle.
 - "effet_limite" : l'effet se limite à un autre pays ou à un secteur éloigné, sans leçon valable ailleurs.
 - "promotion" : l'article vend un produit, une offre ou un événement.
 

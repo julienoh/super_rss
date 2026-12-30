@@ -34,9 +34,15 @@ puis rédiger une synthèse par sujet, avec une dépense bornée.
 ### Session 2026-12-29
 
 - Q: Qui fixe la note d'un article ? → A: Le LLM répond à des critères précis, puis le système additionne des points et en tire la note. Les points sont réglés sur les 132 fiches notées par le propriétaire.
-- Q: Comment noter la faille d'un produit ? → A: 5 si le produit figure dans le fichier des technologies suivies, sinon 2, quelle que soit sa gravité.
+- Q: Comment noter la faille d'un produit ? → A: 5 si le produit figure dans la liste des technologies suivies, sinon 2, quelle que soit sa gravité.
 - Q: Que change un événement repris par plusieurs sources ? → A: Il relève la note du sujet. C'est ainsi qu'une faille d'un produit non suivi peut paraître.
 - Q: Que faire d'un article payant ? → A: Le garder avec la mention « payant » si l'essentiel est lisible, sinon l'exclure et le journaliser.
+
+### Session 2026-12-30
+
+- Q: Où conserver la liste des technologies suivies, pour qu'un inconnu ne puisse pas la lire ? → A: Dans un secret GitHub du dépôt, qui reste public. Le journal n'affiche ni la liste, ni la mention « suivi ou non » (spec 004, FR-020).
+- Q: Avant la bascule, faut-il vérifier les notes du modèle sur des articles nouveaux, qui n'ont pas servi à régler la notation ? → A: Non, l'accord de 75 % sur les 132 articles du jeu de référence suffit (SC-008).
+- Q: Quelle dépense maximale accepter pour les appels LLM de super_rss ? → A: 1 $ par run (FR-043).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -66,9 +72,9 @@ lesquels sont retenus, archivés, exclus ou en échec.
    contrôlée, **Then** la note reste valide et le cas est signalé dans le journal du run.
 9. **Given** un article sur un sujet IA qui annonce un changement de prix, **When** il est noté, **Then** il a 4 points
    et la note 4.
-10. **Given** Windows dans le fichier des technologies suivies, **When** un article annonce une faille de Windows, **Then**
+10. **Given** Windows dans la liste des technologies suivies, **When** un article annonce une faille de Windows, **Then**
     il est noté 5.
-11. **Given** MongoDB absent de ce fichier, **When** une faille critique de MongoDB est rapportée par trois sources,
+11. **Given** MongoDB absent de cette liste, **When** une faille critique de MongoDB est rapportée par trois sources,
     **Then** ses articles sont notés 2, le sujet 3, et il est archivé. **Given** quatre sources, **Then** le sujet est
     noté 4 et paraît.
 12. **Given** un article hors périmètre, ou payant et dont l'essentiel n'est pas lisible, **When** il est contrôlé,
@@ -135,6 +141,8 @@ Le mainteneur connaît d'avance le nombre maximal d'appels payants d'un run, mê
    s'arrête en échec avant tout appel payant, avec la cause.
 6. **Given** le raisonnement actif pour la synthèse, **When** le modèle raisonne longuement, **Then** ses tokens de
    raisonnement ne dépassent pas leur budget et la synthèse n'est pas coupée pour autant.
+7. **Given** un run dont les appels ont déjà coûté 1 $, **When** il reste des appels à faire, **Then** aucun nouvel appel
+   ne commence et le run est en échec, avec la cause « plafond de dépense atteint ».
 
 ---
 
@@ -157,7 +165,7 @@ configuration et le prompt ont été modifiés.
    **Then** chaque rôle utilise le sien.
 4. **Given** un modèle de regroupement à essayer, **When** le mainteneur change ce seul réglage, **Then** le run
    suivant l'utilise, la notation et la synthèse gardent leur modèle, et le journal du run montre les groupes obtenus.
-5. **Given** une technologie ajoutée au fichier des technologies suivies, **When** le run suivant s'exécute, **Then** une
+5. **Given** une technologie ajoutée à la liste des technologies suivies, **When** le run suivant s'exécute, **Then** une
    faille de ce produit est notée 5, sans autre modification.
 
 ---
@@ -212,9 +220,10 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 - **Page illisible et article sans résumé** : il est noté sur son titre et sa source.
 - **Page réservée aux abonnés** : le texte visible est utilisé, même partiel. Si l'essentiel s'y lit, l'article est noté et
   signalé « payant » ; sinon il est exclu (FR-040).
-- **Faille d'un outil d'IA ou compromission d'un prestataire français, hors du fichier des technologies suivies** : la note
+- **Faille d'un outil d'IA ou compromission d'un prestataire français, hors de la liste des technologies suivies** : la note
   de 2 ne s'applique pas ; elle est calculée par points (FR-041).
-- **Fichier des technologies suivies vide** : aucune technologie n'est suivie ; le journal du run l'indique.
+- **Liste des technologies suivies vide** : un secret vide ne se distingue pas d'un secret absent ; le run est en échec
+  (FR-041). Pour ne suivre aucune technologie, la liste ne contient qu'un commentaire.
 - **Deux flux d'un même site** : ils comptent pour une seule source (FR-042).
 - **Événement repris sur plusieurs jours, une source par jour** : seuls les nouveaux articles du run comptent, donc la
   note n'est pas relevée. Limite acceptée.
@@ -269,11 +278,12 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 
 - **FR-041**: Quand l'essentiel d'un article est une faille, un piège ou une compromission visant un produit ou un service
   informatique précis, le LLM MUST nommer ce produit. L'organisation victime n'est pas un produit. Le système MUST le
-  chercher, par son nom ou l'un de ses autres noms, dans le fichier des technologies suivies : trouvé, l'article est noté
+  chercher, par son nom ou l'un de ses autres noms, dans la liste des technologies suivies : trouvé, l'article est noté
   5 ; absent, il est noté 2, sans tenir compte de la gravité ni de l'exploitation de la faille. Exception : un article
-  absent du fichier mais qui remplit « Sujet IA » ou « Incident en France » est noté par points. Ce fichier, unique, MUST
-  accepter une technologie par ligne, avec ses autres noms. S'il est absent ou illisible, le run est en échec avant tout
-  appel payant (spec 003, FR-008).
+  absent de la liste mais qui remplit « Sujet IA » ou « Incident en France » est noté par points. Cette liste, unique, MUST
+  accepter une technologie par ligne, avec ses autres noms. Elle MUST être conservée dans un secret du dépôt et MUST NOT
+  figurer dans un fichier du dépôt, l'état, le flux ou un journal, y compris celui de l'outil d'exécution. Si elle est
+  absente, vide ou illisible, le run est en échec avant tout appel payant (spec 003, FR-008).
 - **FR-040**: Avant tout calcul, le système MUST exclure un article hors périmètre (ni IA, ni cybersécurité, ni
   informatique d'entreprise) et un article payant dont l'essentiel n'est pas lisible, d'après la réponse du LLM. Un article
   exclu n'a pas de note, compte comme traité et est journalisé avec son motif. Un article payant dont l'essentiel est
@@ -358,6 +368,10 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 - **FR-012**: Le système MUST borner la taille de chaque réponse et limiter l'attente à 60 secondes par appel.
 - **FR-013**: Le système MUST cesser tout appel dès une erreur qui condamne les suivants : crédits épuisés,
   clé refusée, modèle inconnu, configuration invalide. Le refus d'un contenu n'en fait pas partie.
+- **FR-043**: Le système MUST additionner le prix de chaque appel du run (spec 004, FR-017) et ne plus en commencer aucun,
+  nouvelle tentative comprise, dès que le total atteint un plafond réglable, 1 $ par défaut. Si des appels restaient à
+  faire, le run est en échec (spec 003, FR-008). Un prix manquant n'est pas compté : seules les limites en nombre d'appels
+  s'appliquent alors.
 - **FR-034**: Dans chaque appel de notation, les consignes MUST précéder l'article et être identiques d'un article à l'autre,
   pour que le fournisseur puisse les facturer au tarif réduit des contenus répétés.
 - **FR-036**: Le raisonnement préalable du modèle, facturé en sortie, MUST être réglable par rôle, par la seule
@@ -370,7 +384,7 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 - **FR-014**: Le système MUST retenter une erreur passagère au plus 2 fois par appel et 20 fois par run, et
   être seul à décider des nouvelles tentatives.
 - **FR-019**: Le système MUST mener plusieurs appels de notation ou lots de synthèse en même temps, 10 au plus. Les limites de FR-013,
-  FR-014 et FR-018 valent pour l'ensemble des appels du run ; les appels déjà en cours peuvent se terminer.
+  FR-014, FR-018 et FR-043 valent pour l'ensemble des appels du run ; les appels déjà en cours peuvent se terminer.
 - **FR-017**: Pour la notation comme pour la synthèse, le système MUST distinguer les échecs de contenu (réponse
   illisible, vide ou incomplète, contenu ou demande refusés) de ceux du service (délai, réseau, limite de débit,
   indisponibilité). Un échec de contenu lors d'une notation est propre à l'article (spec 001, FR-009).
@@ -395,7 +409,8 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 
 - **Résultat de notation** : exclusion éventuelle, caractère payant, produit attaqué éventuel, réponses aux critères et
   fiche. Le système en tire les points et la note.
-- **Technologies suivies** : fichier des produits dont une faille est toujours publiée, avec leurs autres noms (FR-041).
+- **Technologies suivies** : liste secrète des produits dont une faille est toujours publiée, avec leurs autres noms
+  (FR-041).
 - **Élément stratégique** : partie d'un article utile à un décideur, selon FR-037 ; absent de certains articles.
 - **Fiche** : élément stratégique, conséquence explicite et faits d'un article, écrits pendant sa notation ;
   matière du regroupement et de la synthèse, remplacée par le résumé du flux si elle manque.
@@ -411,7 +426,8 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 
 ### Measurable Outcomes
 
-- **SC-001**: Aucun run ne dépasse 435 appels, quels que soient le volume et les erreurs.
+- **SC-001**: Aucun run ne dépasse 435 appels, quels que soient le volume et les erreurs, ni 1 $, hors appels déjà en cours
+  quand ce montant est atteint.
 - **SC-002**: En cas de crédits épuisés, au plus 10 appels sont refusés avant l'arrêt.
 - **SC-003**: 100 % des réponses invalides sont comptées comme échecs et aucune comme rejet.
 - **SC-004**: Pendant l'essai, au moins 90 % des événements couverts par plusieurs articles dans un même bulletin
@@ -430,6 +446,8 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
   propriétaire ; la méthode, les résultats et les limites sont dans `docs/jeu-reference/systeme-notation.md`.
 - Le seuil de 75 % de SC-008 tient compte de ces résultats : 83 % avec des critères remplis par Claude, 58 % pour `veille`,
   et environ 90 % pour le propriétaire comparé à lui-même.
+- SC-008 n'est pas vérifié sur des articles nouveaux. Limite acceptée : les points et la consigne ont été réglés sur ces
+  mêmes articles, donc l'accord mesuré est un peu optimiste.
 - Volume attendu : environ deux fois plus d'articles qu'avec `veille` au même seuil, soit 75 par jour de semaine au lieu
   de 37. Estimation d'après le jeu de référence, où le propriétaire en garderait lui-même presque autant.
 - Le relèvement de FR-042 n'a pu être réglé que sur 14 événements, dont aucun d'un produit non suivi repris par 4 sources.

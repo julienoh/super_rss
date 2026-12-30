@@ -179,8 +179,8 @@ Le mainteneur ajoute ou retire une source en modifiant un seul fichier.
   conservés. Le lien transmis et publié MUST rester l'adresse d'origine.
 - **FR-006**: Le système MUST mémoriser un article traité pendant au moins 14 jours après sa dernière
   apparition dans un flux.
-- **FR-007**: Le système MUST marquer un article comme traité seulement quand il est archivé, publié ou
-  écarté par le plafond de synthèse (spec 002, FR-011).
+- **FR-007**: Le système MUST marquer un article comme traité seulement quand il est archivé, publié, exclu
+  (spec 002, FR-040) ou écarté par le plafond de synthèse (spec 002, FR-011).
 - **FR-008**: Le système MUST compter, pour chaque article, les runs où sa notation a échoué. Un
   échec de synthèse n'est pas compté. Au troisième, l'article est abandonné : il est journalisé et n'est plus transmis. Son compteur est
   conservé aussi longtemps qu'un article traité (FR-006), et supprimé si l'article aboutit.

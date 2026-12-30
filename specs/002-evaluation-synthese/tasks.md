@@ -250,3 +250,10 @@ lisible, il faut aussi l'US2 et l'US3, de même priorité : sans l'US3, aucun ap
 - [X] T056 Porter la réponse du regroupement à 16 000 tokens au plus dans `reglages.py`
 - [X] T057 Demander dans `prompts/notation.txt` d'écrire si les attaques de plusieurs victimes sont liées ou distinctes
 - [X] T058 Demander au propriétaire de relancer `docs/jeu-reference/mesure.py` avec la consigne de T057, puis inscrire l'accord obtenu dans `research.md` (R14) ; SC-008 demande 79 décisions sur 105
+
+## Phase 12: Convergence
+
+- [X] T059 Dans `adresse_publique` de `pages.py`, ramener une adresse IPv6 qui contient une IPv4 (`ipv4_mapped`) à cette IPv4 avant tout contrôle, car `::ffff:168.63.129.16` est acceptée alors que `168.63.129.16` est refusée, et ajouter ce cas à `test_adresse_publique` de `tests/test_pages.py` per FR-023 et research.md R4 (partial)
+- [X] T060 Dans `README.md`, corriger l'état du projet : les essais avec les vrais modèles sont faits (research.md, R14), seules la publication et l'exécution planifiée restent à faire per T047 et T048 (partial)
+- [X] T061 Dans `nettoyer` de `llm.py`, retirer aussi les caractères invisibles hors des catégories `Cc`, `Cf` et `Cs`, comme U+034F et U+3164, compléter `test_nettoyer` de `tests/test_llm.py` et la liste de research.md (R10) per FR-031 (partial)
+- [X] T062 Dans `docs/jeu-reference/mesure.py`, ajouter l'option `--consignes` au mode d'emploi en tête du fichier si elle sert encore à comparer des consignes, sinon la retirer per T054 et Constitution VI (unrequested)

@@ -9,6 +9,7 @@ Usage :
   uv run docs/jeu-reference/mesure.py --pages --cache DIR  lit les pages, sans appel payant
   uv run docs/jeu-reference/mesure.py --cache DIR          mesure complète, 105 appels
   uv run docs/jeu-reference/mesure.py --groupes 5          regroupement, 5 appels, sans liste des technologies
+  uv run docs/jeu-reference/mesure.py --consignes DIR      essaie d'autres consignes que prompts/, même avec --groupes
 
 Seuls comptent les articles sans produit attaqué d'après fiches.csv : pour les autres, la liste des technologies fixe la note.
 

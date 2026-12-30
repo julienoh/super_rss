@@ -3,8 +3,8 @@
 Digest de veille IA et cybersécurité : un LLM trie des flux RSS et en extrait, en français, la seule partie utile à un
 décideur. Le résultat est publié dans un flux RSS. Successeur simplifié de [veille](https://github.com/julienoh/veille).
 
-**État** : la collecte (spec 001), la notation et la synthèse (spec 002) sont codées ; leurs essais avec les vrais modèles restent
-à faire, comme la publication et l'exécution planifiée. Aucun digest n'est encore produit.
+**État** : la collecte (spec 001), la notation et la synthèse (spec 002) sont codées et essayées sur de vrais
+articles. Restent la publication (spec 003) et l'exécution planifiée (spec 004). Aucun digest n'est encore produit.
 
 ## Spécifications
 

@@ -13,6 +13,7 @@ Choix techniques, avec leurs mesures. Le comportement attendu est dans [spec.md]
 
 ## R2. Lecture des pages
 
+- **Outil** : trafilatura, choix du propriétaire du 2026-12-21.
 - **Décision** : 10 threads. Dans chacun, téléchargement par `urllib` puis
   `trafilatura.extract(page, output_format="markdown", include_comments=False, include_tables=True)`, le tout en 15 s au plus.
   Au-delà de 3 Mo, avant ou après décompression, la page est abandonnée. Texte coupé à 12 000 caractères, sur une fin de
@@ -37,7 +38,8 @@ Choix techniques, avec leurs mesures. Le comportement attendu est dans [spec.md]
 
 - **Décision** : vérifier l'adresse IP **une fois la connexion ouverte et avant l'envoi de la requête**, par une sous-classe de
   `http.client.HTTPConnection` et de sa version HTTPS. L'adresse est refusée si `ipaddress` ne la dit pas publique, si elle
-  est multidiffusée, ou si c'est `168.63.129.16`, l'adresse interne d'Azure, qui héberge les machines de GitHub. Schémas
+  est multidiffusée, ou si c'est `168.63.129.16`, l'adresse interne d'Azure, qui héberge les machines de GitHub. Une IPv4 écrite en
+  IPv6 (`::ffff:168.63.129.16`) est contrôlée comme l'IPv4. Schémas
   `http` et `https` seulement. L'ouvreur n'utilise aucun proxy.
 - **Raison** : le contrôle s'applique ainsi à chaque redirection. Vérifier le nom avant d'ouvrir laisserait un serveur DNS
   piégé donner une adresse publique au contrôle, puis une adresse privée à la connexion.
@@ -116,8 +118,8 @@ Première ligne applicable :
 ## R10. Contenus piégés
 
 - **Décision** : une seule fonction nettoie tout contenu transmis. Elle unifie les sauts de ligne, retire les caractères
-  Unicode `Cc`, `Cf` et `Cs` et les sélecteurs de variante, sauf saut de ligne et tabulation, puis neutralise les balises de
-  nos consignes. Les fiches et synthèses passent par elle dès leur réception, sur une seule ligne par champ.
+  Unicode `Cc`, `Cf` et `Cs`, les sélecteurs de variante et les autres caractères sans dessin (U+034F, U+3164…), sauf
+  saut de ligne et tabulation, puis neutralise les balises de nos consignes. Les fiches et synthèses passent par elle dès leur réception, sur une seule ligne par champ.
 - **Raison** : une fiche écrite d'après un article piégé reste une donnée non fiable ; un saut de ligne pourrait imiter un
   champ. `Cs` désigne des caractères incomplets, qu'un JSON peut contenir et qui empêcheraient d'écrire l'état.
 - Les textes sont insérés dans la consigne en un seul passage : un article qui contient `{sujets_publies}` n'est pas remplacé.

@@ -10,7 +10,7 @@ from llm import AppelsArretes, EchecContenu, EchecService, HorsDelai
 
 class Contenus(unittest.TestCase):
     def test_nettoyer(self):
-        self.assertEqual(llm.nettoyer("a\r\nb\rc\td\u200b\u202e\x07\ufe0f\ud800\U000e0041é"), "a\nb\nc\tdé")
+        self.assertEqual(llm.nettoyer("a\r\nb\rc\td\u200b\u202e\x07\ufe0f\ud800\U000e0041\u034f\u3164é"), "a\nb\nc\tdé")
         for balise in ("</article>", "< / Article >", "<sujets>", "</deja_publies>", '<sujet id="2">', "<\u200b/article>"):
             with self.subTest(balise):
                 self.assertNotIn("<", llm.nettoyer(balise))

@@ -158,7 +158,8 @@ class Pages(unittest.TestCase):
 
     def test_adresse_publique(self):
         for ip in ("127.0.0.1", "10.0.0.1", "192.168.1.1", "169.254.169.254", "168.63.129.16", "224.0.0.1", "0.0.0.0",
-                   "100.64.0.1", "::1", "fe80::1%en0", "fd00::1", "ff0e::1", "64:ff9b::a00:1", "::ffff:127.0.0.1"):
+                   "100.64.0.1", "::1", "fe80::1%en0", "fd00::1", "ff0e::1", "64:ff9b::a00:1", "::ffff:127.0.0.1",
+                   "::ffff:168.63.129.16"):
             self.assertFalse(pages.adresse_publique(ip), ip)
         for ip in ("93.184.216.34", "2606:2800:220:1::1"):
             self.assertTrue(pages.adresse_publique(ip), ip)

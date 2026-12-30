@@ -66,7 +66,8 @@ def nettoyer(texte):
     """Retire les caractères invisibles et neutralise les balises de nos consignes."""
     texte = texte.replace("\r\n", "\n").replace("\r", "\n")
     texte = "".join(c for c in texte if c in "\n\t" or unicodedata.category(c) not in ("Cc", "Cf", "Cs"))
-    texte = re.sub("[\ufe00-\ufe0f\U000e0100-\U000e01ef]", "", texte)  # sélecteurs de variante
+    # Sélecteurs de variante et caractères sans dessin, qu'Unicode range parmi les lettres et les accents.
+    texte = re.sub("[\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180d\u180f\u3164\ufe00-\ufe0f\uffa0\U000e0100-\U000e01ef]", "", texte)
     return re.sub(r"<(?=\s*/?\s*(?:article|sujet|deja_publie))", "‹", texte, flags=re.IGNORECASE)
 
 

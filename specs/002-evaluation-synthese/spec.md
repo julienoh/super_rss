@@ -486,8 +486,8 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
   des articles notés, au lieu des seuls articles notés 4 ou 5.
 - Sans catégories, le regroupement est une étape à part : tous les articles retenus ne tiennent pas dans un seul
   appel de synthèse, et des lots formés au hasard sépareraient les articles d'un même événement.
-- L'extraction du texte utilise trafilatura (choix du propriétaire, 2026-12-21). Lors d'un test sur le digest de
-  `veille` du même jour, 43 pages sur 46 ont été ouvertes et toutes ont donné un texte exploitable, environ 40
+- Le texte principal d'une page peut être extrait automatiquement : lors d'un test sur le digest de `veille` du
+  2026-12-21, 43 pages sur 46 ont été ouvertes et toutes ont donné un texte exploitable, environ 40
   fois plus court que la page.
 - Lire toutes les pages avant la notation est rapide et gratuit : le 2026-12-22, 141 des 143 articles parus en 24 heures
   ont donné un texte exploitable, en 5 secondes depuis un poste personnel. Le résumé du flux, lui, compte 255 caractères

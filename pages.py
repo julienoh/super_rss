@@ -35,6 +35,7 @@ class Lecture:
 
 def adresse_publique(ip):
     ip = ipaddress.ip_address(ip)
+    ip = getattr(ip, "ipv4_mapped", None) or ip  # « ::ffff:a.b.c.d » joint l'IPv4 a.b.c.d
     return ip.is_global and not ip.is_multicast and not any(ip in reseau for reseau in ADRESSES_REFUSEES)
 
 

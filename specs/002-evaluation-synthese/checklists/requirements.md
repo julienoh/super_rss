@@ -6,7 +6,7 @@
 
 ## Content Quality
 
-- [ ] No implementation details (languages, frameworks, APIs)
+- [x] No implementation details (languages, frameworks, APIs)
 - [x] Focused on user value and business needs
 - [x] Written for non-technical stakeholders
 - [x] All mandatory sections completed
@@ -27,9 +27,4 @@
 - [x] All functional requirements have clear acceptance criteria
 - [x] User scenarios cover primary flows
 - [x] Feature meets measurable outcomes defined in Success Criteria
-- [ ] No implementation details leak into specification
-
-## Notes
-
-- trafilatura est nommé dans les hypothèses à la demande du propriétaire ; les exigences restent indépendantes de
-  l'outil. Écart accepté, non bloquant pour le plan.
+- [x] No implementation details leak into specification

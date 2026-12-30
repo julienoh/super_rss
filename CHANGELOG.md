@@ -5,11 +5,12 @@ Historique des changements du projet et des amendements de la
 
 ## Non publié
 
-### 2026-12-30 — Lots de synthèse réduits
+### 2026-12-30 — Réglages après les essais
 
 - **Synthèse** : des lots de 10 articles au plus au lieu de 20, car un lot de 20 sujets a dépassé 60 secondes lors des essais. Un run
   compte 25 lots et 446 appels au plus, au lieu de 14 et 435. Le texte d'un sujet se fonde sur ses 10 articles les mieux notés, et
   un sujet compte pour 10 au plus dans le plafond de 140 (spec 002, FR-005, FR-011 et SC-001).
+- **Regroupement** : son raisonnement passe au minimum, car il a pris toute la taille de la réponse lors d'un essai (spec 002, FR-036).
 - **Accord avec le propriétaire** : il se mesure sur les 105 articles de référence sans produit attaqué, au lieu de 132, car la liste
   des technologies fixe la note des autres. Le seuil reste de 75 % (spec 002, SC-008).
 

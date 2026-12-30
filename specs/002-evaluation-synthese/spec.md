@@ -22,7 +22,7 @@ puis rédiger une synthèse par sujet, avec une dépense bornée.
 
 ### Session 2026-12-25
 
-- Q: Le raisonnement préalable du modèle doit-il être désactivé aussi pour le regroupement et la synthèse ? → A: Il est réglable par rôle : désactivé par défaut pour la notation ; le regroupement et la synthèse gardent le comportement par défaut du modèle. Quand il est actif, son budget est borné et ne peut pas couper la réponse. Remplacé le 2026-12-30 : la synthèse ne raisonne pas au départ, et une réponse coupée est signalée (FR-036).
+- Q: Le raisonnement préalable du modèle doit-il être désactivé aussi pour le regroupement et la synthèse ? → A: Il est réglable par rôle : désactivé par défaut pour la notation ; le regroupement et la synthèse gardent le comportement par défaut du modèle. Quand il est actif, son budget est borné et ne peut pas couper la réponse. Remplacé le 2026-12-30 : la synthèse ne raisonne pas au départ, le regroupement raisonne au minimum, et une réponse coupée est signalée (FR-036).
 
 ### Session 2026-12-27
 
@@ -53,6 +53,8 @@ puis rédiger une synthèse par sujet, avec une dépense bornée.
 - Q: Comment mesurer alors l'accord avec les notes du propriétaire ? → A: Seulement sur les 105 articles du jeu de référence sans
   produit attaqué ; pour les autres, la liste fixe la note. Le seuil reste de 75 %. Cette réponse remplace les 132 articles et
   les 99 décisions exigées cités plus haut (SC-008).
+- Q: Le raisonnement du regroupement a pris toute la taille de la réponse lors d'un essai ; que changer ? → A: Le régler au minimum,
+  comme pour la notation (FR-036).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -394,9 +396,8 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 - **FR-034**: Dans chaque appel de notation, les consignes MUST précéder l'article et être identiques d'un article à l'autre,
   pour que le fournisseur puisse les facturer au tarif réduit des contenus répétés.
 - **FR-036**: Le raisonnement préalable du modèle, facturé en sortie, MUST être réglable par rôle, par la seule
-  configuration. Par défaut, il est désactivé pour la notation ou, si le modèle ne le permet pas, réglé à son
-  niveau le plus bas, et pour la synthèse, dont un lot
-  doit tenir en 60 secondes (FR-012) ; le regroupement garde le comportement par défaut de son modèle. Quand il est actif, un
+  configuration. Par défaut, il est désactivé pour les trois rôles ou, si le modèle ne le permet pas, réglé à son
+  niveau le plus bas, pour que chaque appel tienne en 60 secondes (FR-012) et dans sa taille de réponse. Quand il est actif, un
   budget réglable MUST s'ajouter à la taille de la réponse, pour qu'il ne la coupe pas, et leur total MUST être borné. Seul un
   modèle qui accepte un budget de raisonnement en tokens le garantit ; avec les autres, une réponse coupée MUST être signalée
   (FR-003, FR-008).

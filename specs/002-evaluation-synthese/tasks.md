@@ -243,3 +243,4 @@ lisible, il faut aussi l'US2 et l'US3, de même priorité : sans l'US3, aucun ap
 
 - [X] T050 Passer les lots de synthèse de 20 à 10 articles au plus, donc 25 lots et 446 appels au plus par run : `reglages.py`, `tests/test_sujets.py`, `spec.md` (FR-005, FR-011, SC-001) et les documents de conception. Les tâches plus haut gardent les valeurs d'origine (20, 14 et 435)
 - [X] T051 Restreindre SC-008 aux 105 articles sans produit attaqué, dans `docs/jeu-reference/mesure.py`, `spec.md` et les documents qui citent le critère
+- [X] T052 Régler le raisonnement du regroupement à `low` dans `reglages.py` et modifier FR-036 dans `spec.md`

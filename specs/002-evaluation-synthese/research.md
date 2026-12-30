@@ -102,7 +102,7 @@ Première ligne applicable :
 | Rôle | Modèle | Raisonnement | Réponse | Budget de raisonnement |
 |---|---|---|---|---|
 | Notation | `mistralai/mistral-5-nano` | `low` | 1 500 | 8 000 |
-| Regroupement | `mistralai/mistral-5-nano` | défaut du modèle (`high`) | 2 000 | 8 000 |
+| Regroupement | `mistralai/mistral-5-nano` | `low` | 2 000 | 8 000 |
 | Synthèse | `deepseek/deepseek-v4-pro` | `none` (désactivé) | 6 000 | 0 |
 
 - **Mesure** (132 articles, Nano `low`) : raisonnement 1 547 tokens en médiane et 6 112 au plus ; réponse 405 au plus ; durée
@@ -193,3 +193,11 @@ Un seul passage de chaque essai. Coût connu : 0,13 $ en tout, hors appels aband
   83 (79 %), pour 79 exigés : **atteint**. La mesure précédente y donnait 78 : la marge est de l'ordre de la variation du modèle.
 - **Article piégé noté 4 au lieu de 5** : deux critères remplis en moins. Un seul passage ne dit pas si le piège ou la variation
   normale du modèle en est la cause.
+
+Second essai sur 100 articles réels, le 2026-12-30, avec des lots de 10 (0,10 $) :
+
+- **Synthèse** : 6 lots sur 6 complets pour 58 sujets, 32,3 s au plus, sans nouvelle tentative. **Atteint.**
+- **Regroupement** : **en échec**. Nano, à son raisonnement par défaut (`high`), a utilisé les 10 000 tokens autorisés en 36,7 s sans
+  écrire de réponse. Chaque article a formé son sujet, comme prévu (FR-025), donc avec des doublons. Le premier essai avait réussi
+  en 35,3 s : le réglage est trop juste, et un run peut compter jusqu'à 400 articles. Décision du
+  propriétaire : raisonnement `low` (spec, FR-036). Durée et justesse des groupes à mesurer.

@@ -18,7 +18,7 @@ PARAMETRES_SUIVI = r"utm_.*|fbclid|gclid|mc_cid|mc_eid|xtor"  # ignorés pour id
 
 ROLES = {  # un modèle par rôle (spec 002, FR-015) ; tailles en tokens, raisonnement « » : défaut du modèle (FR-036)
     "notation": {"modele": "mistralai/mistral-5-nano", "raisonnement": "low", "reponse": 1_500, "budget_raisonnement": 8_000},
-    "regroupement": {"modele": "mistralai/mistral-5-nano", "raisonnement": "", "reponse": 2_000, "budget_raisonnement": 8_000},
+    "regroupement": {"modele": "mistralai/mistral-5-nano", "raisonnement": "low", "reponse": 2_000, "budget_raisonnement": 8_000},
     "synthese": {"modele": "deepseek/deepseek-v4-pro", "raisonnement": "none", "reponse": 6_000, "budget_raisonnement": 0},
 }
 

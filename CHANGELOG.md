@@ -10,6 +10,8 @@ Historique des changements du projet et des amendements de la
 - **Run complet** : `run.py` enchaîne toutes les étapes, enregistre le résultat même en échec, et reconnaît un créneau en trop (spec 004).
 - **Audit** : `audit.py` écrit un journal public par run et la liste des runs, purgés après 30 jours (spec 004).
 - **GitHub Actions** : `tests.yml` lance les tests à chaque push, `digest.yml` produit et met en ligne le digest. Reste l'essai réel.
+- **Tests et réglages** : les tests utilisent leurs propres valeurs (`tests/reglages_figes.py`). Changer un réglage ou l'adresse du site ne les
+  fait plus échouer, donc ne bloque plus le digest.
 - **Réponses coupées** : chaque appel au LLM garde cette information, pour le journal.
 
 ### 2026-12-31 — Plan de l'exploitation

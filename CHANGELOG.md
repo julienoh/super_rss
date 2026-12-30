@@ -5,6 +5,16 @@ Historique des changements du projet et des amendements de la
 
 ## Non publié
 
+### 2026-12-30 — Plan de la notation
+
+- **Plan** : deuxième plan écrit, pour la spec 002 (`specs/002-evaluation-synthese/plan.md`). Les notes techniques de
+  `docs/notes-plan.md` rejoignent `research.md` ; seul le texte des consignes y reste jusqu'à la création de `prompts/`.
+- **Synthèse** : elle ne raisonne pas au départ, pour qu'un lot tienne en 60 secondes. Un raisonnement trop long peut couper une
+  réponse avec certains modèles : la coupure est alors signalée (spec 002, FR-036).
+- **Plafond de 140 articles** : un sujet y compte pour 20 au plus, pour ne pas écarter le plus gros événement du jour (spec 002,
+  FR-011).
+- **Articles payants** : la mention est conservée pour les articles déjà parus (spec 002, FR-027).
+
 ### 2026-12-30 — Clarification de la notation
 
 - **Modèle de notation** : Mistral 5 Nano remplace le modèle de `veille`, qui n'atteignait pas le seuil d'accord ; il sert

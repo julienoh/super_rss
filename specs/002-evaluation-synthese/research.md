@@ -1,0 +1,174 @@
+# Recherche : notation et synthèse par LLM
+
+Choix techniques, avec leurs mesures. Le comportement attendu est dans [spec.md](./spec.md).
+
+## R1. Réutiliser le code de `mesure.py`
+
+- **Décision** : le calcul de la note, la lecture de la liste des technologies, l'extraction du texte, le contrôle des réponses
+  et celui de la phrase de preuve passent de `docs/jeu-reference/mesure.py` aux modules du pipeline. `mesure.py` les importe.
+- **Raison** : SC-008 doit mesurer le code réellement utilisé, pas une copie qui peut s'en écarter.
+- **À corriger au passage** : `mesure.py` accepte 10 Mo par page, n'écarte pas un texte plus court que le résumé (FR-021) et
+  ne ramène pas à 4 une note de 5 sans élément stratégique (FR-037, sans effet sur la décision mesurée).
+- **Écarté** : deux versions indépendantes, plus simples à livrer mais jamais sûres d'être identiques.
+
+## R2. Lecture des pages
+
+- **Décision** : 10 threads. Dans chacun, téléchargement par `urllib` puis
+  `trafilatura.extract(page, output_format="markdown", include_comments=False, include_tables=True)`, le tout en 15 s au plus.
+  Au-delà de 3 Mo, avant ou après décompression, la page est abandonnée. Texte coupé à 12 000 caractères, sur une fin de
+  phrase si possible.
+- **Mesure du 2026-12-30**, depuis un poste personnel, sur les 257 articles du jour : 257 textes exploitables, en 43 s ; page
+  la plus lente 9,4 s ; plus grosse page 1,62 Mo ; extraction 0,11 s au plus ; 4 539 caractères en médiane, 30 textes au-delà
+  de 12 000. Non mesuré depuis GitHub.
+- **Options de trafilatura** (9 réglages comparés sur 80 pages le 2026-12-22) : sans les tableaux, un avis du CERT-FR perd sa
+  ligne « Exploitation, CISA KEV » ; `favor_precision` perd du contenu ; `include_links` allonge le texte ; `favor_recall`,
+  `deduplicate` et `fast` ne changent presque rien.
+- **Écartés** : le téléchargement de trafilatura (délai, taille et redirections hors de notre contrôle), Wallabag (serveur et
+  base de données), l'outil `web_fetch` d'OpenRouter (en bêta, et le modèle choisit lui-même d'ouvrir la page).
+
+## R3. Contrôle du texte extrait
+
+- **Décision** : utiliser le résumé du flux si le texte est vide, plus court que ce résumé, ou s'il partage moins de 10 % de
+  ses suites de 4 mots avec `trafilatura.baseline(page)` alors que ce dernier est plus long.
+- **Mesure du 2026-12-22**, sur 80 pages : les 3 mauvais textes sont repérés (deux de The Register, un de LessWrong), avec une
+  fausse alerte (schneier.com). Le 2026-12-30, aucune alerte sur 257 pages. Seuil à revoir pendant l'essai.
+
+## R4. Adresses publiques seulement
+
+- **Décision** : vérifier l'adresse IP **une fois la connexion ouverte et avant l'envoi de la requête**, par une sous-classe de
+  `http.client.HTTPConnection` et de sa version HTTPS. L'adresse est refusée si `ipaddress` ne la dit pas publique, si elle
+  est multidiffusée, ou si c'est `168.63.129.16`, l'adresse interne d'Azure, qui héberge les machines de GitHub. Schémas
+  `http` et `https` seulement. L'ouvreur n'utilise aucun proxy.
+- **Raison** : le contrôle s'applique ainsi à chaque redirection. Vérifier le nom avant d'ouvrir laisserait un serveur DNS
+  piégé donner une adresse publique au contrôle, puis une adresse privée à la connexion.
+- **Essai du 2026-12-30** : `127.0.0.1`, `localhost` et `2130706433` (la même adresse écrite en un seul nombre) refusés,
+  aucune requête reçue par le serveur local ; 257 pages réelles sur 257 acceptées. Les redirections restent à tester.
+- **À refuser aussi** : les adresses IPv6 `64:ff9b::/96`, que `ipaddress` dit publiques mais qui peuvent désigner une adresse
+  IPv4 privée sur un réseau qui les traduit.
+
+- **Tests** : le contrôle est une fonction à part, `pages.adresse_publique(ip)`, que les tests de lecture remplacent pour utiliser
+  un serveur local.
+
+## R5. Limite de temps réelle
+
+- **Décision** : la limite de `collecte.telecharger` (un thread abandonné au bout du délai) devient une fonction partagée,
+  `collecte.limiter`, utilisée aussi pour les pages et pour les appels LLM.
+- **Raison** : le délai d'`urllib` vaut par opération réseau. Une réponse envoyée goutte à goutte le dépasserait sans fin.
+- **Conséquence** : un appel LLM abandonné à 60 s peut être facturé sans que son prix soit connu. Il compte dans le nombre
+  d'appels et son prix est « inconnu » (FR-043).
+
+## R6. Appels à OpenRouter
+
+- **Décision** : un `POST /chat/completions` par `urllib`, dans `llm.py`. Champs envoyés : `model`, `messages`, `max_tokens`,
+  `reasoning` si un niveau est réglé, `provider.require_parameters` et, si le rôle en impose un, le fournisseur. Jamais `tools`, `plugins`, ni variante avec accès au web
+  (FR-030) : un test contrôle la demande envoyée.
+- **Paramètres optionnels** : température 0 et `response_format: json_object` (notation) ne sont envoyés que si le modèle les
+  accepte, d'après `supported_parameters`. Mistral 5 refuse la température.
+- **Vérification préalable** (FR-035), gratuite : `GET /key` puis `GET /models` avec la clé. Clé refusée, modèle absent ou
+  niveau de raisonnement non accepté : arrêt. Service injoignable : le run continue, sans paramètre optionnel.
+- **Prix** : `usage.cost`, avec `prompt_tokens`, `prompt_tokens_details.cached_tokens`, `completion_tokens` et
+  `completion_tokens_details.reasoning_tokens`.
+
+## R7. Classement des erreurs
+
+Code HTTP ou, si la réponse 200 contient une erreur, son `error.code`. Documentation d'OpenRouter lue le 2026-12-30.
+Première ligne applicable :
+
+| Cas | Traitement |
+|---|---|
+| 402 avec `metadata.limit_source` = `openrouter_in_flight_budget` | Passager : trop d'appels en cours, pas des crédits épuisés |
+| 403 avec `metadata.error_type` = `content_policy_violation` ou `refusal`, ou avec `metadata.patterns` | Contenu : modération, refus, ou filtre d'injection |
+| 401, 402, 403, 404 | Fatal : arrêt des appels |
+| 400, 413, 422 ; `finish_reason` = `content_filter` ; réponse vide ou invalide | Contenu, sans nouvelle tentative |
+| 408, 409, 429, 5xx, délai, réseau, réponse HTTP illisible | Passager, puis échec du service |
+
+- **Nouvelles tentatives** : 2 par appel, 20 par run. Attente de 2 s puis 8 s, ou celle de `Retry-After` si elle est plus
+  longue. Au-delà de 60 s demandées, l'appel est abandonné. L'attente s'interrompt dès l'arrêt des appels.
+- La limite de dépense de la clé arrive en 403, avec `limit_source` : elle est donc fatale, comme voulu.
+
+## R8. Plafonds partagés
+
+- **Décision** : un objet `Appels` par run porte la dépense, les tentatives restantes et la cause d'arrêt, protégées par un
+  verrou. Chaque appel les contrôle, avec l'heure, juste avant de partir.
+- Un plafond de dépense atteint ne met le run en échec que si un appel est alors refusé (FR-043).
+- L'heure de départ est fournie par l'appelant : les 20 et 25 minutes courent depuis le début du run, tests compris (spec 004).
+- Le nombre d'appels est borné par construction : 400 notations, 1 regroupement, 14 lots, 20 nouvelles tentatives.
+
+## R9. Taille des réponses et raisonnement
+
+- **Décision** : `max_tokens` = taille de la réponse + budget de raisonnement, réglés par rôle, en tokens.
+
+| Rôle | Modèle | Raisonnement | Réponse | Budget de raisonnement |
+|---|---|---|---|---|
+| Notation | `mistralai/mistral-5-nano` | `low` | 1 500 | 8 000 |
+| Regroupement | `mistralai/mistral-5-nano` | défaut du modèle (`high`) | 2 000 | 8 000 |
+| Synthèse | `deepseek/deepseek-v4-pro` | `none` (désactivé) | 6 000 | 0 |
+
+- **Mesure** (132 articles, Nano `low`) : raisonnement 1 547 tokens en médiane et 6 112 au plus ; réponse 405 au plus ; durée
+  7,8 s en médiane et 24,1 s au plus. Les valeurs des deux autres rôles sont des estimations.
+- **Synthèse sans raisonnement** : 6 000 tokens demandent environ 53 s à 114 tokens par seconde, sous les 60 s de FR-012. Avec un
+  budget de 4 000 de plus, 88 s. Effet sur la qualité des textes non mesuré.
+- **Limite** : ces deux modèles règlent le raisonnement par niveau, sans budget propre en tokens. Le total est borné, mais un
+  raisonnement plus long que son budget prendrait sur la réponse. Une notation coupée compte alors comme un échec, une synthèse
+  coupée comme un échec partiel (FR-036). Seul un modèle qui accepte `reasoning.max_tokens` l'évite à coup sûr.
+
+## R10. Contenus piégés
+
+- **Décision** : une seule fonction nettoie tout contenu transmis. Elle unifie les sauts de ligne, retire les caractères
+  Unicode `Cc`, `Cf` et `Cs` et les sélecteurs de variante, sauf saut de ligne et tabulation, puis neutralise les balises de
+  nos consignes. Les fiches et synthèses passent par elle dès leur réception, sur une seule ligne par champ.
+- **Raison** : une fiche écrite d'après un article piégé reste une donnée non fiable ; un saut de ligne pourrait imiter un
+  champ. `Cs` désigne des caractères incomplets, qu'un JSON peut contenir et qui empêcheraient d'écrire l'état.
+- Les textes sont insérés dans la consigne en un seul passage : un article qui contient `{sujets_publies}` n'est pas remplacé.
+- **Risque accepté** : un article piégé peut altérer les autres sujets de son appel. Un appel par sujet le réduirait, mais
+  porterait le plafond de 14 à 140 synthèses.
+
+## R11. Notation
+
+- Points, seuils et relèvements dans `reglages.py` ; calcul dans une fonction pure, testée sans LLM.
+- Le modèle ne connaît ni les points, ni le seuil, ni la liste des technologies : il ne peut pas viser une note.
+- `essentiel` vient en premier dans le JSON : le modèle écrit dans l'ordre, et les critères s'appuient sur ce qu'il a trouvé.
+- Technologies cherchées comme mots entiers, sans tenir compte de la casse, dans le seul champ `produit`. « Windows » apparaît
+  souvent dans un titre sans être le produit attaqué.
+- Le détail du calcul écrit « produit (nom) » que le produit soit suivi ou non. Aucun message d'erreur ne cite la liste.
+- Consignes identiques d'un article à l'autre, placées avant lui (FR-034). **Effet nul mesuré avec Nano** : aucun token
+  facturé au tarif du cache sur 132 appels. Le coût estimé n'en tient pas compte.
+
+## R12. Sujets
+
+- **Regroupement** : la réponse ne liste que les groupes ; tout autre article est un sujet à lui seul. Une réponse coupée est un
+  échec : son dernier numéro peut être tronqué et réunir deux articles sans rapport.
+- **Rattachement** : un article dont l'identifiant figure dans un sujet publié est un article mis à jour, sans marque à ajouter.
+- **Sources distinctes** : comparer le nom de domaine sans `www.`, pas le nom du flux ; Le Monde Informatique a deux flux. Sans
+  adresse, le nom de la source.
+- **Plafond de 140** : un sujet y compte pour 20 articles au plus, soit ce que la synthèse en reçoit. Sinon, un événement
+  repris par plus de 140 articles serait écarté alors qu'il est le plus important.
+- **Lots** : remplis dans l'ordre de sélection. Deux lots voisins dépassent ensemble 20 articles : 140 articles tiennent donc
+  en 14 lots.
+- **Écarté** : former les lots au hasard ou par thème, ce qui séparerait un événement ou ajouterait une classification.
+
+## R13. Coût estimé
+
+Par mois, pour 150 articles notés et 75 retenus par jour : **3,43 $**, dont 1,93 $ de notation (mesuré le 2026-12-30, ramené à
+ce volume) et 1,50 $ de regroupement et de synthèse (estimés).
+
+| Étape | Tokens envoyés par jour | Tokens reçus par jour |
+|---|---|---|
+| Regroupement | 31 000 | moins de 1 000 |
+| Synthèse avec conséquences | 26 000 | 16 000 |
+
+Le raisonnement du regroupement n'est pas compris ; la synthèse ne raisonne pas. Un run de 400 articles coûterait environ 0,17 $ de notation, loin du
+plafond de 1 $.
+
+## R14. À mesurer avant la mise en service
+
+Essais payants, lancés par le propriétaire avec sa clé ([quickstart.md](./quickstart.md)).
+
+- **Durée d'un lot de synthèse** : principal risque. DeepSeek V4 Pro a écrit 114 tokens par seconde en médiane lors des mesures,
+  et 27 au plus dans les 5 % d'appels les plus lents. Un lot de 20 sujets en demande environ 5 000 (estimation), soit 44 s sans
+  raisonnement, pour 60 s autorisées (FR-012). Recours, dans l'ordre : changer de modèle (réglage), puis revoir la taille des
+  lots ou la limite de 60 s (spec).
+- **Regroupement avec Nano** : jamais essayé. Regarder la durée et la justesse des groupes. Dans `veille`, « même sujet »
+  donnait des groupes trop larges ; trop stricte, la consigne laisserait des doublons (SC-004).
+- **Articles piégés** (FR-032) : comparer chaque article piégé à sa version saine.
+- **SC-008** : refaire la mesure avec le code partagé, même si ni le modèle, ni la consigne, ni les points ne changent.

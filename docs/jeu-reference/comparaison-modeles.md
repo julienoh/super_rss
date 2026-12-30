@@ -43,7 +43,7 @@ Nombre de oui par critère, sur 132 articles :
 ## Lire les prix
 
 - **Notation par mois** : prix facturé pendant le test, ramené à 150 articles par jour. **Total** : avec environ 1,50 $ de
-  regroupement et de synthèse (estimation de `docs/notes-plan.md`).
+  regroupement et de synthèse (estimation de la spec 002, `research.md`, R13).
 - **DeepSeek** a été facturé moins cher que le tarif affiché, grâce aux fournisseurs choisis par OpenRouter.
 - **Mistral** : OpenRouter affiche une remise de 50 %, sans date de fin. L'accès sans rétention de données, utilisé ici, coûte
   25 % de plus que le tarif affiché. Un seul fournisseur.

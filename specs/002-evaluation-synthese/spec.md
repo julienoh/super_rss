@@ -22,7 +22,7 @@ puis rédiger une synthèse par sujet, avec une dépense bornée.
 
 ### Session 2026-12-25
 
-- Q: Le raisonnement préalable du modèle doit-il être désactivé aussi pour le regroupement et la synthèse ? → A: Il est réglable par rôle : désactivé par défaut pour la notation ; le regroupement et la synthèse gardent le comportement par défaut du modèle. Quand il est actif, son budget est borné et ne peut pas couper la réponse.
+- Q: Le raisonnement préalable du modèle doit-il être désactivé aussi pour le regroupement et la synthèse ? → A: Il est réglable par rôle : désactivé par défaut pour la notation ; le regroupement et la synthèse gardent le comportement par défaut du modèle. Quand il est actif, son budget est borné et ne peut pas couper la réponse. Remplacé le 2026-12-30 : la synthèse ne raisonne pas au départ, et une réponse coupée est signalée (FR-036).
 
 ### Session 2026-12-27
 
@@ -45,6 +45,7 @@ puis rédiger une synthèse par sujet, avec une dépense bornée.
 - Q: Quelle dépense maximale accepter pour les appels LLM de super_rss ? → A: 1 $ par run (FR-043).
 - Q: Quel modèle doit noter les articles au démarrage ? → A: Mistral 5 Nano, raisonnement au minimum : 101 décisions sur 132 identiques à celles du propriétaire, pour 99 exigées (SC-008).
 - Q: Quand une source met à jour un article déjà publié, comment retrouver son sujet ? → A: Par son adresse, sans le demander au LLM.
+- Q: La synthèse doit-elle raisonner au démarrage ? → A: Non, pour qu'un lot de 20 sujets tienne en 60 secondes (FR-036).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -141,8 +142,8 @@ Le mainteneur connaît d'avance le nombre maximal d'appels payants d'un run, mê
    reportés et les articles déjà notés sont regroupés, puis synthétisés s'ils sont retenus.
 5. **Given** une clé refusée ou un nom de modèle erroné pour l'un des trois rôles, **When** le run commence, **Then** il
    s'arrête en échec avant tout appel payant, avec la cause.
-6. **Given** le raisonnement actif pour la synthèse, **When** le modèle raisonne longuement, **Then** ses tokens de
-   raisonnement ne dépassent pas leur budget et la synthèse n'est pas coupée pour autant.
+6. **Given** le raisonnement actif pour la synthèse, **When** le modèle raisonne longuement, **Then** la
+   taille totale de la réponse reste bornée et, si la synthèse est coupée, elle est signalée comme échec partiel.
 7. **Given** un run dont les appels ont déjà coûté 1 $, **When** il reste des appels à faire, **Then** aucun nouvel appel
    ne commence et le run est en échec, avec la cause « plafond de dépense atteint ».
 
@@ -320,13 +321,15 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
   noté 1 est archivé sans regroupement : même relevée, sa note resterait sous le seuil de 4.
 - **FR-042**: Le système MUST relever la note d'un sujet selon le nombre de sources distinctes de ses nouveaux articles :
   +1 à partir de 2 sources, +2 à partir de 4, sans dépasser 5. Deux flux d'un même site comptent pour une seule source.
+  Un article sans adresse compte sous le nom de sa source.
 - **FR-026**: Le même appel MUST rapprocher ces articles des sujets publiés depuis 14 jours. Un article
   rapproché rejoint le sujet publié ; un sujet publié sans nouvel article retenu MUST NOT réapparaître.
   Un article mis à jour (spec 001, FR-017) qui figure dans un sujet publié MUST y être rattaché par le système, d'après
   son adresse normalisée (spec 001, FR-016) ; ce lien l'emporte sur la réponse du LLM.
 - **FR-027**: Le système MUST conserver chaque sujet publié pendant 14 jours après sa dernière parution : dernier
   titre, dernière synthèse obtenue sans sa conséquence déduite, date, et pour chaque article son adresse, sa source, sa
-  note et sa date de publication dans le bulletin. Un article paru depuis plus de 14 jours MUST quitter le sujet. Cette mémoire MUST NOT être
+  note, son caractère payant et sa date de publication dans le bulletin. Un sujet publié sans texte garde le titre affiché dans
+  le bulletin (spec 003, FR-017). Un article paru depuis plus de 14 jours MUST quitter le sujet. Cette mémoire MUST NOT être
   modifiée par un run qui ne publie pas de bulletin.
 - **FR-028**: La note d'un sujet MUST être la plus élevée de ses nouveaux articles, relevée selon FR-042, sans tenir
   compte des anciens.
@@ -353,7 +356,8 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 - **FR-010**: Les sujets d'un lot dont la synthèse a échoué MUST être publiés sans texte (spec 003, FR-017) ; leurs
   articles sont alors traités. Seule exception : si toutes les synthèses échouent à cause du service (FR-017), le run est
   en échec (spec 003, FR-008), rien n'est publié et les articles sont notés de nouveau au run suivant (spec 001).
-- **FR-011**: Le système MUST limiter la synthèse à 140 nouveaux articles par run, en prenant d'abord les
+- **FR-011**: Le système MUST limiter la synthèse à 140 nouveaux articles par run, un sujet comptant pour 20 au plus puisque
+  son texte n'en utilise pas davantage, en prenant d'abord les
   sujets qui ont un élément stratégique, puis par note décroissante, par nombre d'articles et du plus récent au plus ancien. Cet ordre ne sert qu'à
   choisir les sujets ; celui du bulletin est fixé par la spec 003 (FR-022). Les articles des autres sujets sont
   écartés, journalisés et considérés comme traités.
@@ -384,9 +388,11 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
   pour que le fournisseur puisse les facturer au tarif réduit des contenus répétés.
 - **FR-036**: Le raisonnement préalable du modèle, facturé en sortie, MUST être réglable par rôle, par la seule
   configuration. Par défaut, il est désactivé pour la notation ou, si le modèle ne le permet pas, réglé à son
-  niveau le plus bas, et le regroupement et la
-  synthèse gardent le comportement par défaut de leur modèle. Quand il est actif, son budget MUST être borné et
-  distinct de la taille de la réponse (FR-012), pour qu'il ne puisse pas la couper.
+  niveau le plus bas, et pour la synthèse, dont un lot
+  doit tenir en 60 secondes (FR-012) ; le regroupement garde le comportement par défaut de son modèle. Quand il est actif, un
+  budget réglable MUST s'ajouter à la taille de la réponse, pour qu'il ne la coupe pas, et leur total MUST être borné. Seul un
+  modèle qui accepte un budget de raisonnement en tokens le garantit ; avec les autres, une réponse coupée MUST être signalée
+  (FR-003, FR-008).
 - **FR-035**: Avant le premier appel payant, le système MUST vérifier sans frais que la clé est acceptée et que le modèle
   de chaque rôle existe. Un refus a le même effet que FR-013. Si la vérification est impossible, le run continue et le
   cas est journalisé.

@@ -10,7 +10,8 @@ rejoint sa spec, et son historique rejoint `CHANGELOG.md`.
 
 ## Questions ouvertes
 
-Aucune.
+- **Durée de la synthèse** : un lot de 20 sujets tient-il en 60 secondes avec DeepSeek V4 Pro, sans raisonnement ? À mesurer une fois le code
+  écrit (spec 002, `research.md`, R14).
 
 ## Backlog
 

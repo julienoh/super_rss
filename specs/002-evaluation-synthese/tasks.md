@@ -173,7 +173,7 @@ et contenu transmis à la synthèse.
 - [X] T045 Relire `pages.py`, `llm.py`, `notation.py`, `sujets.py` et `reglages.py` selon le principe VI de la constitution : retirer toute fonction, constante ou branche sans usage, et tout cas que les règles rendent impossible
 - [X] T046 Exécuter les tests de `specs/002-evaluation-synthese/quickstart.md`, vérifier que chaque ligne de son tableau a un test, et lire les vraies pages du jour avec `pages.lire_pages`, sans appel payant
 - [X] T047 [P] Mettre à jour `README.md` (état du projet, réglages, essais) et `CHANGELOG.md`
-- [ ] T048 Demander au propriétaire de lancer les quatre essais payants de `specs/002-evaluation-synthese/quickstart.md`, puis inscrire les résultats dans `specs/002-evaluation-synthese/research.md` (R14), ajuster `reglages.py` si un lot dépasse 60 s, et retirer la question de `MEMORY.md`
+- [X] T048 Demander au propriétaire de lancer les quatre essais payants de `specs/002-evaluation-synthese/quickstart.md`, puis inscrire les résultats dans `specs/002-evaluation-synthese/research.md` (R14), ajuster `reglages.py` si un lot dépasse 60 s, et retirer la question de `MEMORY.md`
 
 ---
 
@@ -247,3 +247,6 @@ lisible, il faut aussi l'US2 et l'US3, de même priorité : sans l'US3, aucun ap
 - [X] T053 Préciser dans `prompts/regroupement.txt` qu'une attaque et les mesures politiques qui la suivent sont deux événements
 - [X] T054 Ajouter `--groupes` à `docs/jeu-reference/mesure.py`, avec ses tests dans `tests/test_mesure.py` : mesurer les groupes sur `evenements.csv`, à partir des fiches de `mesures/`
 - [X] T055 Ajouter deux règles à `prompts/synthese.txt` (faits de chaque victime, fonctions et éditeurs) et afficher la fiche de chaque article dans l'essai de `sujets.py`
+- [X] T056 Porter la réponse du regroupement à 16 000 tokens au plus dans `reglages.py`
+- [X] T057 Demander dans `prompts/notation.txt` d'écrire si les attaques de plusieurs victimes sont liées ou distinctes
+- [ ] T058 Demander au propriétaire de relancer `docs/jeu-reference/mesure.py` avec la consigne de T057, puis inscrire l'accord obtenu dans `research.md` (R14) ; SC-008 demande 79 décisions sur 105

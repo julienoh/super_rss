@@ -14,6 +14,8 @@ Historique des changements du projet et des amendements de la
   Sa consigne sépare désormais une attaque et les mesures politiques qui la suivent, car un groupe de l'essai suivant les mêlait.
 - **Synthèse** : sa consigne interdit d'attribuer à une victime la cause ou le prestataire d'une autre, et d'écrire une fonction ou un
   éditeur absent des fiches, car trois synthèses de l'essai suivant étaient fausses.
+- **Notation** : sa consigne demande d'écrire dans les faits si les attaques de plusieurs victimes sont liées ou distinctes, car une
+  synthèse reliait encore deux attaques distinctes.
 - **Taille du regroupement** : sa réponse passe de 10 000 à 16 000 tokens au plus, car 110 articles en ont pris 9 433.
 - **Mesure du regroupement** : `mesure.py --groupes` compare les groupes du modèle aux réponses du propriétaire sur les événements du jeu
   de référence.

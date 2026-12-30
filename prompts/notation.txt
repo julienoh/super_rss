@@ -29,7 +29,8 @@ Réponds uniquement avec un JSON valide, sans Markdown :
 - "consequence" : ce que l'article écrit lui-même sur ce qu'un décideur doit faire ou va subir, en français, en
   25 mots au plus. Ne déduis rien : chaîne vide si l'article ne l'écrit pas.
 - "faits" : les autres faits utiles en français, en 60 mots au plus : qui, quoi, produits et versions
-  concernés, chiffres, dates. Ni avis, ni adresse web. Chaîne vide si "hors_perimetre" vaut true.
+  concernés, chiffres, dates. Si l'article cite plusieurs victimes, écris dans les faits si leurs attaques sont
+  liées ou distinctes. Ni avis, ni adresse web. Chaîne vide si "hors_perimetre" vaut true.
 - "hors_perimetre" : true si l'article ne parle ni d'IA, ni de cybersécurité, ni d'informatique d'entreprise.
 - "payant" : "non" ; "lisible" si la suite est réservée aux abonnés mais que l'essentiel se lit ; "illisible"
   si l'essentiel est dans la partie réservée.

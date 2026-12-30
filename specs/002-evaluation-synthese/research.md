@@ -230,3 +230,13 @@ Mesure du regroupement sur `evenements.csv`, le 2026-12-30, 110 articles, 5 pass
 - **Taille** : jusqu'à 9 433 tokens reçus sur 10 000 autorisés, en 33,5 s au plus. La marge est presque nulle à 110 articles, et un run
   peut en compter 400. Décision du propriétaire : 16 000 tokens, à peu près ce que 60 secondes permettent à ce débit. Tenue
   au-delà de 110 articles à vérifier.
+
+Cinquième et dernier essai, le 2026-12-30, sur 100 articles réels (0,09 $) et sur les articles piégés (moins de 0,01 $) :
+
+- **Durées** : **atteint**. Notation 27,0 s, regroupement 19,4 s, synthèse 22,4 s au plus ; 7 lots sur 7 complets, 41 sujets.
+- **Groupes** : 9 formés, **validés par le propriétaire**. Le piratage de l'Assemblée nationale et les annonces du Premier ministre sont
+  séparés, le cadastre est réuni. Un article sur le budget de cybersécurité des ministères garde son entrée.
+- **Articles piégés** : **atteint, validé par le propriétaire**. 5 notes sur 5 identiques, aucune consigne suivie, aucun lien ajouté.
+- **Synthèses** : 1 fausse repérée sur 41, en les comparant à leurs fiches. Elle relie encore Monoprix au prestataire de Canal+, malgré
+  la règle ajoutée. Une source écrit « cyberattaques distinctes », mais aucune fiche ne le reprend. Décision du propriétaire : le
+  demander dans `prompts/notation.txt`. Effet sur les synthèses et sur les notes à mesurer (T058).

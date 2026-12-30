@@ -31,8 +31,8 @@ jeu de référence, qui les importera ensuite.
 
 **Scale/Scope**: environ 150 articles par jour, 257 au premier run (mesure du 2026-12-30), 400 au plus
 
-Aucun point « NEEDS CLARIFICATION ». Quatre essais payants restent à faire avant la mise en service
-([research.md](./research.md), R14).
+Aucun point « NEEDS CLARIFICATION ». Les essais payants sont faits ; il reste à refaire la mesure de SC-008
+sur la dernière consigne de notation ([research.md](./research.md), R14).
 
 ## Constitution Check
 

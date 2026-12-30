@@ -111,9 +111,9 @@ Puis une note de 5 sans élément stratégique devient 4.
 4. Note : la plus élevée des nouveaux articles, +1 à partir de 2 sources, +2 à partir de 4, sans dépasser 5 ; 4 au plus sans
    élément stratégique.
 5. Note de 4 ou plus : retenu. Sinon : archivé.
-6. Tri : élément stratégique, note, nombre d'articles, date la plus récente. Jusqu'à 140 articles, un sujet comptant pour 20 au
+6. Tri : élément stratégique, note, nombre d'articles, date la plus récente. Jusqu'à 140 articles, un sujet comptant pour 10 au
    plus ; un sujet qui ne tient pas est écarté et les suivants sont essayés.
-7. Lots de 20 articles au plus, dans cet ordre. Un sujet plus gros y envoie ses 20 articles les mieux notés.
+7. Lots de 10 articles au plus, dans cet ordre. Un sujet plus gros y envoie ses 10 articles les mieux notés.
 
 ## État final de chaque article
 

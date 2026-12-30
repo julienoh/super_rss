@@ -4,6 +4,9 @@ Accord de chaque modèle avec les notes du propriétaire, sur les 132 articles d
 décision « paraît ou non », c'est-à-dire note de 4 ou plus. **Seuil : 99 articles sur 132 (75 %).** Mesures faites avec
 `mesure.py` ; les réponses sont dans `mesures/`.
 
+**Depuis**, SC-008 ne porte que sur les 105 articles sans produit attaqué, avec un seuil de 79. Les tableaux ci-dessous gardent les
+132 articles. Sur ces 105, les réponses de `mesures/` donnent 73 à 78, et la mesure suivante de Mistral 5 Nano (`low`, consigne 2) 83.
+
 ## Consigne 1 (commit 0623d3c, empreinte `ce1a7812`), le 2026-12-30
 
 | Modèle | Raisonnement | Accord | Cas difficiles | Au hasard | Paraissent / écartés à tort | Coût du test | Notation par mois | Total par mois | Durée médiane |

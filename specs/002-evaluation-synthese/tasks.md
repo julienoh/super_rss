@@ -238,3 +238,8 @@ lisible, il faut aussi l'US2 et l'US3, de même priorité : sans l'US3, aucun ap
 ## Phase 10: Convergence
 
 - [X] T049 Dans `sujets.py`, ne pas relever la note d'un sujet selon ses sources quand le regroupement a échoué, même si des articles mis à jour y sont réunis par leur adresse, et ajouter à `tests/test_sujets.py` le cas de deux articles notés 3, mis à jour, de sources différentes et du même sujet publié : après une erreur 500, ils forment un seul sujet noté 3, donc archivé, per FR-025 et cas limite « Regroupement en échec » (contradicts)
+
+## Phase 11: Suites des essais (T048)
+
+- [X] T050 Passer les lots de synthèse de 20 à 10 articles au plus, donc 25 lots et 446 appels au plus par run : `reglages.py`, `tests/test_sujets.py`, `spec.md` (FR-005, FR-011, SC-001) et les documents de conception. Les tâches plus haut gardent les valeurs d'origine (20, 14 et 435)
+- [X] T051 Restreindre SC-008 aux 105 articles sans produit attaqué, dans `docs/jeu-reference/mesure.py`, `spec.md` et les documents qui citent le critère

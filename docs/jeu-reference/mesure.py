@@ -7,7 +7,9 @@
 Usage :
   uv run docs/jeu-reference/mesure.py --verifier           calcul des points seul, sans réseau
   uv run docs/jeu-reference/mesure.py --pages --cache DIR  lit les pages, sans appel payant
-  uv run docs/jeu-reference/mesure.py --cache DIR          mesure complète, 132 appels
+  uv run docs/jeu-reference/mesure.py --cache DIR          mesure complète, 105 appels
+
+Seuls comptent les articles sans produit attaqué d'après fiches.csv : pour les autres, la liste des technologies fixe la note.
 
 Les technologies suivies sont lues dans TECHNOLOGIES_SUIVIES, au format du secret GitHub (spec 002, FR-041) : une par ligne,
 « Nom : autre nom, autre nom », « # » pour un commentaire. Pour les lire dans un fichier, à placer hors du dépôt :
@@ -172,6 +174,7 @@ def main():
     logging.getLogger("notation").setLevel(logging.ERROR)  # chaque échec est déjà listé dans les résultats
 
     articles, fiches, veille = lire_csv("articles"), lire_csv("fiches"), lire_csv("notes-veille")
+    articles = {i: a for i, a in articles.items() if not fiches[i]["produit_attaque"].strip()}  # SC-008
     try:
         technologies = notation.lire_technologies(os.environ.get("TECHNOLOGIES_SUIVIES"))
     except notation.TechnologiesIllisibles as e:

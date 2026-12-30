@@ -5,7 +5,7 @@
 ## Summary
 
 Lire la page de chaque article, le noter par points d'après les réponses d'un LLM, regrouper les articles d'un même
-événement, puis rédiger une synthèse par sujet, avec 435 appels et 1 $ au plus par run.
+événement, puis rédiger une synthèse par sujet, avec 446 appels et 1 $ au plus par run.
 
 Approche : quatre modules et une seule dépendance de plus. Le LLM répond à des questions ; le code calcule les notes, compte les
 sources, choisit les sujets et contrôle chaque réponse. Le calcul et l'extraction viennent de `mesure.py`, déjà éprouvé sur le
@@ -27,7 +27,7 @@ jeu de référence, qui les importera ensuite.
 
 **Performance Goals**: dernière page ouverte avant 8 minutes, dernière notation lancée avant 20, dernier appel avant 25
 
-**Constraints**: 435 appels et 1 $ par run, 10 appels en même temps, 60 s par appel, 15 s et 3 Mo par page
+**Constraints**: 446 appels et 1 $ par run, 10 appels en même temps, 60 s par appel, 15 s et 3 Mo par page
 
 **Scale/Scope**: environ 150 articles par jour, 257 au premier run (mesure du 2026-12-30), 400 au plus
 

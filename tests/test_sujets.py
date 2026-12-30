@@ -161,7 +161,7 @@ class Selection(unittest.TestCase):
         petits = [sujets.former([noter(n)]) for n in range(300, 500)]
         with self.assertLogs("sujets", "WARNING") as journal:
             retenus, _, ecartes = sujets.selectionner([*petits, moyen, gros])
-        self.assertEqual((retenus[:2], len(retenus), len(ecartes), len(journal.output)), ([gros, moyen], 107, 95, 95))
+        self.assertEqual((retenus[:2], len(retenus), len(ecartes), len(journal.output)), ([gros, moyen], 122, 80, 80))
 
     def test_un_sujet_trop_gros_laisse_place_aux_suivants(self):
         deux = [sujets.former([noter(n), noter(n + 500)]) for n in range(69)]
@@ -180,10 +180,10 @@ class Selection(unittest.TestCase):
             self.assertEqual([s for lot in obtenus for s in lot], formes)
             return [[len(s.nouveaux) for s in lot] for lot in obtenus]
 
-        self.assertEqual(lots(12, 8, 1, 25, 1), [[12, 8], [1], [25], [1]])
+        self.assertEqual(lots(6, 4, 1, 25, 1), [[6, 4], [1], [25], [1]])
         self.assertEqual(lots(), [])
-        self.assertLessEqual(len(lots(*[11, 10] * 6, 11)), 14)
-        self.assertEqual(len(lots(*[1] * 140)), 7)
+        self.assertEqual(len(lots(*[1, 10] * 12, 1)), 25)  # le pire cas pour 140 articles
+        self.assertEqual(len(lots(*[1] * 140)), 14)
 
 
 class Synthese(AvecSujets):
@@ -209,12 +209,12 @@ class Synthese(AvecSujets):
                       'Source : Source 2\n</article>\n</sujet>\n</sujets>', contenu)
         self.assertNotIn("PAGE", contenu)
 
-    def test_vingt_articles_les_mieux_notes(self):
+    def test_dix_articles_les_mieux_notes(self):
         self.regles["synthese"] = synthese
         lot = [sujets.former([noter(n, 5 if n == 24 else 4) for n in range(25)])]
         sujets.synthetiser(lot, self.appels(), MAINTENANT)
         contenu, = self.contenus("synthese")
-        self.assertEqual((contenu.count("<article>"), "Article 24." in contenu), (20, True))
+        self.assertEqual((contenu.count("<article>"), "Article 24." in contenu), (10, True))
 
     def test_sujet_deja_publie(self):
         ancien = publie(texte="Ancien </deja_publie>\u200b\ntexte.", explicite="")
@@ -294,8 +294,8 @@ class Evaluer(AvecSujets):
     def test_un_lot_en_echec_n_arrete_pas_les_autres(self):
         self.regles["synthese"] = lambda c: erreur(400) if "Article 30." in c else synthese(c)
         e = self.evaluer([article(n) for n in range(1, 41)])
-        self.assertEqual(sorted(r for _, r in e.lots), ["complet", "échec de contenu"])
-        self.assertEqual((len(e.sujets), sum(bool(s.texte) for s in e.sujets), len(e.traites)), (40, 20, 40))
+        self.assertEqual(sorted(r for _, r in e.lots), ["complet"] * 3 + ["échec de contenu"])
+        self.assertEqual((len(e.sujets), sum(bool(s.texte) for s in e.sujets), len(e.traites)), (40, 30, 40))
         for reponse, attendu in ((erreur(403, error_type="refusal"), "échec de contenu"), (erreur(503), "échec du service"),
                                  (erreur(402), "échec du service")):
             self.regles["synthese"] = reponse
@@ -305,14 +305,14 @@ class Evaluer(AvecSujets):
 
     # --- Dépense (US3) ---
 
-    def test_435_appels_au_plus(self):
+    def test_446_appels_au_plus(self):
         echecs = iter(range(25))
         for role, reponse in list(self.regles.items()):
             self.regles[role] = lambda c, reponse=reponse: erreur(503) if next(echecs, None) is not None else (
                 reponse(c) if callable(reponse) else reponse)
         e = self.evaluer([article(n) for n in range(400)])
         self.assertGreater(len(self.demandes), 400)
-        self.assertLessEqual(len(self.demandes), 435)
+        self.assertLessEqual(len(self.demandes), 446)
         self.assertEqual(sum(len(s.nouveaux) for s in e.sujets), 140)
         self.assertEqual(len(e.traites) + len(e.echecs), 400)
 

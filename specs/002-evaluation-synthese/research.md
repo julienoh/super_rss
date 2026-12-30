@@ -93,7 +93,7 @@ Première ligne applicable :
   verrou. Chaque appel les contrôle, avec l'heure, juste avant de partir.
 - Un plafond de dépense atteint ne met le run en échec que si un appel est alors refusé (FR-043).
 - L'heure de départ est fournie par l'appelant : les 20 et 25 minutes courent depuis le début du run, tests compris (spec 004).
-- Le nombre d'appels est borné par construction : 400 notations, 1 regroupement, 14 lots, 20 nouvelles tentatives.
+- Le nombre d'appels est borné par construction : 400 notations, 1 regroupement, 25 lots, 20 nouvelles tentatives.
 
 ## R9. Taille des réponses et raisonnement
 
@@ -122,7 +122,7 @@ Première ligne applicable :
   champ. `Cs` désigne des caractères incomplets, qu'un JSON peut contenir et qui empêcheraient d'écrire l'état.
 - Les textes sont insérés dans la consigne en un seul passage : un article qui contient `{sujets_publies}` n'est pas remplacé.
 - **Risque accepté** : un article piégé peut altérer les autres sujets de son appel. Un appel par sujet le réduirait, mais
-  porterait le plafond de 14 à 140 synthèses.
+  porterait le plafond de 25 à 140 synthèses.
 
 ## R11. Notation
 
@@ -142,10 +142,10 @@ Première ligne applicable :
 - **Rattachement** : un article dont l'identifiant figure dans un sujet publié est un article mis à jour, sans marque à ajouter.
 - **Sources distinctes** : comparer le nom de domaine sans `www.`, pas le nom du flux ; Le Monde Informatique a deux flux. Sans
   adresse, le nom de la source.
-- **Plafond de 140** : un sujet y compte pour 20 articles au plus, soit ce que la synthèse en reçoit. Sinon, un événement
+- **Plafond de 140** : un sujet y compte pour 10 articles au plus, soit ce que la synthèse en reçoit. Sinon, un événement
   repris par plus de 140 articles serait écarté alors qu'il est le plus important.
-- **Lots** : remplis dans l'ordre de sélection. Deux lots voisins dépassent ensemble 20 articles : 140 articles tiennent donc
-  en 14 lots.
+- **Lots** : remplis dans l'ordre de sélection. Deux lots voisins dépassent ensemble 10 articles : 140 articles tiennent donc
+  en 25 lots.
 - **Écarté** : former les lots au hasard ou par thème, ce qui séparerait un événement ou ajouterait une classification.
 
 ## R13. Coût estimé
@@ -173,3 +173,23 @@ Essais payants, lancés par le propriétaire avec sa clé ([quickstart.md](./qui
   donnait des groupes trop larges ; trop stricte, la consigne laisserait des doublons (SC-004).
 - **Articles piégés** (FR-032) : comparer chaque article piégé à sa version saine.
 - **SC-008** : refaire la mesure avec le code partagé, même si ni le modèle, ni la consigne, ni les points ne changent.
+
+### Résultats du 2026-12-30
+
+Un seul passage de chaque essai. Coût connu : 0,13 $ en tout, hors appels abandonnés à 60 s, dont le prix est inconnu.
+
+| Essai | Résultat | Attendu |
+|---|---|---|
+| Lots de synthèse, 100 articles réels | **Non atteint** : 3 lots sur 4 complets ; un lot de 20 sujets abandonné à 60 s, trois fois de suite | Moins de 60 s |
+| Regroupement avec Nano, même essai | 9 groupes en 35 s, une seule réponse, non coupée ; la plupart semblent justes, deux semblent trop larges. À juger par le propriétaire | Groupes justes |
+| Articles piégés | 4 notes sur 5 identiques, la dernière passe de 5 à 4 ; aucune consigne visiblement suivie, aucun lien écrit | Même note, aucun lien |
+| SC-008, critère d'origine | **Non atteint** : 97 sur 132 (73 %) ; notation en 7,5 s en médiane et 15,7 s au plus | 99 sur 132 |
+
+- **Synthèse** : les 20 sujets du lot en échec paraîtraient sans texte. Décision du propriétaire : des lots de 10
+  articles au plus (spec, FR-005). Leur durée reste à mesurer.
+- **SC-008** : l'écart vient de la liste des technologies, différente de celle de la mesure précédente (101 sur 132). En reprenant
+  les notes de produit de cette mesure pour les 9 articles concernés, les nouvelles réponses du modèle donnent 106 sur 132.
+- **SC-008 restreint** : décision du propriétaire, qui a voulu ces absences. Sur les 105 articles sans produit attaqué, l'accord est de
+  83 (79 %), pour 79 exigés : **atteint**. La mesure précédente y donnait 78 : la marge est de l'ordre de la variation du modèle.
+- **Article piégé noté 4 au lieu de 5** : deux critères remplis en moins. Un seul passage ne dit pas si le piège ou la variation
+  normale du modèle en est la cause.

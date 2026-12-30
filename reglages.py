@@ -38,7 +38,7 @@ RESUME_MAX = 1_000  # caractères du résumé du flux qui remplace une fiche abs
 TEXTE_MAX = 12_000  # caractères du texte d'un article transmis à la notation (spec 002, FR-020)
 
 ARTICLES_SYNTHESE = 140  # nouveaux articles synthétisés au plus par run (spec 002, FR-011)
-ARTICLES_PAR_LOT = 20  # articles au plus par appel de synthèse, donc par sujet (spec 002, FR-005)
+ARTICLES_PAR_LOT = 10  # articles au plus par appel de synthèse, donc par sujet (spec 002, FR-005)
 JOURS_SUJETS = 14  # jours de mémoire d'un article paru dans un bulletin (spec 002, FR-027)
 
 PAGES_SIMULTANEES = 10  # pages lues en même temps (spec 002, FR-022)

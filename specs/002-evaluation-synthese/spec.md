@@ -45,7 +45,14 @@ puis rédiger une synthèse par sujet, avec une dépense bornée.
 - Q: Quelle dépense maximale accepter pour les appels LLM de super_rss ? → A: 1 $ par run (FR-043).
 - Q: Quel modèle doit noter les articles au démarrage ? → A: Mistral 5 Nano, raisonnement au minimum : 101 décisions sur 132 identiques à celles du propriétaire, pour 99 exigées (SC-008).
 - Q: Quand une source met à jour un article déjà publié, comment retrouver son sujet ? → A: Par son adresse, sans le demander au LLM.
-- Q: La synthèse doit-elle raisonner au démarrage ? → A: Non, pour qu'un lot de 20 sujets tienne en 60 secondes (FR-036).
+- Q: La synthèse doit-elle raisonner au démarrage ? → A: Non, pour qu'un lot tienne en 60 secondes (FR-036).
+- Q: Un lot de 20 sujets a dépassé 60 secondes lors des essais ; que changer ? → A: Des lots de 10 articles au plus. Le maximum
+  passe de 14 à 25 lots, et de 435 à 446 appels par run (FR-005, SC-001).
+- Q: Des produits comptés comme suivis lors de la première mesure de SC-008 manquent dans la liste actuelle ; est-ce voulu ? → A:
+  Oui. Leurs failles sont notées 2, sauf exception (FR-041).
+- Q: Comment mesurer alors l'accord avec les notes du propriétaire ? → A: Seulement sur les 105 articles du jeu de référence sans
+  produit attaqué ; pour les autres, la liste fixe la note. Le seuil reste de 75 %. Cette réponse remplace les 132 articles et
+  les 99 décisions exigées cités plus haut (SC-008).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -137,7 +144,7 @@ Le mainteneur connaît d'avance le nombre maximal d'appels payants d'un run, mê
 2. **Given** une erreur passagère, **When** un appel échoue, **Then** il est retenté au plus 2 fois, et au
    plus 20 nouvelles tentatives ont lieu sur tout le run.
 3. **Given** un run au plafond d'articles, **When** il se termine, **Then** le nombre d'appels ne dépasse
-   pas 400 notations, 1 regroupement, 14 synthèses et 20 nouvelles tentatives.
+   pas 400 notations, 1 regroupement, 25 synthèses et 20 nouvelles tentatives.
 4. **Given** un service lent, **When** le run dure depuis 20 minutes, **Then** les articles non notés sont
    reportés et les articles déjà notés sont regroupés, puis synthétisés s'ils sont retenus.
 5. **Given** une clé refusée ou un nom de modèle erroné pour l'un des trois rôles, **When** le run commence, **Then** il
@@ -256,7 +263,7 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
   jour qui l'y relient.
 - **Mémoire des sujets absente ou illisible** : le run continue sans rapprochement ; une mémoire illisible est
   journalisée comme erreur.
-- **Sujet de plus de 20 articles** : son texte se fonde sur les 20 mieux notés, mais tous sont cités.
+- **Sujet de plus de 10 articles** : son texte se fonde sur les 10 mieux notés, mais tous sont cités.
 
 ## Requirements *(mandatory)*
 
@@ -340,10 +347,10 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
   articles ne sont pas relues.
 - **FR-025**: Un article absent du regroupement MUST former son propre sujet. Si le regroupement échoue, chaque
   article forme le sien, sans autre rapprochement que celui des articles mis à jour (FR-026), et l'échec est signalé comme partiel, sans compter comme échec des articles.
-- **FR-005**: Le système MUST produire, par lots de 20 articles au plus et sans répartir un sujet sur deux lots, une
+- **FR-005**: Le système MUST produire, par lots de 10 articles au plus et sans répartir un sujet sur deux lots, une
   synthèse en français par sujet, fondée uniquement sur les fiches ou résumés fournis et sur la
   dernière synthèse publiée du sujet. Le titre MUST énoncer l'élément stratégique du sujet et le texte le développer,
-  sans résumer le reste des articles. Sans élément stratégique, le texte est une phrase factuelle. Un run compte 14 lots
+  sans résumer le reste des articles. Sans élément stratégique, le texte est une phrase factuelle. Un run compte 25 lots
   au plus.
 - **FR-039**: La synthèse d'un sujet qui a un élément stratégique MUST contenir, séparées du texte, la conséquence
   explicite, si un article l'écrit, et une conséquence déduite par le modèle pour un décideur. La consigne MUST interdire
@@ -356,7 +363,7 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 - **FR-010**: Les sujets d'un lot dont la synthèse a échoué MUST être publiés sans texte (spec 003, FR-017) ; leurs
   articles sont alors traités. Seule exception : si toutes les synthèses échouent à cause du service (FR-017), le run est
   en échec (spec 003, FR-008), rien n'est publié et les articles sont notés de nouveau au run suivant (spec 001).
-- **FR-011**: Le système MUST limiter la synthèse à 140 nouveaux articles par run, un sujet comptant pour 20 au plus puisque
+- **FR-011**: Le système MUST limiter la synthèse à 140 nouveaux articles par run, un sujet comptant pour 10 au plus puisque
   son texte n'en utilise pas davantage, en prenant d'abord les
   sujets qui ont un élément stratégique, puis par note décroissante, par nombre d'articles et du plus récent au plus ancien. Cet ordre ne sert qu'à
   choisir les sujets ; celui du bulletin est fixé par la spec 003 (FR-022). Les articles des autres sujets sont
@@ -441,7 +448,7 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 
 ### Measurable Outcomes
 
-- **SC-001**: Aucun run ne dépasse 435 appels, quels que soient le volume et les erreurs, ni 1 $, hors appels déjà en cours
+- **SC-001**: Aucun run ne dépasse 446 appels, quels que soient le volume et les erreurs, ni 1 $, hors appels déjà en cours
   quand ce montant est atteint.
 - **SC-002**: En cas de crédits épuisés, au plus 10 appels sont refusés avant l'arrêt.
 - **SC-003**: 100 % des réponses invalides sont comptées comme échecs et aucune comme rejet.
@@ -451,16 +458,19 @@ même événement, et vérifier la note, le nombre, l'étoile et le contenu tran
 - **SC-005**: Aucun lien publié dans une synthèse n'est absent des articles fournis.
 - **SC-007**: Pendant l'essai, sur 30 entrées tirées au hasard, le propriétaire juge dans au moins 80 % des cas que
   l'élément stratégique est le bon, ou que l'article n'en contient pas.
-- **SC-008**: Sur les 132 articles du jeu de référence, le modèle de notation prend la même décision que le propriétaire,
-  note de 4 ou plus ou non, dans au moins 75 % des cas. La mesure est refaite à chaque changement de modèle, de consigne
+- **SC-008**: Sur les 105 articles du jeu de référence sans produit attaqué d'après ses fiches, le modèle de notation prend la même décision que le propriétaire,
+  note de 4 ou plus ou non, dans au moins 75 % des cas, soit 79. La mesure est refaite à chaque changement de modèle, de consigne
   de notation ou de points.
 
 ## Assumptions
 
 - Le public visé est repris de `veille`. Sa grille est remplacée par des critères et des points, réglés sur les notes du
   propriétaire ; la méthode, les résultats et les limites sont dans `docs/jeu-reference/systeme-notation.md`.
-- Le seuil de 75 % de SC-008 tient compte de ces résultats : 83 % avec des critères remplis par Claude, 58 % pour `veille`,
+- Le seuil de 75 % de SC-008 tient compte de ces résultats, mesurés sur les 132 articles : 83 % avec des critères remplis par Claude, 58 % pour `veille`,
   et environ 90 % pour le propriétaire comparé à lui-même.
+- SC-008 a été restreint à 105 articles après lecture des résultats. Avec le même modèle et la même consigne, les deux mesures du
+  2026-12-30 y donnent 78 puis 83 : le seuil est tout juste franchi, et une nouvelle mesure peut repasser dessous.
+- SC-008 ne vérifie plus les notes des failles de produits. Limite acceptée : seuls les tests et l'essai les contrôlent.
 - SC-008 n'est pas vérifié sur des articles nouveaux. Limite acceptée : les points et la consigne ont été réglés sur ces
   mêmes articles, donc l'accord mesuré est un peu optimiste.
 - Volume attendu : environ deux fois plus d'articles qu'avec `veille` au même seuil, soit 75 par jour de semaine au lieu

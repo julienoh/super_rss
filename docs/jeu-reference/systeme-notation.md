@@ -71,4 +71,4 @@ Le propriétaire a choisi de relever la note quand plusieurs sources reprennent 
 - **Technologies suivies déduites des notes** : le propriétaire doit compléter la liste secrète. Une technologie oubliée
   donne 2 à ses failles.
 - **Critères remplis par Claude**, en connaissant les 98 premières notes : le futur modèle peut répondre autrement. Il
-  devra atteindre 75 % sur ce jeu avant la bascule (spec 002, SC-008).
+  devra atteindre 75 % sur les articles de ce jeu sans produit attaqué avant la bascule (spec 002, SC-008).

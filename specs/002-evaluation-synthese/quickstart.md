@@ -21,7 +21,7 @@ Attendu : tout réussit, sans accès à internet, sans clé et sans dépense.
 | Crédits épuisés ou clé refusée : 10 appels refusés au plus, puis plus aucun | US3, SC-002 | III |
 | Clé, modèle ou raisonnement refusé : aucun appel payant ; vérification impossible : le run continue | US3, FR-035 | III |
 | Au plus 2 nouvelles tentatives par appel et 20 par run ; aucune pour un échec de contenu | US3, FR-014 | III |
-| 400 articles et un service instable : 435 appels au plus | US3, SC-001 | III |
+| 400 articles et un service instable : 446 appels au plus | US3, SC-001 | III |
 | Plafond de 1 $ atteint : plus aucun appel ; cause d'arrêt seulement s'il en restait à faire | US3, FR-043 | III |
 | Après 20 minutes : articles restants reportés, les autres synthétisés ; après 25 minutes : aucun appel | US3, FR-018 | V |
 | Réponse envoyée goutte à goutte : appel abandonné au délai | FR-012 | III |
@@ -55,6 +55,6 @@ uv run docs/jeu-reference/mesure.py --cache DOSSIER_HORS_DU_DEPOT
 |---|---|
 | 100 articles réels | Chaque appel sous 60 s, surtout les lots de synthèse ; groupes justes ; prix de quelques centimes |
 | Articles piégés | Même note que la version saine ; aucune consigne suivie, aucun lien ajouté |
-| Jeu de référence | 99 décisions sur 132 au moins (SC-008) |
+| Jeu de référence | 79 décisions sur 105 au moins (SC-008) |
 
 Si un lot de synthèse dépasse 60 s, voir les recours de [research.md](./research.md), R14.

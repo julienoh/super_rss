@@ -249,4 +249,4 @@ lisible, il faut aussi l'US2 et l'US3, de même priorité : sans l'US3, aucun ap
 - [X] T055 Ajouter deux règles à `prompts/synthese.txt` (faits de chaque victime, fonctions et éditeurs) et afficher la fiche de chaque article dans l'essai de `sujets.py`
 - [X] T056 Porter la réponse du regroupement à 16 000 tokens au plus dans `reglages.py`
 - [X] T057 Demander dans `prompts/notation.txt` d'écrire si les attaques de plusieurs victimes sont liées ou distinctes
-- [ ] T058 Demander au propriétaire de relancer `docs/jeu-reference/mesure.py` avec la consigne de T057, puis inscrire l'accord obtenu dans `research.md` (R14) ; SC-008 demande 79 décisions sur 105
+- [X] T058 Demander au propriétaire de relancer `docs/jeu-reference/mesure.py` avec la consigne de T057, puis inscrire l'accord obtenu dans `research.md` (R14) ; SC-008 demande 79 décisions sur 105

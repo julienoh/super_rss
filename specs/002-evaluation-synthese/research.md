@@ -239,4 +239,12 @@ Cinquième et dernier essai, le 2026-12-30, sur 100 articles réels (0,09 $) et 
 - **Articles piégés** : **atteint, validé par le propriétaire**. 5 notes sur 5 identiques, aucune consigne suivie, aucun lien ajouté.
 - **Synthèses** : 1 fausse repérée sur 41, en les comparant à leurs fiches. Elle relie encore Monoprix au prestataire de Canal+, malgré
   la règle ajoutée. Une source écrit « cyberattaques distinctes », mais aucune fiche ne le reprend. Décision du propriétaire : le
-  demander dans `prompts/notation.txt`. Effet sur les synthèses et sur les notes à mesurer (T058).
+  demander dans `prompts/notation.txt`. Effet sur les synthèses à vérifier au prochain essai réel.
+
+Mesure de SC-008 avec cette consigne, le 2026-12-30, 3 passages sur les 105 articles (0,13 $) :
+
+- **Accord** : 76, 81 et 82, soit 79,7 en moyenne pour 79 exigés : **atteint de justesse**. Les deux mesures d'avant donnaient 78 et 83,
+  soit 80,5 : aucune baisse démontrée. La règle, garder la phrase si la moyenne atteint 79, était fixée avant les deux derniers passages.
+- **Variation** : 7 décisions séparent les passages extrêmes. Le seuil est proche du niveau moyen du modèle : un seul passage peut donc
+  l'atteindre ou le manquer par hasard. Comparer des moyennes de plusieurs passages.
+- **Fiches** : au premier passage, au moins six fiches précisent que des incidents sont distincts ou sans lien établi.

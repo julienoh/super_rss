@@ -7,8 +7,8 @@ rejoint sa spec, et son historique rejoint `CHANGELOG.md`.
 
 - **Technologies suivies** : liste à compléter par le propriétaire et à placer dans un secret GitHub, sans jamais la commiter
   (spec 002, FR-041). Une technologie oubliée donne 2 à ses failles.
-- **Consigne de notation** : relancer la mesure sur les 105 articles de référence, car la phrase sur les victimes multiples peut
-  changer des notes ; vérifier aussi, au prochain essai réel, qu'une synthèse ne relie plus des attaques distinctes (`research.md`, R14).
+- **Attaques distinctes** : vérifier au prochain essai réel qu'une synthèse ne relie plus des attaques distinctes, comme celles de
+  Canal+ et de Monoprix (`research.md`, R14).
 
 ## Questions ouvertes
 

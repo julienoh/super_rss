@@ -5,6 +5,13 @@ Historique des changements du projet et des amendements de la
 
 ## Non publié
 
+### 2026-12-31 — Exploitation et audit codés
+
+- **Run complet** : `run.py` enchaîne toutes les étapes, enregistre le résultat même en échec, et reconnaît un créneau en trop (spec 004).
+- **Audit** : `audit.py` écrit un journal public par run et la liste des runs, purgés après 30 jours (spec 004).
+- **GitHub Actions** : `tests.yml` lance les tests à chaque push, `digest.yml` produit et met en ligne le digest. Reste l'essai réel.
+- **Réponses coupées** : chaque appel au LLM garde cette information, pour le journal.
+
 ### 2026-12-31 — Plan de l'exploitation
 
 - **Plan** : quatrième et dernier plan écrit, pour la spec 004 (`specs/004-exploitation-bascule/plan.md`).

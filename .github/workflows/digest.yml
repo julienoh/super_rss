@@ -1,0 +1,95 @@
+name: Digest
+
+# Contrat : specs/004-exploitation-bascule/contracts/execution.md
+on:
+  schedule:  # minutes creuses : GitHub retarde ou saute surtout les runs prévus à l'heure pile
+    - cron: "17 6,8,10 * * *"
+      timezone: "Europe/Paris"
+    - cron: "47 11 * * *"
+      timezone: "Europe/Paris"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: digest
+  queue: max  # sinon, un créneau annulerait un run à la demande déjà en attente
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    outputs:
+      resultat: ${{ steps.run.outputs.resultat }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}  # tête de la branche : un run mis en attente doit voir l'état du précédent
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: La journée attend-elle encore son digest ?
+        id: creneau
+        if: github.event_name == 'schedule'
+        run: python run.py creneau
+      - name: Tests
+        if: steps.creneau.outputs.utile != 'non'
+        run: python -m unittest discover -s tests
+      - name: Digest
+        id: run
+        if: steps.creneau.outputs.utile != 'non'
+        timeout-minutes: 28
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          TECHNOLOGIES_SUIVIES: ${{ secrets.TECHNOLOGIES_SUIVIES }}
+        run: python run.py
+      - name: Enregistrer l'état, le flux et les journaux
+        if: steps.run.outputs.resultat != ''
+        env:
+          BRANCHE: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all etat.json site
+          git commit -m "Enregistrer le run"
+          git pull --rebase origin "$BRANCHE"
+          git push origin "HEAD:refs/heads/$BRANCHE"
+
+  mise_en_ligne:
+    needs: digest
+    if: needs.digest.outputs.resultat != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          name: github-pages-${{ github.run_attempt }}  # deux archives de même nom empêcheraient de relancer la tâche
+          path: site
+      - id: pages
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+
+  verdict:
+    needs: digest
+    if: needs.digest.outputs.resultat == 'échec'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          echo "::error title=Digest en échec::La cause est dans l'alerte du flux et dans le journal du run."
+          exit 1

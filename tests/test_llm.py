@@ -58,6 +58,7 @@ class Appels(AvecLLM):
 
     def test_reponse_coupee_vide_ou_refusee(self):
         self.assertEqual(self.demander(Reponse("début", fin="length")), ("début", True))
+        self.assertTrue(self.a.detail[0].coupee)
         for reponse in (Reponse(" "), Reponse("", fin="length"), Reponse("x", fin="content_filter")):
             with self.subTest(reponse), self.assertRaises(EchecContenu):
                 self.demander(reponse)

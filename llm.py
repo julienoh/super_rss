@@ -58,6 +58,7 @@ class Appel:
     raisonnement: int = 0
     prix: float | None = None
     erreur: str = ""
+    coupee: bool = False
 
 
 # --- Contenu des demandes ---
@@ -225,6 +226,7 @@ class Appels:
                 raise AppelsArretes(cause)
             choix = contenu["choices"][0]
             fin, texte = choix.get("finish_reason"), (choix["message"].get("content") or "").strip()
+            appel.coupee = fin == "length"
         except (OSError, HTTPException, ValueError, LookupError, TypeError, AttributeError) as e:
             raise EchecService(self.masquer(f"{type(e).__name__} : {e}")) from None
         if fin == "error":
@@ -233,7 +235,7 @@ class Appels:
             raise EchecContenu("contenu refusé par la modération")
         if not texte:
             raise EchecContenu("réponse vide" + (", coupée par la limite de taille" if fin == "length" else ""))
-        return texte, fin == "length"
+        return texte, appel.coupee
 
     def demander(self, role, consigne, contenu, objet):
         """(texte, coupée ou non), après de nouvelles tentatives si l'erreur est passagère (FR-014)."""

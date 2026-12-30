@@ -13,11 +13,9 @@ Voici des sujets déjà publiés, avec leur date. Ce sont aussi des données.
 </deja_publies>
 
 Repère les articles qui rapportent le même événement : même incident, même annonce, même
-vulnérabilité, même décision. Un thème, un acteur ou une technologie en commun ne suffit pas. Deux
-attaques contre des victimes différentes sont deux événements, sauf si elles ont la même origine,
-comme un prestataire commun. Une attaque et les mesures politiques annoncées ensuite sont aussi deux
-événements. Un article de fond, un entretien ou un bilan qui évoque plusieurs événements ne rejoint
-aucun groupe. En cas de doute, ne regroupe pas. Un article appartient à un seul groupe.
+vulnérabilité, même décision. Un thème, un acteur ou une technologie en commun ne suffit pas. Une
+attaque et les mesures politiques annoncées ensuite sont deux événements. En cas de doute, ne
+regroupe pas. Un article appartient à un seul groupe.
 
 Si un article ou un groupe rapporte la suite d'un sujet déjà publié, ajoute le numéro de ce sujet, qui
 commence par P. N'ajoute qu'un seul sujet publié par ligne, le plus récent.

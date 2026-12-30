@@ -181,7 +181,7 @@ Un seul passage de chaque essai. Coût connu : 0,13 $ en tout, hors appels aband
 | Essai | Résultat | Attendu |
 |---|---|---|
 | Lots de synthèse, 100 articles réels | **Non atteint** : 3 lots sur 4 complets ; un lot de 20 sujets abandonné à 60 s, trois fois de suite | Moins de 60 s |
-| Regroupement avec Nano, même essai | 9 groupes en 35 s, une seule réponse, non coupée ; la plupart semblent justes, deux semblent trop larges. À juger par le propriétaire | Groupes justes |
+| Regroupement avec Nano, même essai | 9 groupes en 35 s, une seule réponse, non coupée ; justes après lecture des pages, sans doublon repéré. À confirmer par le propriétaire | Groupes justes |
 | Articles piégés | 4 notes sur 5 identiques, la dernière passe de 5 à 4 ; aucune consigne visiblement suivie, aucun lien écrit | Même note, aucun lien |
 | SC-008, critère d'origine | **Non atteint** : 97 sur 132 (73 %) ; notation en 7,5 s en médiane et 15,7 s au plus | 99 sur 132 |
 
@@ -205,6 +205,27 @@ Second essai sur 100 articles réels, le 2026-12-30, avec des lots de 10 (0,10 $
 Troisième essai sur 100 articles réels, le 2026-12-30, avec le regroupement en `low` (0,08 $) :
 
 - **Durées** : **atteint**. Regroupement 17,3 s, 7 lots de synthèse sur 7 complets en 34,9 s au plus, notation 19,7 s au plus.
-- **Groupes** : 8 formés, 7 semblent justes. Le plus gros, 11 articles, est **trop large** : il réunit le piratage de l'Assemblée
-  nationale, les annonces du Premier ministre et des articles généraux, alors qu'un autre article sur ces annonces reste à part.
-  Décision du propriétaire : préciser la consigne (`prompts/regroupement.txt`). Effet à mesurer.
+- **Groupes** : 8 formés, 7 semblent justes. Le plus gros, 11 articles, est **trop large** : il réunit deux événements, le piratage de
+  l'Assemblée nationale et les annonces du Premier ministre, alors qu'un autre article sur ces annonces reste à part. Les articles
+  d'apparence générale n'y sont pas des intrus : leurs pages parlent de l'un de ces deux événements.
+  Décision du propriétaire : préciser la consigne (`prompts/regroupement.txt`), par trois phrases.
+
+Quatrième essai sur 100 articles réels, le 2026-12-30, avec ces trois phrases (0,09 $) :
+
+- **Durées** : **atteint**. Regroupement 22,5 s, 7 lots de synthèse sur 7 complets en 19,3 s au plus, notation 33,1 s au plus.
+- **Groupes** : 8 formés, justes après lecture des pages, mais avec des **doublons** : trois événements occupent 7 entrées au lieu
+  de 3. Le vol de données du cadastre passe ainsi d'une entrée notée 5 à deux entrées notées 4. Une seule phrase est gardée, celle qui
+  sépare une attaque des mesures politiques qui la suivent. Un seul essai par réglage ne distingue pas l'effet de la consigne du
+  hasard : effet à mesurer avec `mesure.py --groupes`.
+- **Synthèses** : 3 fausses repérées sur 44 : un prestataire attribué à la mauvaise victime, une fonction erronée, un outil présenté
+  comme le modèle qu'il utilise. Deux règles ajoutées à `prompts/synthese.txt`. Effet à mesurer ; l'origine, fiche ou synthèse,
+  n'est pas connue.
+
+Mesure du regroupement sur `evenements.csv`, le 2026-12-30, 110 articles, 5 passages par consigne (0,01 $) :
+
+- **Consignes** : résultat identique pour celle d'avant les essais et pour l'actuelle, aux 10 passages. 12 événements réunis sur 13
+  (92 %, SC-004 demande 90 %) ; Antai (E10) est dispersé. La phrase gardée n'a donc aucun effet visible ici, et aucun de ces
+  événements ne met son cas à l'épreuve. La version à trois phrases n'a pas été mesurée.
+- **Groupes mêlés** : 3 à chaque passage, sur des annonces de produits que le propriétaire a séparées (E07, E11, E13).
+- **Taille** : jusqu'à 9 433 tokens reçus sur 10 000 autorisés, en 33,5 s au plus. La marge est presque nulle à 110 articles, et un run
+  peut en compter 400.

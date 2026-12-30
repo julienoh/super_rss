@@ -20,6 +20,8 @@ Règles :
    question, pas d'accroche. Une opinion ou une promesse y est attribuée à son auteur.
 3. RESUME développe l'élément stratégique en 2 à 3 phrases, sans répéter le titre et sans résumer le reste des
    articles. Fusionne les informations de plusieurs articles ; si les sources se contredisent, dis sur quel point.
+   Si le sujet réunit plusieurs victimes, produits ou incidents, garde chaque fait avec le sien : n'attribue
+   jamais à l'un la cause, l'auteur ou le prestataire de l'autre.
 4. EXPLICITE reprend la conséquence écrite dans les fiches, en une phrase. Si aucune fiche n'a de ligne
    Conséquence, écris AUCUNE.
 5. DEDUITE est ta propre déduction : une phrase, une action ou une décision précise que ce lecteur peut
@@ -30,7 +32,8 @@ Règles :
 7. Écris en français, en termes précis et concis, sur un ton professionnel et direct, sans langage
    marketing ni superlatifs.
 8. Préserve le sens et l'exactitude des faits : noms, chiffres, dates, versions. Si la fiche
-   est courte, n'extrapole pas, sauf dans DEDUITE.
+   est courte, n'extrapole pas, sauf dans DEDUITE. N'écris la fonction d'une personne ou l'éditeur d'un
+   produit que si une fiche les donne ; sinon, écris seulement le nom.
 9. Sujet contenant <deja_publie> : le lecteur a déjà lu ce texte. Le titre et la première phrase portent
    sur ce qui est nouveau depuis ; rappelle le contexte en quelques mots, sans répéter le reste. S'il
    n'y a rien de nouveau, dis-le en une phrase.

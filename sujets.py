@@ -342,7 +342,8 @@ def afficher(e):
         print(n.note or n.etat, n.article.source, n.article.titre, n.calcul or n.cause, n.lecture.origine, sep=" | ")
     for s in e.sujets:
         print(f"\n[{s.note}] {s.titre}\n{s.texte or '(sans texte)'}\nExplicite : {s.explicite}\nDéduite : {s.deduite}")
-        print(*(f"  - {n.article.source} : {n.article.titre}" for n in s.nouveaux), sep="\n")
+        for n in s.nouveaux:  # la fiche envoyée à la synthèse, pour savoir d'où vient une erreur
+            print("  -", decrire(n).replace("\n", "\n    "))
     print(f"\n{len(e.sujets)} sujets, {len(e.archives)} archivés, {len(e.ecartes)} écartés ; lots :", [r for _, r in e.lots],
           "; regroupement :", e.regroupement or "correct", "; arrêt :", e.arret or "aucun")
     print("Durées :", {etape: round(duree, 1) for etape, duree in e.durees.items()})

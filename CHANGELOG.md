@@ -11,8 +11,11 @@ Historique des changements du projet et des amendements de la
   compte 25 lots et 446 appels au plus, au lieu de 14 et 435. Le texte d'un sujet se fonde sur ses 10 articles les mieux notés, et
   un sujet compte pour 10 au plus dans le plafond de 140 (spec 002, FR-005, FR-011 et SC-001).
 - **Regroupement** : son raisonnement passe au minimum, car il a pris toute la taille de la réponse lors d'un essai (spec 002, FR-036).
-  Sa consigne sépare désormais les attaques sans origine commune, les mesures politiques qui suivent une attaque et les articles qui
-  évoquent plusieurs événements, car un groupe de l'essai suivant en mêlait plusieurs.
+  Sa consigne sépare désormais une attaque et les mesures politiques qui la suivent, car un groupe de l'essai suivant les mêlait.
+- **Synthèse** : sa consigne interdit d'attribuer à une victime la cause ou le prestataire d'une autre, et d'écrire une fonction ou un
+  éditeur absent des fiches, car trois synthèses de l'essai suivant étaient fausses.
+- **Mesure du regroupement** : `mesure.py --groupes` compare les groupes du modèle aux réponses du propriétaire sur les événements du jeu
+  de référence.
 - **Accord avec le propriétaire** : il se mesure sur les 105 articles de référence sans produit attaqué, au lieu de 132, car la liste
   des technologies fixe la note des autres. Le seuil reste de 75 % (spec 002, SC-008).
 

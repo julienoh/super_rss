@@ -8,6 +8,7 @@ Usage :
   uv run docs/jeu-reference/mesure.py --verifier           calcul des points seul, sans réseau
   uv run docs/jeu-reference/mesure.py --pages --cache DIR  lit les pages, sans appel payant
   uv run docs/jeu-reference/mesure.py --cache DIR          mesure complète, 105 appels
+  uv run docs/jeu-reference/mesure.py --groupes 5          regroupement, 5 appels, sans liste des technologies
 
 Seuls comptent les articles sans produit attaqué d'après fiches.csv : pour les autres, la liste des technologies fixe la note.
 
@@ -41,9 +42,11 @@ import llm
 import notation
 import pages
 import reglages
+import sujets
 from collecte import Article
 
 NOTE_MIN, SEUIL_ACCORD = reglages.NOTE_MIN, 0.75
+FICHES_REGROUPEMENT = JEU / "mesures" / "mistral-5-nano-raisonnement-low-consigne2.json"  # déjà payées
 
 
 # --- Données ---------------------------------------------------------------------------------------------------------
@@ -95,6 +98,64 @@ def interroger(article, lecture, technologies, appels):
     note, detail = noter(reponse, technologies)
     trouve = notation.passage_trouve(reponse.pop("passage"), f"{article.titre}\n{lecture.texte}")
     return {"reponse": reponse, "note": note, "detail": detail, "passage_trouve": trouve}
+
+
+# --- Regroupement, d'après les réponses du propriétaire (spec 002, SC-004) -----------------------------------------------
+
+def lire_etiquettes():
+    """Article -> événement. Un article que le propriétaire a séparé des autres garde son propre identifiant."""
+    etiquettes = {}
+    for evenement, e in lire_csv("evenements").items():
+        reunis = {"oui": e["articles"], "non": "", "en partie": e["commentaire"].split("pas")[0]}[e["meme_evenement"]]
+        reunis = re.findall(r"R\d+", reunis)
+        etiquettes |= {i: evenement if i in reunis else i for i in e["articles"].split()}
+    return etiquettes
+
+
+def lire_candidats():
+    """Les articles à regrouper, avec leur fiche. Suivi ou non, un produit attaqué vaut au moins 2 : la liste est inutile."""
+    reponses = json.loads(FICHES_REGROUPEMENT.read_text(encoding="utf-8"))["resultats"]
+    candidats = []
+    for i, a in lire_csv("articles").items():
+        reponse = reponses[i].get("reponse")
+        note = noter(reponse, [])[0] if reponse else 0
+        if note >= reglages.NOTE_REGROUPEMENT:
+            fiche = {c: reponse[c][:limite] for c, limite in reglages.FICHE.items()}
+            candidats.append(notation.Notation(Article(i, a["titre"], a["url"], a["resume"], None, a["source"]),
+                                               pages.Lecture("", "page", "", 0), note=note, **fiche))
+    return candidats
+
+
+def juger(groupes, etiquettes):
+    """(événements réunis, événements dispersés, groupes mêlés). Les articles sans étiquette ne comptent pas."""
+    groupes = [[i for i in g if i in etiquettes] for g in groupes]
+    membres = Counter(etiquettes[i] for g in groupes for i in g)
+    presents = Counter(e for g in groupes for e in {etiquettes[i] for i in g})
+    a_reunir = [e for e in membres if membres[e] > 1]
+    return (sorted(e for e in a_reunir if presents[e] == 1), sorted(e for e in a_reunir if presents[e] > 1),
+            [g for g in groupes if len({etiquettes[i] for i in g}) > 1])
+
+
+def mesurer_groupes(appels, essais):
+    etiquettes, candidats = lire_etiquettes(), lire_candidats()
+    with ThreadPoolExecutor(reglages.APPELS_SIMULTANES) as fils:
+        obtenus = list(fils.map(lambda _: sujets.regrouper(candidats, [], appels), range(essais)))
+    justes = total = meles = echecs = 0
+    for n, (formes, cause) in enumerate(obtenus, 1):
+        reunis, disperses, melanges = juger([[a.article.identifiant for a in s.nouveaux] for s in formes], etiquettes)
+        total += len(reunis) + len(disperses)
+        if cause:  # aucun groupe : l'essai compte comme une dispersion de tous les événements
+            echecs += 1
+            print(f"Essai {n} : ÉCHEC, {cause}")
+            continue
+        justes, meles = justes + len(reunis), meles + len(melanges)
+        print(f"Essai {n} : {len(reunis)}/{len(reunis) + len(disperses)} événements réunis ; dispersés : {' '.join(disperses) or 'aucun'} ; "
+              f"groupes mêlés : {' | '.join(' '.join(g) for g in melanges) or 'aucun'}")
+    detail = appels.detail
+    print(f"\nTOTAL : {justes}/{total} événements réunis ({justes / total:.0%}), {meles} groupe(s) mêlé(s), {echecs} échec(s), "
+          f"{len(candidats)} articles par essai")
+    print(f"Durée : {max(a.duree for a in detail):.1f} s au plus | tokens reçus : {max(a.recus for a in detail)} au plus | "
+          f"coût : {sum(a.prix or 0 for a in detail):.4f} $")
 
 
 # --- Résultats -------------------------------------------------------------------------------------------------------------
@@ -157,21 +218,54 @@ def afficher(resultats, articles, fiches, veille, technologies):
     print(f"Fournisseurs : {dict(Counter(a['fournisseur'] for a in appels if not a['erreur']).most_common())}")
 
 
+def ouvrir_appels(role, options, depart):
+    cle = os.environ.get("OPENROUTER_API_KEY", "").strip()
+    if not cle and sys.stdin.isatty():
+        cle = getpass.getpass("Clé OpenRouter (rien ne s'affiche, puis Entrée) : ").strip()
+    if not cle:
+        sys.exit("Aucune clé : définissez OPENROUTER_API_KEY ou lancez le script dans un terminal.")
+    appels = llm.Appels(cle, depart, {role: {
+        "modele": options.modele, "fournisseur": options.fournisseur, "raisonnement": options.raisonnement,
+        "reponse": options.reponse_max, "budget_raisonnement": 0}})
+    appels.verifier()
+    if appels.arret:
+        sys.exit(1)
+    return appels
+
+
 def main():
-    config = reglages.ROLES["notation"]
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--modele", default=config["modele"], help="défaut : celui de reglages.py")
-    p.add_argument("--fournisseur", default=config.get("fournisseur"),
-                   help="impose un fournisseur OpenRouter, par exemple deepseek")
-    p.add_argument("--raisonnement", default=config["raisonnement"], help="none, low, high… ; défaut : reglages.py")
-    p.add_argument("--reponse-max", type=int, default=config["reponse"] + config["budget_raisonnement"],
-                   help="taille totale, raisonnement compris ; défaut : reglages.py")
+    p.add_argument("--modele", help="défaut : celui de reglages.py")
+    p.add_argument("--fournisseur", help="impose un fournisseur OpenRouter, par exemple deepseek")
+    p.add_argument("--raisonnement", help="none, low, high… ; défaut : reglages.py")
+    p.add_argument("--reponse-max", type=int, help="taille totale, raisonnement compris ; défaut : reglages.py")
     p.add_argument("--cache", type=Path, help="dossier des textes lus, hors du dépôt")
     p.add_argument("--sortie", type=Path, help="fichier JSON des réponses")
     p.add_argument("--verifier", action="store_true")
     p.add_argument("--pages", action="store_true")
+    p.add_argument("--groupes", type=int, metavar="ESSAIS", help="mesure le regroupement, ce nombre de fois")
+    p.add_argument("--consignes", type=Path, help="dossier de consignes à essayer à la place de prompts/")
     options = p.parse_args()
+    if options.groupes is not None and options.groupes < 1:
+        p.error("--groupes demande au moins 1 essai")
+    role = "regroupement" if options.groupes else "notation"
+    config = reglages.ROLES[role]
+    defauts = {"modele": config["modele"], "fournisseur": config.get("fournisseur"), "raisonnement": config["raisonnement"],
+               "reponse_max": config["reponse"] + config["budget_raisonnement"]}
+    for nom, valeur in defauts.items():
+        if getattr(options, nom) is None:
+            setattr(options, nom, valeur)
+    if options.consignes:
+        llm.PROMPTS = options.consignes
     logging.getLogger("notation").setLevel(logging.ERROR)  # chaque échec est déjà listé dans les résultats
+
+    if options.groupes:
+        print(f"Modèle : {options.modele}, raisonnement : {options.raisonnement}, consignes : {llm.PROMPTS}")
+        appels = ouvrir_appels(role, options, datetime.now(timezone.utc))
+        mesurer_groupes(appels, options.groupes)
+        if appels.arret:
+            sys.exit(f"Appels arrêtés : {appels.arret}")
+        return
 
     articles, fiches, veille = lire_csv("articles"), lire_csv("fiches"), lire_csv("notes-veille")
     articles = {i: a for i, a in articles.items() if not fiches[i]["produit_attaque"].strip()}  # SC-008
@@ -184,17 +278,7 @@ def main():
 
     depart = datetime.now(timezone.utc)
     if not options.pages:
-        cle = os.environ.get("OPENROUTER_API_KEY", "").strip()
-        if not cle and sys.stdin.isatty():
-            cle = getpass.getpass("Clé OpenRouter (rien ne s'affiche, puis Entrée) : ").strip()
-        if not cle:
-            sys.exit("Aucune clé : définissez OPENROUTER_API_KEY ou lancez le script dans un terminal.")
-        appels = llm.Appels(cle, depart, {"notation": {
-            "modele": options.modele, "fournisseur": options.fournisseur, "raisonnement": options.raisonnement,
-            "reponse": options.reponse_max, "budget_raisonnement": 0}})
-        appels.verifier()
-        if appels.arret:
-            sys.exit(1)
+        appels = ouvrir_appels(role, options, depart)
 
     if options.cache:
         options.cache.mkdir(parents=True, exist_ok=True)

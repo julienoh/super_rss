@@ -50,6 +50,12 @@ class Entrees(unittest.TestCase):
         self.assertIn('<strong>4/5 - Article 1.</strong></summary><p><a href="https://site1.org/a">Source 1</a></p></details>',
                       bulletin(sujets.former([noter(1)])))
 
+    def test_article_sans_titre(self):
+        n = noter(1, source="Next.ink")
+        n.article.titre = ""
+        self.assertIn('<strong>4/5 - Article de Next.ink</strong></summary><p><a href="https://site1.org/a">Next.ink</a></p></details>',
+                      bulletin(sujets.former([n])))
+
     def test_textes_neutralises(self):
         piege = '<script>"x"</script>\n&\u200b'
         neutre = "&lt;script&gt;&quot;x&quot;&lt;/script&gt; &amp;"

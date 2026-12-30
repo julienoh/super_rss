@@ -202,3 +202,7 @@ faut aussi l'US2 et l'US3, de même priorité : sans elles, une panne resterait 
 - `data-model.md` et `contracts/` font foi ; les tâches y renvoient sans les recopier.
 - Planification, journaux, commit et mise en ligne relèvent de la spec 004, comme l'affichage d'un run en échec par l'outil
   d'exécution (FR-011) : cette spec fournit seulement le résultat.
+
+## Phase 9: Convergence
+
+- [X] T033 Dans `former` de `sujets.py`, ne plus prendre l'adresse de l'article comme titre d'un sujet dont l'article n'a pas de titre, mais un titre sans adresse, par exemple « Article de Next.ink » ; écrire d'abord dans `tests/test_publication.py` le test d'un tel sujet resté sans texte, dont l'entrée ne montre l'adresse que dans son lien, per FR-020, FR-017 (contradicts)

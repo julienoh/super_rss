@@ -57,6 +57,8 @@ Choix techniques. Le comportement attendu est dans [spec.md](./spec.md).
   échec, veille du premier run. Alerte à partir de 2. La journée va de 6 h à 6 h (spec 004, FR-016).
 - **Une journée sans aucun run compte** : le lecteur n'a rien reçu, et c'est le calcul le plus simple. Validé par le propriétaire le
   2026-12-30.
+- **Nombre affiché** : les journées depuis le dernier bulletin ou la veille du premier run, sans tenir compte des échecs. N ne sert
+  qu'au déclenchement et à l'identifiant.
 - **Conséquence** : panne et silence s'excluent d'eux-mêmes, car un échec du jour ramène N à 0.
 - **Limite acceptée** : les runs ne sont gardés que 30 jours. Après 30 jours de silence sans aucun bulletin connu, ou après un échec
   plus ancien, N est approximatif et l'alerte peut changer d'identifiant,

@@ -21,6 +21,11 @@ explicite et prévenir une seule fois par panne, dans le flux et par l'outil d'e
 
 - Q: Quand plus de la moitié des sources sont en erreur et qu'aucun article n'est à publier, le run doit-il être en échec ? → A: Oui : alerte immédiate dans le flux, notification et nouvel essai au créneau suivant.
 
+### Session 2026-12-31
+
+- Q: Quand un échec a interrompu le décompte du silence, combien de jours l'alerte annonce-t-elle ? → A: Ceux écoulés depuis le dernier bulletin ; l'échec ne fait que retarder l'alerte.
+- Q: Quand le regroupement échoue et qu'aucun article n'est retenu, quel est le résultat ? → A: « Rien de pertinent », avec la mention de l'échec ; un seul appel raté n'ouvre pas de panne.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Lire le digest dans son lecteur RSS (Priority: P1)
@@ -247,7 +252,7 @@ sans anomalie.
   illisible, si la liste des technologies suivies est absente, vide ou illisible (spec 002, FR-041), si le bulletin ou
   l'état ne peut être enregistré, ou en cas d'erreur imprévue.
 - **FR-009**: Un run en échec MUST NOT publier de bulletin.
-- **FR-010**: Le résultat « rien de pertinent » MUST mentionner les éventuels échecs de notation et reports
+- **FR-010**: Le résultat « rien de pertinent » MUST mentionner les éventuels échecs de notation ou de regroupement et reports
   faute de temps.
 
 **Alerte**
@@ -262,9 +267,9 @@ sans anomalie.
 - **FR-014**: Le système MUST retirer l'alerte de panne au premier run non en échec et journaliser la reprise.
 - **FR-025**: Quand 2 journées de suite (spec 004, FR-016) se sont terminées sans bulletin ni run en échec, le système
   MUST placer dans le flux une alerte de silence, distincte de l'alerte de panne et non comptée comme échec. Elle a un
-  identifiant fixe, indique le nombre de jours, la date du dernier bulletin et le résultat des derniers runs, avec un
+  identifiant fixe, indique le nombre de jours depuis le dernier bulletin, sa date et le résultat des derniers runs, avec un
   lien vers la liste des runs. Elle est mise à jour chaque jour sans bulletin et retirée au bulletin suivant. Une
-  journée qui compte un run en échec interrompt le décompte : la panne a sa propre alerte.
+  journée qui compte un run en échec interrompt le décompte des 2 journées, car la panne a sa propre alerte, mais pas le nombre de jours affiché.
 
 ### Key Entities
 

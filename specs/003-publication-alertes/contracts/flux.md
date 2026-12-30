@@ -52,5 +52,5 @@ Un `<p>` par ligne.
 
 - **Panne** : date de début, cause initiale, dernière cause si elle a changé, détail, nombre de runs en échec, action attendue, lien
   vers le dernier run en échec, lien vers tous les journaux.
-- **Silence** : nombre de jours, date du dernier bulletin ou « aucun bulletin encore publié », date et résultat des 5 derniers runs au
+- **Silence** : nombre de jours depuis le dernier bulletin, même si un échec a interrompu le décompte, date du dernier bulletin ou « aucun bulletin encore publié », date et résultat des 5 derniers runs au
   plus, lien vers tous les journaux.

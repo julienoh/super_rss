@@ -67,7 +67,8 @@ def lire_sources(chemin):
     try:
         elements = ET.parse(chemin).iter("outline")
     except (OSError, ET.ParseError, LookupError, ValueError) as e:  # les deux dernières : encodage
-        raise SourcesIllisibles(f"{chemin} : {e}") from e
+        # Ce message paraît dans le flux public : ni dossier, ni texte d'OSError, qui cite le chemin.
+        raise SourcesIllisibles(f"{Path(chemin).name} : {getattr(e, 'strerror', None) or e}") from e
     sources, noms, adresses = [], set(), set()
     for element in elements:
         adresse = element.get("xmlUrl")
@@ -80,7 +81,7 @@ def lire_sources(chemin):
         noms.add(nom)
         adresses.add(adresse)
     if all(s.defaut for s in sources):
-        raise SourcesIllisibles(f"{chemin} : aucune source valide")
+        raise SourcesIllisibles(f"{Path(chemin).name} : aucune source valide")
     return sources
 
 

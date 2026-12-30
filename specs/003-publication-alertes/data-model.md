@@ -36,7 +36,8 @@ Les trois premières interrompent le run : elles ne se cumulent pas avec les sui
 Dans cet ordre, si aucune cause d'échec ne s'applique :
 
 1. **Rien de nouveau** : `Collecte.articles` est vide.
-2. **Rien de pertinent** : `Evaluation.sujets` est vide. `detail` donne les échecs de notation et les reports faute de temps (FR-010).
+2. **Rien de pertinent** : `Evaluation.sujets` est vide. `detail` donne les échecs de notation ou de regroupement et les
+   reports faute de temps (FR-010).
 3. **Dégradé** : au moins un échec de notation, un regroupement en échec, un lot autre que `complet`, un article `reporté`, ou plus
    de la moitié des sources en erreur. `detail` donne chaque cas et le nombre total d'articles reportés, plafonds compris.
 4. **Publié**. Un report dû à un plafond ne suffit pas à dégrader un run.

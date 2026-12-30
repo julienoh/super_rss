@@ -206,3 +206,9 @@ faut aussi l'US2 et l'US3, de même priorité : sans elles, une panne resterait 
 ## Phase 9: Convergence
 
 - [X] T033 Dans `former` de `sujets.py`, ne plus prendre l'adresse de l'article comme titre d'un sujet dont l'article n'a pas de titre, mais un titre sans adresse, par exemple « Article de Next.ink » ; écrire d'abord dans `tests/test_publication.py` le test d'un tel sujet resté sans texte, dont l'entrée ne montre l'adresse que dans son lien, per FR-020, FR-017 (contradicts)
+
+## Phase 10: Revue de code
+
+- [X] T034 Dans `publication.py`, annoncer dans l'alerte de silence les jours écoulés depuis le dernier bulletin, même après un échec (FR-025)
+- [X] T035 Dans `resultat.py`, mentionner un regroupement en échec dans le détail de « rien de pertinent » (FR-010)
+- [X] T036 Dans `lire_sources` de `collecte.py`, ne citer que le nom du fichier de sources, car le message paraît dans le flux public (FR-013)

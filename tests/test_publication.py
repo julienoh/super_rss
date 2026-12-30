@@ -257,7 +257,9 @@ class Silence(AvecFlux):
         self.run_(ECHEC, 2, cause="erreur interne")
         self.assertEqual(self.alerte(RIEN_DE_NOUVEAU, 2, 2), "")
         self.assertEqual(self.alerte(RIEN_DE_NOUVEAU, 3), "")
-        self.assertIn("depuis 2 jours", self.alerte(RIEN_DE_NOUVEAU, 4))
+        # L'échec retarde l'alerte, mais elle compte depuis le dernier bulletin.
+        self.assertIn("depuis 4 jours | <p>Dernier bulletin : 30/12/2026</p>", self.alerte(RIEN_DE_NOUVEAU, 4))
+        self.assertTrue(self.elements()[0].id.endswith("#silence-20270101"))
 
     def test_depuis_le_premier_run(self):
         self.assertEqual(self.alerte(RIEN_DE_NOUVEAU), "")

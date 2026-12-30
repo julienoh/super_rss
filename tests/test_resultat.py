@@ -71,6 +71,9 @@ class AutresResultats(unittest.TestCase):
         r = resultat.determiner(collecte(5, reportes=9), bilan({"noté": 3, "échec du service": 1, "reporté": 2}, 0, ()))
         self.assertEqual((r.valeur, r.detail), (RIEN_DE_PERTINENT, "1 notation en échec, 2 articles reportés faute de temps"))
 
+        r = resultat.determiner(collecte(2), bilan({"noté": 2}, 0, (), regroupement="délai dépassé"))
+        self.assertEqual((r.valeur, r.detail), (RIEN_DE_PERTINENT, "regroupement en échec"))
+
     def test_degrade(self):
         for c, e, detail in (
                 (collecte(50), bilan({"noté": 48, "échec de contenu": 2}), "2 notations en échec"),

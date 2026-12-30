@@ -79,12 +79,12 @@ def determiner(collecte, evaluation):
         return Resultat(RIEN_DE_NOUVEAU)
 
     details = [compter(echecs, "notation en échec", "notations en échec")] if echecs else []
+    if evaluation.regroupement:
+        details.append("regroupement en échec")
     if not evaluation.sujets:
         if etats["reporté"]:
             details.append(compter(etats["reporté"], "article reporté", "articles reportés") + " faute de temps")
         return Resultat(RIEN_DE_PERTINENT, detail=", ".join(details))
-    if evaluation.regroupement:
-        details.append("regroupement en échec")
     if manques := sum(lot != "complet" for lot in lots):
         details.append(compter(manques, "lot de synthèse incomplet", "lots de synthèse incomplets") + " ou en échec")
     if 2 * en_erreur > sources:

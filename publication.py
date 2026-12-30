@@ -115,12 +115,12 @@ def journee(moment):
 
 
 def depart_silence(etat):
-    """Journée à partir de laquelle compter celles sans bulletin (research.md, R6)."""
+    """(journée du dernier bulletin, journée d'où part le décompte avant l'alerte) (research.md, R6)."""
     runs = [(journee(datetime.fromisoformat(r["date"])), r["resultat"]) for r in etat["runs"]]
     # shortcut: sans aucun bulletin depuis plus de 30 jours, le premier run est oublié et l'alerte change d'identifiant chaque
     # jour ; conserver la date du premier run si le cas se présente.
-    depart = (journee(datetime.fromisoformat(etat["bulletin"]["date"])) if "bulletin" in etat else runs[0][0] - timedelta(days=1))
-    return max([depart, *(j for j, valeur in runs if valeur == ECHEC)])
+    dernier = (journee(datetime.fromisoformat(etat["bulletin"]["date"])) if "bulletin" in etat else runs[0][0] - timedelta(days=1))
+    return dernier, max([dernier, *(j for j, valeur in runs if valeur == ECHEC)])
 
 
 # --- Flux ---
@@ -156,10 +156,9 @@ def composer_elements(etat, maintenant):
     if "panne" in etat:
         elements.append(alerte_panne(etat["panne"]))
     elif etat.get("runs"):
-        depart = depart_silence(etat)
-        jours = (journee(maintenant) - depart).days
-        if jours >= reglages.JOURS_SILENCE:
-            elements.append(alerte_silence(etat, depart, jours))
+        dernier, depart = depart_silence(etat)
+        if (journee(maintenant) - depart).days >= reglages.JOURS_SILENCE:
+            elements.append(alerte_silence(etat, depart, (journee(maintenant) - dernier).days))
     if "bulletin" in etat:
         paru = datetime.fromisoformat(etat["bulletin"]["date"])
         elements.append((f"Digest du {heure(paru)}", f"bulletin-{paru:%Y%m%d-%H%M}", paru, etat["bulletin"]["html"]))

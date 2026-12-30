@@ -16,7 +16,7 @@ Attendu : tout réussit, sans accès à internet, sans clé et sans dépense.
 | 2 échecs sur 50 : dégradé ; 30 sur 50 : échec ; exactement la moitié : pas d'échec ; exclus comptés, reportés ignorés | US3 | IV |
 | 30 sources en erreur sur 42 : dégradé avec un bulletin, échec sans article retenu ; toutes : échec | US3 | IV |
 | Un seul lot refusé pour son contenu : dégradé ; service en panne : échec | FR-008 | IV |
-| Rien de pertinent : échecs et reports faute de temps mentionnés | FR-010 | IV |
+| Rien de pertinent : échecs de notation ou de regroupement et reports faute de temps mentionnés | FR-010 | IV |
 | Erreur imprévue : « erreur interne », sans détail dans le flux | FR-008 | IV |
 | Trois échecs puis une reprise : une alerte, même identifiant, bulletin conservé à l'identique, reprise journalisée | US2, FR-003, FR-012, FR-014 | IV |
 | Cause qui change : la première en titre, la dernière dans le corps, avec son action | FR-013 | IV |

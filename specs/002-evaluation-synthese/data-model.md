@@ -48,7 +48,7 @@ caractères, la remplace ou, à défaut, le titre. L'article compte comme sans �
 ### Appel
 
 Un par requête envoyée, nouvelles tentatives comprises : `role`, `objet` (articles concernés), `modele`, `fournisseur`, `duree`, `envoyes`,
-`cache`, `recus`, `raisonnement`, `prix` (aucun si inconnu), `erreur`.
+`cache`, `recus`, `raisonnement`, `prix` (aucun si inconnu), `erreur`, `coupee` (réponse coupée par la limite de taille).
 
 ### Evaluation
 

@@ -64,4 +64,6 @@ ADRESSE_FLUX = ADRESSE_SITE + "feed.xml"  # à ne plus changer : il faudrait se 
 DEBUT_JOURNEE = timedelta(hours=6)  # une journée va de 6 h à 6 h, heure de Paris (spec 004, FR-016)
 JOURS_SILENCE = 2  # journées sans bulletin avant l'alerte de silence (spec 003, FR-025)
 RUNS_CITES = 5  # derniers runs cités au plus dans l'alerte de silence (spec 003, FR-025)
-JOURS_RUNS = 30  # jours de conservation des runs (spec 004, FR-010)
+JOURS_RUNS = 30  # jours de conservation des runs et de leurs journaux (spec 004, FR-010)
+SITE = "site"  # dossier mis en ligne : flux et liste des runs (spec 004, FR-005)
+JOURNAUX = "journaux"  # sous-dossier du site : un journal par run (spec 004, FR-008)

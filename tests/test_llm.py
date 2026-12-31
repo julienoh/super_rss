@@ -58,6 +58,7 @@ class Appels(AvecLLM):
 
     def test_reponse_coupee_vide_ou_refusee(self):
         self.assertEqual(self.demander(Reponse("début", fin="length")), ("début", True))
+        self.assertTrue(self.a.detail[0].coupee)
         for reponse in (Reponse(" "), Reponse("", fin="length"), Reponse("x", fin="content_filter")):
             with self.subTest(reponse), self.assertRaises(EchecContenu):
                 self.demander(reponse)
@@ -112,7 +113,9 @@ class Appels(AvecLLM):
 
     def test_succes_apres_deux_echecs(self):
         reponses = iter([erreur(503), erreur(429), "enfin"])
-        self.assertEqual(self.demander(lambda _: next(reponses)), ("enfin", False))
+        with self.assertLogs("llm") as journal:
+            self.assertEqual(self.demander(lambda _: next(reponses)), ("enfin", False))
+        self.assertIn("notation, id : nouvelle tentative", journal.output[0])
         self.assertEqual([bool(a.erreur) for a in self.a.detail], [True, True, False])
 
     def test_vingt_nouvelles_tentatives_par_run(self):

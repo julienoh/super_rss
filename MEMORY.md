@@ -9,6 +9,8 @@ rejoint sa spec, et son historique rejoint `CHANGELOG.md`.
   (spec 002, FR-041). Une technologie oubliée donne 2 à ses failles.
 - **Attaques distinctes** : vérifier au prochain essai réel qu'une synthèse ne relie plus des attaques distinctes, comme celles de
   Canal+ et de Monoprix (`research.md`, R14).
+- **Mise en service** : activer Pages, créer les deux secrets et vérifier les notifications, par le propriétaire
+  (`specs/004-exploitation-bascule/quickstart.md`).
 
 ## Questions ouvertes
 

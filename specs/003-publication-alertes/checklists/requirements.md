@@ -31,4 +31,4 @@
 
 ## Notes
 
-- La présentation des entrées est décrite telle que le lecteur la voit ; le HTML est dans `docs/notes-plan.md`.
+- La présentation des entrées est décrite telle que le lecteur la voit ; le HTML est dans `contracts/flux.md`.

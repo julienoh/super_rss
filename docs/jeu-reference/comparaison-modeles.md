@@ -23,7 +23,7 @@ Pour comparaison : règle avec les critères de Claude, 109 (83 %) ; `veille`, 7
 
 ## Consigne 2 (empreinte `32c510b6`), le 2026-12-30
 
-« Chiffre », « Action », « Risque » et « Produit » sont resserrés (`docs/notes-plan.md`).
+« Chiffre », « Action », « Risque » et « Produit » sont resserrés (`prompts/notation.txt`).
 
 | Modèle | Raisonnement | Accord | Cas difficiles | Au hasard | Paraissent / écartés à tort | Coût du test | Notation par mois | Total par mois | Durée médiane |
 |---|---|---|---|---|---|---|---|---|---|

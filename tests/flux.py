@@ -4,6 +4,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from html import escape
 
+import reglages_figes  # noqa: F401 : fige les réglages pour tous les tests
 from collecte import Source
 
 MAINTENANT = datetime(2026, 12, 30, 5, 17, tzinfo=timezone.utc)

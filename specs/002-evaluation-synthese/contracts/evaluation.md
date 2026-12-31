@@ -8,8 +8,8 @@ fuseau horaire : les tests simulent ainsi un run commencé depuis 20 minutes.
 1. `notation.lire_technologies` : une erreur met le run en échec avant tout appel.
 2. `Appels(…).verifier()` : même effet si `arret` est rempli.
 3. `collecte.collecter`, puis `sujets.evaluer`.
-4. Résultat du run et bulletin (spec 003).
-5. `sujets.memoriser`, seulement si un bulletin paraît, puis `etat.cloturer` et `etat.enregistrer`.
+4. Résultat du run, puis la suite décrite dans la [spec 004](../../004-exploitation-bascule/contracts/execution.md).
+   `sujets.memoriser` n'est appelé que si un bulletin paraît.
 
 ## Fonctions
 

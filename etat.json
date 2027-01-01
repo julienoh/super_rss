@@ -2,184 +2,184 @@
  "sources": {
   "https://www.cert.ssi.gouv.fr/feed/": {
    "dernier_article": "2026-12-30T00:00:00+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://feeds.feedburner.com/TheHackersNews": {
-   "dernier_article": "2026-12-31T11:54:01+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "dernier_article": "2027-01-01T11:30:00+00:00",
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://www.bleepingcomputer.com/feed/": {
-   "dernier_article": "2026-12-31T08:15:23+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "dernier_article": "2027-01-01T13:31:39+00:00",
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://therecord.media/feed/": {
-   "dernier_article": "2026-12-31T11:00:00+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "dernier_article": "2026-12-31T14:37:00+00:00",
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://isc.sans.edu/rssfeed.xml": {
-   "dernier_article": "2026-12-31T12:39:55+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "dernier_article": "2027-01-01T13:20:57+00:00",
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://thedfirreport.com/feed/": {
    "dernier_article": "2026-12-14T14:44:06+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://blog.talosintelligence.com/rss/": {
    "dernier_article": "2026-12-17T19:00:00+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://krebsonsecurity.com/feed/": {
    "dernier_article": "2026-12-29T23:17:21+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://www.schneier.com/blog/atom.xml": {
-   "dernier_article": "2026-12-29T12:04:28+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "dernier_article": "2026-12-31T17:03:09+00:00",
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://www.darkreading.com/rss.xml": {
-   "dernier_article": "2026-12-30T14:00:00+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "dernier_article": "2026-12-31T14:30:54+00:00",
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://www.csoonline.com/feed/": {
-   "dernier_article": "2026-12-30T20:27:38+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "dernier_article": "2026-12-31T20:43:55+00:00",
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://www.lemondeinformatique.fr/flux-rss/thematique/securite/rss.xml": {
-   "dernier_article": "2026-12-31T12:45:00+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "dernier_article": "2026-12-31T14:15:00+00:00",
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://openai.com/news/rss.xml": {
    "dernier_article": "2026-12-23T00:00:00+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://deepmind.google/blog/rss.xml": {
    "dernier_article": "2026-12-27T14:50:31+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://blog.google/technology/ai/rss/": {
    "dernier_article": "2026-12-29T15:00:00+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://research.google/blog/rss/": {
    "dernier_article": "2026-12-23T15:21:00+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://huggingface.co/blog/feed.xml": {
-   "dernier_article": "2026-12-21T18:12:39+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "dernier_article": "2026-12-30T00:00:00+00:00",
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://blogs.nvidia.com/feed/": {
    "dernier_article": "2026-12-17T17:00:35+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://news.microsoft.com/source/topics/ai/feed/": {
    "dernier_article": "2026-12-03T18:08:41+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://aws.amazon.com/blogs/machine-learning/feed/": {
-   "dernier_article": "2026-12-30T23:30:18+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "dernier_article": "2026-12-31T17:56:15+00:00",
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://bair.berkeley.edu/blog/feed.xml": {
    "dernier_article": "2026-12-21T21:30:00+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://www.lesswrong.com/feed.xml?view=curated-rss": {
    "dernier_article": "2026-12-29T00:54:13+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://blog.eleuther.ai/index.xml": {
    "dernier_article": "2026-12-14T00:00:00+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://n8n.io/blog/rss/": {
    "dernier_article": "2026-12-28T16:18:02+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://www.technologyreview.com/topic/artificial-intelligence/feed": {
    "dernier_article": "2026-12-24T10:00:00+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://techcrunch.com/category/artificial-intelligence/feed/": {
-   "dernier_article": "2026-12-30T15:27:00+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "dernier_article": "2026-12-31T19:27:58+00:00",
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml": {
-   "dernier_article": "2026-12-31T12:00:00+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "dernier_article": "2027-01-01T13:00:00+00:00",
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://www.wired.com/feed/tag/ai/latest/rss": {
    "dernier_article": "2026-12-31T11:00:00+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://feeds.arstechnica.com/arstechnica/technology-lab": {
    "dernier_article": "2026-12-28T13:00:38+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://www.theregister.com/software/ai_ml/headlines.atom": {
-   "dernier_article": "2026-12-08T17:30:00+00:00",
-   "derniere_lecture": "2026-12-31T00:20:13.377286+00:00"
+   "dernier_article": "2026-12-31T19:42:50+00:00",
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://www.marktechpost.com/feed/": {
-   "dernier_article": "2026-12-31T10:33:17+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "dernier_article": "2027-01-01T12:28:34+00:00",
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://www.actuia.com/feed/": {
    "dernier_article": "2026-12-27T15:54:17+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://www.frenchweb.fr/feed": {
-   "dernier_article": "2026-12-28T08:01:22+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "dernier_article": "2026-12-31T16:54:28+00:00",
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://next.ink/feed/": {
-   "dernier_article": "2026-12-31T13:07:10+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "dernier_article": "2026-12-31T16:25:26+00:00",
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://www.lemondeinformatique.fr/flux-rss/thematique/intelligence-artificielle/rss.xml": {
-   "dernier_article": "2026-12-31T10:22:49+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "dernier_article": "2026-12-31T14:45:00+00:00",
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://www.zdnet.fr/feeds/rss/actualites/": {
-   "dernier_article": "2026-12-31T11:12:16+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "dernier_article": "2027-01-01T11:01:08+00:00",
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://www.maddyness.com/feed/": {
    "dernier_article": "2026-12-29T08:00:13+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://www.bfmtv.com/rss/tech/": {
-   "dernier_article": "2026-12-31T11:33:22+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "dernier_article": "2027-01-01T12:53:00+00:00",
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://siecledigital.fr/feed/": {
    "dernier_article": "2026-12-24T15:23:08+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   },
   "https://www.journaldunet.com/rss/": {
-   "dernier_article": "2026-12-31T06:05:04+00:00",
-   "derniere_lecture": "2026-12-31T13:15:12.753410+00:00"
+   "dernier_article": "2027-01-01T06:05:03+00:00",
+   "derniere_lecture": "2027-01-01T13:46:19.733571+00:00"
   }
  },
  "traites": {
   "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "967728a1cb58"
   },
   "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "3dd436e11e38"
   },
   "https://www.marktechpost.com/2026/12/30/best-agent-harnesses-compared/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "68a7ecf841dc"
   },
   "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "b57c60c79b91"
   },
   "https://www.bfmtv.com/tech/bons-plans/banque-en-ligne/vous-voyagez-choisissez-une-banque-capable-de-vous-suivre-partout-sans-frais_AB-202612300016.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "3acf3a12e24c"
   },
   "https://therecord.media/snapchat-state-attorney-generals-lawsuit-proposed-settlement": {
@@ -187,7 +187,7 @@
    "empreinte": "4b6667ec7768"
   },
   "https://www.csoonline.com/article/4265761/ubiquiti-patches-critical-flaws-in-its-unifi-routers-firewalls-and-gateways.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "5b20962d5c2f"
   },
   "https://therecord.media/rhode-island-cancels-court-dates-after-incident": {
@@ -195,11 +195,11 @@
    "empreinte": "2cb81600f34f"
   },
   "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "506a13fdd4a9"
   },
   "https://www.bfmtv.com/tech/actualites/video-meta-les-humains-juges-attardes-par-le-patron-de-l-ia_VN-202612300472.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "593396644762"
   },
   "https://therecord.media/singapore-cyberattacks-hiv-ai": {
@@ -207,119 +207,119 @@
    "empreinte": "fc01b7beb58e"
   },
   "https://www.marktechpost.com/2026/12/30/google-cloud-spannercg-code-graph-ai-coding-agents/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "a8261fc45b06"
   },
   "https://www.bfmtv.com/tech/actualites/reseaux-sociaux/apres-meta-snapchat-conclut-un-accord-de-350-millions-de-dollars-avec-des-etats-americains-pour-echapper-a-un-proces-et-limitera-le-temps-d-ecran-a-90-minutes_AD-202612300432.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "5d1b8131ed62"
   },
   "https://www.bfmtv.com/tech/actualites/cybersecurite/cyberguerre-enjeux-etatiques-espionnage-conflits-ouverts-groupes-affilies-le-cyberespace-est-devenu-un-champ-de-bataille-ou-se-jouent-les-guerres-d-aujourd-hui-et-de-demain_DN-202606080656.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "3ea7352348bb"
   },
   "https://www.bfmtv.com/tech/actualites/cybersecurite/cyberattaque-des-sites-de-l-assemblee-nationale-yael-braun-pivet-annonce-qu-une-plainte-sera-deposee-a-l-issue-des-investigations_AD-202612300429.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "5f460418c186"
   },
   "https://www.lemondeinformatique.fr/cybersecurite-conformite/des-milliers-d-iphone-infectes-six-mois-de-journaux-reseau-a-examiner": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "f0e08f1dd7fc"
   },
   "https://www.bfmtv.com/tech/cybersecurite/numeros-de-parcelle-locaux-noms-plus-de-35-millions-de-proprietaires-ont-potentiellement-ete-pirates-lors-de-la-cyberattaque-du-site-du-cadastre_AD-202612300066.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "22379b45db21"
   },
   "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "45574061358d"
   },
   "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "42c95c256bf2"
   },
   "https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "d4017cb72227"
   },
   "https://next.ink/276200/les-altruistes-efficaces-ont-raison-sur-presque-tout-avance-le-patron-de-lia-de-meta/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "6030f47d9733"
   },
   "https://next.ink/276188/face-aux-cyberattaques-letat-debranche-des-sites-et-previent-que-ce-nest-pas-fini/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "cd18edeec1ae"
   },
   "https://www.journaldunet.com/cybersecurite/1561193-ce-que-les-cyberattaques-de-2026-nous-ont-appris/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "290f8955fc2f"
   },
   "https://www.journaldunet.com/cybersecurite/1561183-debranchez-tout-ne-rebranchez-que-ce-que-quelqu-un-ose-signer/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "4242c9f82156"
   },
   "https://www.journaldunet.com/cybersecurite/1561149-cybersecurite-pendant-que-nous-nous-reunissons-pour-decider-l-intelligence-artificielle-attaque-deja/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "89aef4ace1bf"
   },
   "https://next.ink/276189/spacex-veut-lancer-un-reseau-de-satellites-pour-les-communications-lunaires-lunarlink/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "d65eac5b5e30"
   },
   "https://isc.sans.edu/diary/rss/33662": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "449a124b74b6"
   },
   "https://www.bfmtv.com/tech/actualites/cybersecurite/aucune-donnee-personnelle-des-usagers-n-a-ete-compromise-le-service-de-paiement-en-ligne-des-amendes-antai-a-rouvert-ses-portes-apres-une-suspicion-de-cyberattaque_AD-202612300375.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "da4f29e75844"
   },
   "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "736862d56c51"
   },
   "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "4c16dc66bfc3"
   },
   "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "b57a2b972277"
   },
   "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "37d37da9606b"
   },
   "https://next.ink/276213/firefox-a-gagne-plus-de-8-millions-dutilisateurs-grace-au-dma/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "3ee6f0d4e103"
   },
   "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "94c58c66a818"
   },
   "https://www.lemondeinformatique.fr/cybersecurite-conformite/microsoft-defender-xdr-surveille-les-echecs-de-remediation-automatisee": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "c7e0c10bac3b"
   },
   "https://next.ink/brief-article/le-site-de-lassemblee-nationale-en-maintenance-apres-un-piratage/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "568e74fc26c0"
   },
   "https://www.darkreading.com/cyber-risk/africa-latin-america-cyber-risks-digital-transformation": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "870432c32a53"
   },
   "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "a52a442d4783"
   },
   "https://next.ink/brief-article/flock-assemblee-defacee/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "27cb3729bb6c"
   },
   "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-canal-et-monoprix-rejoignent-la-liste-des-entreprises-victimes-de-fuites-de-donnees": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "3bde954174c4"
   },
   "https://therecord.media/slovakia-cyberattack-government-office": {
@@ -327,27 +327,27 @@
    "empreinte": "5f3f2f2e6dcd"
   },
   "https://www.bfmtv.com/tech/bons-plans/un-vrai-cinema-a-la-maison-ce-videoprojecteur-perd-plus-de-la-moitie-de-son-prix-sur-ce-site-bien-connu-des-fans-de-bons-plans_AB-202612300002.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "550759ff647c"
   },
   "https://www.bleepingcomputer.com/news/security/webinar-why-protecting-passwords-is-no-longer-enough/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "b3f1d2178a40"
   },
   "https://www.bfmtv.com/tech/video-vague-de-piratages-c-est-la-reputation-qui-anime-les-hackeurs-explique-baptiste-robert-expert-en-cybersecurite_VN-202612300328.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "0d3ea4ad5bcf"
   },
   "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "a60fd67ec022"
   },
   "https://www.lemondeinformatique.fr/donnees-ia/alexandr-wang-patron-de-l-ia-de-meta-s-excuse-apres-ses-propos-sur-les-humains-et-l-emploi": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "78b247de8bf0"
   },
   "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "8e3e05d15cf9"
   },
   "https://www.bfmtv.com/tech/bons-plans/banque-en-ligne/peu-le-disent-beaucoup-en-ont-deja-un-ce-placement-signe-bfor-bank-propose-un-taux-brut-a-3-5-et-fait-mieux-que-livret-a_AB-202612300005.html": {
@@ -359,11 +359,11 @@
    "empreinte": "25435d095d91"
   },
   "https://www.zdnet.fr/actualites/ia-en-entreprise-94-des-dirigeants-de-pme-lutilisant-affirment-que-celle-ci-permet-a-leurs-equipes-de-gagner-un-temps-considerable-511112.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "0af05420084d"
   },
   "https://www.zdnet.fr/actualites/canal-et-monoprix-touches-par-des-cyberattaques-511115.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "62a00128fbfe"
   },
   "https://www.bfmtv.com/tech/video-le-site-internet-de-l-assemblee-nationale-victime-de-defacage_VN-202612300311.html": {
@@ -371,19 +371,19 @@
    "empreinte": "29f94c78f5ea"
   },
   "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "a19a0c33c346"
   },
   "https://www.lemondeinformatique.fr/cybersecurite-conformite/cybersecurite-sebastien-lecornu-revoit-les-priorites-informatiques-de-l-etat": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "bebf05328f35"
   },
   "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "fb6dfba4c038"
   },
   "https://next.ink/276084/avec-lia-generative-une-litterature-scientifique-envahie-par-les-citations-hallucinees/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "e0d682d2c7ec"
   },
   "https://www.bfmtv.com/tech/intelligence-artificielle/il-avait-qualifie-les-humains-d-attardes-le-patron-de-l-ia-de-meta-s-excuse-expliquant-qu-on-lui-avait-expressement-demande-d-explorer-en-petit-comite-des-scenarios-provocateurs_AD-202612300289.html": {
@@ -395,31 +395,31 @@
    "empreinte": "318bf5e97a29"
   },
   "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "c00cabf50bdb"
   },
   "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "0c6afafd3ec9"
   },
   "https://www.marktechpost.com/2026/12/30/what-is-an-agent-harness/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "3f994e45ed47"
   },
   "https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "059ad0c385ef"
   },
   "https://next.ink/268951/comparatif-geant-de-100-ia-pour-coder-en-local-on-debute-avec-les-modeles-jusqua-5b/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "5fa7064778bf"
   },
   "https://www.zdnet.fr/actualites/openai-et-anthropic-accuses-davoir-sacrifie-la-securite-pour-lancer-leurs-ia-plus-vite-511096.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "0b1510d2f14e"
   },
   "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaque-l-assemblee-nationale-et-le-portail-des-legislatives-victimes-d-un-defacage": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "f2947bee6422"
   },
   "https://www.bfmtv.com/tech/actualites/cybersecurite/un-site-web-defigure-qu-est-ce-que-le-defacage-l-attaque-qui-a-permis-de-modifier-l-apparence-des-sites-de-l-assemblee-nationale-et-des-elections-legislatives_AN-202612300228.html": {
@@ -427,23 +427,23 @@
    "empreinte": "3f85f4244c93"
   },
   "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "959410566e58"
   },
   "https://www.zdnet.fr/actualites/cadastre-amendes-et-ministere-de-linterieur-le-noel-mouvemente-de-ladministration-511084.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "b66d6f2c3038"
   },
   "https://www.zdnet.fr/pratique/pc-windows-et-bonnes-resolutions-2027-10-logiciels-open-source-gratuits-a-installer-durgence-509664.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "dd04a8185013"
   },
   "https://www.zdnet.fr/actualites/gemini-4-pirate-la-question-des-poids-du-modele-reste-sans-reponse-511094.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "48ed30d11e85"
   },
   "https://www.csoonline.com/article/4264208/2026-the-year-ai-stacked-the-deck-against-cyber-defenders.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "d325b13a2708"
   },
   "https://www.bfmtv.com/tech/cybersecurite/l-incident-est-desormais-maitrise-les-donnees-personnelles-de-clients-de-monoprix-compromises-apres-une-cyberattaque_AD-202612300193.html": {
@@ -451,19 +451,19 @@
    "empreinte": "c50834934be3"
   },
   "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "8acb1c0c7946"
   },
   "https://www.zdnet.fr/actualites/lunarlink-spacex-veut-deployer-605-satellites-pour-connecter-la-lune-511089.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "f6b71482f8bc"
   },
   "https://next.ink/275658/une-serie-darrestations-decime-les-chefs-presumes-du-groupe-de-pirates-shinyhunters/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "1f55ca9abbde"
   },
   "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "f0b33c2e4b7b"
   },
   "https://www.bfmtv.com/tech/actualites/reseaux-sociaux/2026-l-annee-ou-les-reseaux-sociaux-ont-ete-rattrapes-par-la-justice-et-les-legislateurs-partout-dans-le-monde-et-ont-entame-une-mue-economique-dans-l-ombre-omnipresente-de-l-ia_AV-202612300009.html": {
@@ -471,15 +471,15 @@
    "empreinte": "4640dfdb71bb"
   },
   "https://www.zdnet.fr/actualites/bilan-de-windows-11-en-2026-ce-que-microsoft-a-corrige-et-ce-qui-reste-encore-frustrant-511134.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "5503c1ec7375"
   },
   "https://www.zdnet.fr/pratique/treve-des-confiseurs-creez-votre-propre-appli-de-bureau-sur-mesure-en-2-heures-avec-claude-et-sans-savoir-coder-509665.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "0fb9c91b5f34"
   },
   "https://next.ink/276049/microsoft-raconte-comment-les-agents-ia-ont-reecrit-linterface-de-photos/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "152f9a437b96"
   },
   "https://www.bfmtv.com/tech/cybersecurite/les-sites-internet-de-l-assemblee-nationale-et-des-elections-legislatives-victimes-d-un-piratage-et-actuellement-inaccessibles_AN-202612300089.html": {
@@ -487,11 +487,11 @@
    "empreinte": "4df197e06189"
   },
   "https://www.journaldunet.com/magazine/1560717-cd1-whatsapp-inconnu/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "8f8e1635ffaf"
   },
   "https://www.journaldunet.com/magazine/1560715-bp1-sms-coucou-maman/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "3f68786fbc34"
   },
   "https://www.bfmtv.com/tech/cybersecurite/c-est-un-incident-serieux-google-revele-qu-un-pirate-a-copie-des-secrets-de-fabrication-de-ses-modeles-d-ia_AD-202612300052.html": {
@@ -499,63 +499,63 @@
    "empreinte": "01fb9eebf41d"
   },
   "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "a01912482bd5"
   },
   "https://www.zdnet.fr/publicite/nouvelle-annee-nouveau-portfolio-hostinger-premium-affiche-75-de-reduction-511117.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "9efc4577aa64"
   },
   "https://www.zdnet.fr/guide-achat/les-9-outils-dia-que-jai-achetes-en-2026-et-les-7-que-je-vais-garder-en-2027-510194.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "20a2f1e75d1f"
   },
   "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "078bcf0078ac"
   },
   "https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "fb19e95e9ffa"
   },
   "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "d240365b61ac"
   },
   "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1757/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "1cc9d17c47a6"
   },
   "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1758/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "40b3d67d1700"
   },
   "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1759/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "5fc8fac4b76a"
   },
   "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "6f145c9c9422"
   },
   "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "85dbe25c5ce2"
   },
   "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "9b523f210cdd"
   },
   "https://www.marktechpost.com/2026/12/29/telegram-tinyasr-apache-2-on-device-speech-recognition/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "f1c1290f8b09"
   },
   "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "b0df30533981"
   },
   "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "a95bb41a74d3"
   },
   "https://www.bfmtv.com/tech/bons-plans/banque-en-ligne/pourquoi-des-millions-de-francais-font-deja-confiance-a-revolut_AB-202612290338.html": {
@@ -571,11 +571,11 @@
    "empreinte": "425f10d4d11d"
   },
   "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "aaae9b7a7554"
   },
   "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "3de83d503227"
   },
   "https://www.bfmtv.com/tech/intelligence-artificielle/sam-altman-dario-amodei-elon-musk-les-grands-patrons-de-l-ia-convoques-par-le-congres-americain-le-9-fevrier-pour-mieux-reguler-cette-technologie_AD-202612290373.html": {
@@ -587,7 +587,7 @@
    "empreinte": "09ff1934a8fa"
   },
   "https://next.ink/275993/au-20e-jour-de-greve-chez-ovh-de-maigres-avancees-et-des-discussions-au-point-mort/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "28250fa64307"
   },
   "https://www.bfmtv.com/tech/actualites/reseaux-sociaux/la-grece-interdira-les-reseaux-sociaux-aux-enfants-de-moins-de-15-ans-des-le-1er-janvier-2027_AD-202612290367.html": {
@@ -599,27 +599,27 @@
    "empreinte": "f8348dd4e081"
   },
   "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "4c4c6e5946b6"
   },
   "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "3df4a6a10830"
   },
   "https://next.ink/276022/la-memoire-vive-chinoise-devient-un-peu-plus-frequentable-aux-etats-unis/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "db9be6a90624"
   },
   "https://www.lemondeinformatique.fr/cybersecurite-conformite/google-confirme-le-vol-de-code-de-deux-modeles-gemini-4": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "97f59b5c250b"
   },
   "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "260eafa04cfc"
   },
   "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "a34081e04403"
   },
   "https://www.bfmtv.com/tech/cybersecurite/nom-adresse-postale-numero-de-telephone-canal-victime-d-une-fuite-de-donnees-apres-la-cyberattaque-d-un-prestataire_AN-202612290351.html": {
@@ -627,27 +627,27 @@
    "empreinte": "853fcece7bf1"
   },
   "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "7d46fbf4c574"
   },
   "https://isc.sans.edu/diary/rss/33660": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "48f99096114d"
   },
   "https://www.lemondeinformatique.fr/donnees-ia/collecte-de-donnees-dans-claude-anthropic-confirme-une-experimentation-sur-ios-et-android": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "e9e3eb858bb6"
   },
   "https://next.ink/brief-article/google-pirate-le-code-de-gemini-4-hydrogen-et-de-gemini-4-carbon-a-ete-recupere/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "40b663d53d87"
   },
   "https://www.lemondeinformatique.fr/donnees-ia/reflection-ai-fait-tourner-beam-1-0-sur-quatre-gpu-nvidia-b300": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "54691a21cc1e"
   },
   "https://next.ink/275938/attaque-de-cuba-par-les-etats-unis-des-soupcons-de-paris-dinities-sur-polymarket/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "1d6ad8d82d14"
   },
   "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/": {
@@ -655,23 +655,23 @@
    "empreinte": "b28fb09e19c0"
   },
   "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "021ae229c180"
   },
   "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "ac98b6186856"
   },
   "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-bercy-et-la-grande-loge-de-francevictimes-de-vols-de-donnees": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "f0000467a80a"
   },
   "https://www.csoonline.com/article/4265519/citrix-cloud-breach-exposes-customer-data-triggers-widespread-credential-reset-warning.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "2fea371b5682"
   },
   "https://www.lemondeinformatique.fr/cybersecurite-conformite/red-hat-met-ansible-galaxy-hors-ligne-apres-la-compromission-du-registre": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "3b6518ab4c41"
   },
   "https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/": {
@@ -683,27 +683,27 @@
    "empreinte": "c21c1cf0c1b3"
   },
   "https://www.darkreading.com/cybersecurity-operations/ai-adoption-risks-corrected-act-now": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "bb0926e75825"
   },
   "https://next.ink/brief-article/gmail-fait-une-croix-sur-gmailify-et-la-recuperation-des-courriels-par-pop/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "a6a92944e833"
   },
   "https://www.darkreading.com/cyber-risk/panic-prepare-nothing-paradox-crisis-prevention": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "05c94717c646"
   },
   "https://www.lemondeinformatique.fr/cybersecurite-conformite/cybersecurite-comment-les-rssi-s-organisent-face-a-l-acceleration-des-attaques-par-ia": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "3c5eab174b04"
   },
   "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "fbdf36fd9ad4"
   },
   "https://www.lemondeinformatique.fr/donnees-ia/tokens-ia-comment-mckinsey-tente-de-maitriser-ses-couts": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "5e461f8922b1"
   },
   "https://www.bfmtv.com/tech/google/capture-par-google-street-view-le-cliche-d-un-sexagenaire-nu-sur-son-balcon-devient-viral-sur-les-reseaux-sociaux_AN-202612290298.html": {
@@ -711,23 +711,23 @@
    "empreinte": "faa296f6a51f"
   },
   "https://next.ink/275885/en-sante-la-propension-des-llm-a-approuver-les-positions-de-lutilisateur-est-dangereuse/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "1143537e289a"
   },
   "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "f7fc56dea56d"
   },
   "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "110b4a2b8b78"
   },
   "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "7e698b41fe27"
   },
   "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "153239c7db02"
   },
   "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/": {
@@ -735,27 +735,27 @@
    "empreinte": "48a2b4cc14fc"
   },
   "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "bbff0212304d"
   },
   "https://www.zdnet.fr/actualites/voyage-les-compagnies-aeriennes-interdiront-les-batteries-externes-de-grande-capacite-a-compter-du-1er-janvier-511057.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "9bc21c9725f6"
   },
   "https://www.lemondeinformatique.fr/cybersecurite-conformite/jeanne-heure-capgemini-invent-la-remediation-devient-l-axe-majeur-de-la-cybersecurite": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "78fd31aa7c34"
   },
   "https://www.schneier.com/blog/archives/2026/12/on-the-ai-cryptography-crisis.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "3bbba5df43d5"
   },
   "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "b737b3141fa4"
   },
   "https://www.lemondeinformatique.fr/cybersecurite-conformite/anthropic-desactive-un-outil-de-surveillance-cache-dansclaude-desktop-apres-sa-decouverte-par-des-developpeurs": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "9226fae0b12c"
   },
   "https://www.bfmtv.com/tech/bons-plans/vous-etes-un-melomane-exigeant-essayez-gratuitement-deezer-et-appreciez-une-ecoute-sur-mesure_AB-202612290014.html": {
@@ -763,11 +763,11 @@
    "empreinte": "739426ed297f"
   },
   "https://isc.sans.edu/diary/rss/33658": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "3de994e7e5cc"
   },
   "https://www.zdnet.fr/pratique/9-logiciels-windows-100-gratuits-a-installer-sur-le-pc-de-la-famille-ou-le-votre-pour-attaquer-2027-sans-abonnement-509663.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "558505920f05"
   },
   "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner": {
@@ -775,11 +775,11 @@
    "empreinte": "5919f99cccf6"
   },
   "https://www.wired.com/story/expired-tired-wired-brain-computer-interfaces-ai/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "69da5f47154c"
   },
   "https://next.ink/275892/citrix-alerte-sur-un-piratage-de-son-service-de-gestion-des-terminaux/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "6b0417927af7"
   },
   "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/": {
@@ -791,27 +791,27 @@
    "empreinte": "3a42b281952f"
   },
   "https://www.journaldunet.com/economie/immobilier/1561013-immobilier-quand-les-statistiques-des-annonces-contredisent-les-convictions-des-vendeurs/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "c7108f358ba7"
   },
   "https://www.zdnet.fr/publicite/direction-londres-gomoworld-propose-desormais-60-go-pour-1999-e-511022.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "54833e8aac5e"
   },
   "https://www.journaldunet.com/economie/immobilier/1560963-grand-age-qui-financera-les-100-000-places-d-ehpad-necessaires-d-ici-2035/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "235482844099"
   },
   "https://www.zdnet.fr/actualites/openai-change-de-cap-pour-2027-priorite-aux-revenus-plutot-qua-la-conquete-de-nouveaux-utilisateurs-511043.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "6c9f10814e81"
   },
   "https://www.zdnet.fr/blogs/l-esprit-libre/un-enseignant-cree-une-bibliotheque-dillustrations-libres-iconoforge-511078.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "28ffce2b2e33"
   },
   "https://www.wired.com/story/the-worst-hacks-of-2026/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "779f70af0bbe"
   },
   "https://www.bfmtv.com/tech/cybersecurite/recuperer-les-fonds-devient-extremement-difficile-le-gouvernement-chinois-appelle-les-entreprises-a-renforcer-leur-cybersecurite-apres-une-vague-de-piratages-dopes-a-l-ia_AD-202612290206.html": {
@@ -819,115 +819,115 @@
    "empreinte": "3a30030629a7"
   },
   "https://www.journaldunet.com/martech/1560897-on-est-a-combien-de-pipe-le-mot-que-personne-ne-vous-explique-en-arrivant-dans-le-marketing-b2b/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "a40f3b23841b"
   },
   "https://www.journaldunet.com/martech/1560499-repondants-synthetiques-pourquoi-c-est-une-bonne-nouvelle-pour-les-marketeurs/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "f78cbe9f831c"
   },
   "https://www.lemondeinformatique.fr/cybersecurite-conformite/google-renforce-les-garde-fous-de-gemini-face-aux-risques-lies-a-la-cryptographie": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "d7f1f6dbf082"
   },
   "https://next.ink/275873/avec-codex-cloud-openai-permet-de-prototyper-une-app-iphone-sans-xcode/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "0e23c6cdbf34"
   },
   "https://www.zdnet.fr/actualites/ia-les-huit-tendances-et-produits-dont-on-ne-veut-plus-vraiment-entendre-parler-en-2027-511074.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "e18a7a593c8e"
   },
   "https://www.zdnet.fr/actualites/open-source-pourquoi-la-documentation-de-reference-de-linux-perd-a-nouveau-son-mainteneur-511040.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "25ed43fe8148"
   },
   "https://www.zdnet.fr/actualites/conduite-autonome-comment-tesla-prepare-larret-durgence-en-cas-de-panne-de-puce-511038.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "88e462c8abd1"
   },
   "https://www.lemondeinformatique.fr/cybersecurite-conformite/satya-nadella-appelle-a-traiter-les-agents-ia-comme-des-risques-internes": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "0741a59c1e07"
   },
   "https://www.maddyness.com/2026/12/29/quand-une-panne-locale-devient-une-crise-systemique/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "b3555ba8a728"
   },
   "https://next.ink/275768/anthropic-collectait-des-donnees-de-configuration-de-certains-ordinateurs-via-claude/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "e6f3b934472b"
   },
   "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "c11eea02fa38"
   },
   "https://www.zdnet.fr/pratique/projets-perso-de-fin-dannee-7-techniques-de-programmation-ia-pour-passer-du-simple-vibe-coding-au-niveau-pro-en-2027-509661.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "5cf8ed88216c"
   },
   "https://next.ink/275863/les-donnees-des-joueurs-playstation-pourront-servir-a-entrainer-lia-de-sony/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "b1134cbdd706"
   },
   "https://next.ink/275867/liaison-espionnage-et-puces-nvidia-la-justice-singapourienne-poursuit-megaspeed/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "0445e8b6051c"
   },
   "https://www.journaldunet.com/magazine/1560713-plus-long-parcours-ligne-droite/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "4d6f3eb35048"
   },
   "https://www.journaldunet.com/magazine/1560711-cd1-prise-cachee-voiture/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "9d2636857ea0"
   },
   "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "1013c96ce8ba"
   },
   "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "2bd0d40703f5"
   },
   "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "a311e21d8ddd"
   },
   "https://www.marktechpost.com/2026/12/28/google-deepmind-gemini-cryptanalysis-safeguards/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "31d3711a0120"
   },
   "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "b0b83daa7d34"
   },
   "https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "e94df08dc37a"
   },
   "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "ff7b0c63f434"
   },
   "https://www.zdnet.fr/pratique/12-projets-que-jai-developpes-en-collaboration-avec-claude-et-codex-en-2026-dont-ma-boutique-etsy-510188.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "438147c941a6"
   },
   "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "1cd5a4f3144d"
   },
   "https://www.zdnet.fr/actualites/nexpublica-instrument-souverain-de-la-caisse-des-depots-sur-lagentique-511070.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "03178d956979"
   },
   "https://www.lesswrong.com/posts/AwcyR5TEF4xHRZRNa/dec-20-23-2026-business-as-usual": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "e5e1336abfaf"
   },
   "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "c8108060b30a"
   },
   "https://www.marktechpost.com/2026/12/28/what-is-a-token-factory/": {
@@ -935,27 +935,27 @@
    "empreinte": "424c15e9b70c"
   },
   "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "1638101ccb68"
   },
   "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "235836bbdc5a"
   },
   "https://next.ink/brief-article/nouvelle-fuite-de-donnees-a-bercy-cette-fois-au-service-de-consultation-du-plan-cadastral/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "5ffe4e89a8d8"
   },
   "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "1de771ca25b3"
   },
   "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "7c56581dcc5f"
   },
   "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "04f2d6f06026"
   },
   "https://www.marktechpost.com/2026/12/28/what-is-mcp/": {
@@ -963,59 +963,59 @@
    "empreinte": "cecbc947e262"
   },
   "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "3c59eb5d6daa"
   },
   "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "b0a0b807bc12"
   },
   "https://blog.n8n.io/muse-alternatives/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "2298cfc502d3"
   },
   "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "19d1722c0073"
   },
   "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "91d48d456e28"
   },
   "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "881e88c6c006"
   },
   "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "21b648dfe349"
   },
   "https://www.journaldunet.com/cybersecurite/1561019-cyberattaque-revendiquee-que-dire-avant-de-savoir/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "9020eb41e99d"
   },
   "https://www.journaldunet.com/cybersecurite/1560999-quand-la-police-demande-des-donnees-en-urgence-qui-verifie-que-c-est-bien-elle/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "db6accc6ac44"
   },
   "https://next.ink/brief-article/un-remaster-pour-le-fond-decran-de-windows-xp-sans-ia-ni-reunion-interminable/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "6b7b5fa69d93"
   },
   "https://www.journaldunet.com/cybersecurite/1560947-l-evolution-des-relations-entre-editeurs-et-partenaires-cyber/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "3ce43145d45b"
   },
   "https://www.journaldunet.com/cybersecurite/1560763-souverainete-numerique-et-menace-quantique-le-paradoxe-europeen/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "1c3e3770a543"
   },
   "https://www.journaldunet.com/cybersecurite/1560761-faut-il-encore-savoir-pirater-pour-devenir-cybercriminel/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "339065eb7dc1"
   },
   "https://www.lemondeinformatique.fr/cybersecurite-conformite/xefi-vise-par-le-groupe-de-hackers-wasp-qui-menace-de-publier-des-donnees": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "d7f374105d86"
   },
   "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act": {
@@ -1023,79 +1023,79 @@
    "empreinte": "c15ca6233fff"
   },
   "https://www.lemondeinformatique.fr/cybersecurite-conformite/papercut-ng-et-mf-des-attaques-assistees-par-ia-exploitent-plusieurs-failles": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "6150b1ad6c93"
   },
   "https://www.darkreading.com/cyber-risk/tour-of-hacktivism-united-states": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "422010585fbc"
   },
   "https://www.lemondeinformatique.fr/cybersecurite-conformite/whatsapp-renforce-son-chiffrement-avec-une-protection-contre-les-futures-attaques-quantiques": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "037b995f4047"
   },
   "https://next.ink/275800/chez-meta-une-reponse-de-lia-vaut-mieux-quune-chiee-de-liens/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "4f779340066e"
   },
   "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-de-noel-les-acces-aux-si-et-les-prestataires-en-premiere-ligne": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "84865857b677"
   },
   "https://www.csoonline.com/article/4265401/12-times-attackers-exploited-critical-ai-discovered-bugs-in-2026.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "1b0831f0bee3"
   },
   "https://www.darkreading.com/threat-intelligence/cyber-crystal-ball-2026-expectation": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "8fe11933ef99"
   },
   "https://next.ink/275753/des-fabricants-de-consoles-retro-epingles-pour-leur-recours-a-des-puces-memoire-flash-usagees/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "1e99e893183c"
   },
   "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "f1c7dc60e2f6"
   },
   "https://www.schneier.com/blog/archives/2026/12/backdoor-in-debian-linux.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "836278a5bc51"
   },
   "https://www.zdnet.fr/actualites/sante-whoop-souhaite-que-son-assistant-ia-communique-avec-votre-medecin-511015.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "d9028b05b804"
   },
   "https://www.zdnet.fr/pratique/nouveau-smartphone-android-transformez-le-en-labo-scientifique-avec-35-outils-gratuits-pour-epater-petits-et-grands-509660.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "104afea8a351"
   },
   "https://next.ink/275699/lediteur-scientifique-springer-nature-inaccessible-depuis-4-jours-apres-un-incident-cyber/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "88168f204725"
   },
   "https://www.wired.com/story/expired-tired-wired-ai-has-made-math-spicy/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "75ac95c16b97"
   },
   "https://next.ink/brief-article/le-code-source-de-windows-3-1-truffe-de-blagues-de-dev-de-1992-a-fuite-sur-archive-org/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "a8bb614e60a1"
   },
   "https://www.lemondeinformatique.fr/cybersecurite-conformite/semi-conducteurs-donald-trump-s-apprete-a-renforcer-les-restrictions-americaines-sur-les-exportations-de-puces-vers-la-chine": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "fcf20acf49ef"
   },
   "https://www.zdnet.fr/actualites/starlink-veut-utiliser-ses-lasers-pour-eviter-la-saturation-du-reseau-mobile-par-satellite-511011.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "d515a59640d0"
   },
   "https://www.zdnet.fr/actualites/deux-francais-de-plus-relies-au-groupe-shinyhunters-par-la-justice-americaine-510993.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "9409917d415e"
   },
   "https://www.wired.com/story/the-most-dangerous-people-on-the-internet-in-2026/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "df503e2e9f58"
   },
   "https://www.marktechpost.com/2026/12/28/what-is-a-decision-model/": {
@@ -1103,268 +1103,512 @@
    "empreinte": "33e4a8983387"
   },
   "https://next.ink/275689/amendes-gouv-fr-toujours-suspendu-quatre-jours-apres-une-suspicion-dattaque/": {
-   "vu": "2026-12-31",
-   "empreinte": "816b9df477b6"
+   "vu": "2027-01-01",
+   "empreinte": "b4a0143b0001"
   },
   "https://www.zdnet.fr/actualites/chiffrement-gemini-naidera-plus-a-casser-les-protections-dinternet-511005.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "37af7648c531"
   },
   "https://next.ink/brief-article/mistral-ai-a-ete-brievement-pirate-des-sandboxes-vibe-touchees/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "388b06fa7cc0"
   },
   "https://www.journaldunet.com/martech/1559985-comment-le-marketing-et-la-communication-accompagnent-les-startups-deeptech-de-l-innovation-au-marche/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "f71c1aec3d05"
   },
   "https://www.csoonline.com/article/4262234/security-teams-need-ai-tools-but-dont-trust-them-yet.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "a92ab02aa807"
   },
   "https://www.zdnet.fr/actualites/mistral-pirate-les-utilisateurs-de-vibe-invites-a-changer-leurs-cles-510998.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "b90144ff9e84"
   },
   "https://next.ink/275663/starshield-spacex-reconnait-avoir-impose-des-restrictions-a-larmee-ukrainienne/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "39b98d0bbad0"
   },
   "https://www.frenchweb.fr/ces-2027-le-guide-indispensable-pour-ne-pas-passer-a-cote-de-l-essentiel/900000128": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "31227a1622be"
   },
   "https://www.maddyness.com/2026/12/28/prospection-telephonique-b2b-conversation-commerciale/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "63d59bb00c54"
   },
   "https://www.zdnet.fr/pratique/nouvelle-tv-sous-le-sapin-pourquoi-limage-semble-moins-eclatante-quen-magasin-et-comment-desactiver-le-mode-demo-509657.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "644fa85aeeeb"
   },
   "https://next.ink/275665/match-act-donald-trump-dit-non-a-une-loi-quil-va-laisser-passer/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "574a767d841c"
   },
   "https://www.journaldunet.com/magazine/1560709-rv1-il-porte-plainte-contre-lui-meme/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "d02693fd69e2"
   },
   "https://www.journaldunet.com/patrimoine/finances-personnelles/1560707-bp1-objets-grenier-valeur/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "6af0719ad5de"
   },
   "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "4cea459d194c"
   },
   "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "13fb2e30663f"
   },
   "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "935ff38f1fcb"
   },
   "https://www.zdnet.fr/actualites/les-coupures-de-courant-liees-aux-intemperies-pourraient-couter-cher-a-votre-entreprise-6-conseils-pour-eviter-les-degats-510952.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "25e35f254258"
   },
   "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "d29a183ee5f3"
   },
   "https://www.zdnet.fr/guide-achat/faux-positif-antivirus-comment-debloquer-un-fichier-de-travail-sans-risque-510988.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "bc2d55e278b0"
   },
   "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "05a5ba1061b7"
   },
   "https://www.zdnet.fr/actualites/bpifrance-se-dote-dun-lab-ia-tourne-vers-la-finance-511030.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "c6af035ee929"
   },
   "https://www.zdnet.fr/actualites/securite-apple-vient-de-corriger-une-faille-zero-day-liee-a-des-attaques-ciblees-511026.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "109579916a72"
   },
   "https://www.darkreading.com/events/virtual-event-know-your-attack-surface-getting-ahead-of-cyber-threats": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "66969a35d22c"
   },
   "https://next.ink/276406/en-coree-les-employes-des-centres-dappel-pourront-raccrocher-au-nez-des-agents-ia/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "19637a74510f"
   },
   "https://www.lemondeinformatique.fr/cybersecurite-conformite/cryptographie-post-quantique-la-nsa-liste-les-algorithmes-a-remplacer-en-priorite": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "a83449d69cb0"
   },
   "https://isc.sans.edu/diary/rss/33664": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "5b45ef72d3c5"
   },
   "https://www.lemondeinformatique.fr/cybersecurite-conformite/cryptographie-post-quantique-thales-anticipe-trois-a-quatre-ans-de-renouvellement-des-hsm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "df249e4796da"
   },
   "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "9d19c12d566e"
   },
   "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "4c545713e39b"
   },
   "https://www.bfmtv.com/tech/cybersecurite/ils-sont-utilises-pour-securiser-des-applications-de-messagerie-chiffree-et-des-services-bancaires-l-agence-americaine-de-renseignement-liste-les-algorithmes-cryptographiques-menaces-par-l-ia_AV-202612310305.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "72dd3bf96acc"
   },
   "https://next.ink/276421/parcoursup-encore-pirate-nous-avons-analyse-les-300-mo-de-donnees-publiees/": {
-   "vu": "2026-12-31",
-   "empreinte": "09df9ecc7a39"
+   "vu": "2027-01-01",
+   "empreinte": "da7876e53aef"
   },
   "https://www.zdnet.fr/pratique/vous-avez-recu-un-flipper-zero-oubliez-tiktok-voici-7-hacks-vraiment-utiles-et-bluffants-a-tester-pendant-les-vacances-509667.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "3a5b361f5e02"
   },
   "https://www.bfmtv.com/tech/actualites/video-xbox-play-station-ea-licenciements-retour-sur-une-annee-2026-charniere_VN-202612310304.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "771e98fff598"
   },
   "https://www.bfmtv.com/tech/replay-emissions/multijoueurs/xbox-play-station-ea-licenciements-retour-sur-une-annee-2026-charniere_EN-202612310286.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "771e98fff598"
   },
   "https://therecord.media/european-banks-shut-online-services-amid-ai-fears": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "079f6014a9e7"
   },
   "https://www.wired.com/story/expired-tired-wired-2026-news-quiz/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "643bdc244b18"
   },
   "https://www.marktechpost.com/2026/12/31/ai-in-2027/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "780092e90c6b"
   },
   "https://www.wired.com/story/nurse-advice-about-ai-medical-scribes/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "073df84b148f"
   },
   "https://www.lemondeinformatique.fr/donnees-ia/spacex-aurait-utilise-claude-pour-entrainer-grok": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "9c83ea5eff21"
   },
   "https://www.zdnet.fr/publicite/un-seul-appareil-a-securiser-norton-propose-antivirus-et-vpn-a-tarif-reduit-511120.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "e21d0b991841"
   },
   "https://www.zdnet.fr/actualites/ia-a-peine-lances-certains-modeles-perdent-la-moitie-de-leur-part-de-marche-en-deux-semaines-511137.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "652c68267260"
   },
   "https://www.bfmtv.com/tech/actualites/cybersecurite/site-des-impots-dossier-facile-pour-renforcer-la-securite-des-services-publics-face-aux-cyberattaques-les-operations-de-maintenance-s-enchainent-et-elles-pourraient-durer-plusieurs-jours_AV-202612310266.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "2e05615f4a42"
   },
   "https://www.lemondeinformatique.fr/donnees-ia/ia-generative-les-nouveaux-modeles-perdent-rapidement-du-terrain-face-a-leurs-successeurs": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "85cca87faffb"
   },
   "https://next.ink/276382/impots-payfip-ensap-la-dgfip-coupe-plusieurs-services-en-ligne/": {
-   "vu": "2026-12-31",
-   "empreinte": "a63f429f240f"
+   "vu": "2027-01-01",
+   "empreinte": "b902bd8478df"
   },
   "https://www.bfmtv.com/tech/cybersecurite/nous-avons-beaucoup-numerise-sans-faire-evoluer-la-securite-au-meme-rythme-pourquoi-les-cyberattaques-accompagnees-de-fuites-de-donnees-se-sont-multipliees-en-france_AV-202612310244.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "2b5443702ed7"
   },
   "https://www.zdnet.fr/actualites/lassemblee-nationale-visee-par-une-attaque-informatique-le-gouvernement-presse-dagir-511129.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "d5e8e4d2f8d9"
   },
   "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "3a47f9a080e2"
   },
   "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "4808498dbc53"
   },
   "https://www.bfmtv.com/tech/intelligence-artificielle/des-demi-verites-et-de-purs-mensonges-apres-les-revelations-du-new-york-times-elon-musk-minimise-l-utilisation-de-l-ia-d-anthropic-pour-entrainer-grok_AD-202612310226.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "e589f0b77695"
   },
   "https://www.bfmtv.com/tech/cybersecurite/nous-avons-eu-une-intrusion-dans-le-systeme-de-france-titres-le-site-de-traitement-des-permis-de-conduire-suspendu-preventivement-apres-une-suspicion-de-cyberattaque_AD-202612310225.html": {
-   "vu": "2026-12-31",
-   "empreinte": "9c9973adb249"
+   "vu": "2027-01-01",
+   "empreinte": "38af847b66d0"
   },
   "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "7640071d3bb8"
   },
   "https://next.ink/276308/aux-etats-unis-snap-va-revoir-en-profondeur-snapchat-pour-echapper-aux-proces/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "417626993352"
   },
   "https://www.marktechpost.com/2026/12/31/qwen-audio-4-live-asr-tts/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "4a1888d9ea20"
   },
   "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "6c1dc0537157"
   },
   "https://www.lemondeinformatique.fr/cybersecurite-conformite/linux-une-faille-de-glibc-permet-a-un-utilisateur-local-d-obtenir-les-privileges-root": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "91d774fefa5e"
   },
   "https://next.ink/276350/grok-aurait-beaucoup-appris-de-claude-a-linsu-danthropic/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "6b705f28e6d0"
   },
   "https://www.lemondeinformatique.fr/cybersecurite-conformite/apres-le-piratage-de-gemini-reuters-revele-des-tentatives-d-intrusion-chez-anthropic": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "c87b8d850951"
   },
   "https://next.ink/brief-article/apres-mistral-et-google-anthropic-dans-le-viseur-des-pirates/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "2e15aa6ecb9d"
   },
   "https://www.bfmtv.com/tech/cybersecurite/notre-securite-doit-devenir-beaucoup-plus-robuste-dans-un-avenir-proche-selon-son-patron-anthropic-a-resiste-a-une-attaque-informatique_AD-202612310108.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "0202f3eadf6d"
   },
   "https://www.journaldunet.com/patrimoine/finances-personnelles/1560721-hf1-ehpad-information-paiement/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "64da8808cb15"
   },
   "https://www.bfmtv.com/tech/actualites/reseaux-sociaux/100-000-dollars-par-mois-pour-lire-les-messages-de-donald-trump-quelques-fractions-de-seconde-avant-tout-le-monde-faire-payer-l-acces-a-truth-social-est-probablement-inconstitutionnel-selon-un-juge-federal_AD-202612310068.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "6624030d976b"
   },
   "https://www.journaldunet.com/magazine/1560719-cd1-voiture-radar-est/": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "ffc3df872c23"
   },
   "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "564a812e9d0a"
   },
   "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "2b7efd462e92"
   },
   "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "21dada334603"
   },
   "https://www.zdnet.fr/actualites/ces-2027-a-quoi-sattendre-quand-et-comment-le-suivre-511157.htm": {
-   "vu": "2026-12-31",
+   "vu": "2027-01-01",
    "empreinte": "1cfea1841aed"
+  },
+  "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/": {
+   "vu": "2027-01-01",
+   "empreinte": "28a9eda9b554"
+  },
+  "https://isc.sans.edu/diary/rss/33666": {
+   "vu": "2027-01-01",
+   "empreinte": "3a07bd84fffc"
+  },
+  "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027": {
+   "vu": "2027-01-01",
+   "empreinte": "79511ce6414e"
+  },
+  "https://www.bfmtv.com/tech/bons-plans/il-se-distribue-comme-des-petits-pains-le-nouveau-reveil-connecte-amazon-echo-spot-a-conquis-des-milliers-de-francais_AB-202701010013.html": {
+   "vu": "2027-01-01",
+   "empreinte": "ab7cf3803ea4"
+  },
+  "https://www.bfmtv.com/tech/bons-plans/netflix-disney-et-prime-video-au-meme-endroit-0-euro-pour-tous-ces-abonnements-streaming-avec-free_AB-202701010006.html": {
+   "vu": "2027-01-01",
+   "empreinte": "08d3c9f4a92e"
+  },
+  "https://www.bfmtv.com/tech/cybersecurite/c-est-un-jeu-du-chat-et-de-la-souris-entre-outil-d-industrialisation-des-attaques-pour-les-hackers-et-menace-pour-le-chiffrement-comment-l-ia-a-mis-a-terre-la-cybersecurite-en-2026_AV-202701010221.html": {
+   "vu": "2027-01-01",
+   "empreinte": "a540c22c4216"
+  },
+  "https://www.marktechpost.com/2027/01/01/what-is-a-distillation-attack/": {
+   "vu": "2027-01-01",
+   "empreinte": "96ec9130337e"
+  },
+  "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html": {
+   "vu": "2027-01-01",
+   "empreinte": "ac8b2485a13b"
+  },
+  "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html": {
+   "vu": "2027-01-01",
+   "empreinte": "3d5f10cad671"
+  },
+  "https://www.zdnet.fr/actualites/samsung-envisage-de-reintroduire-le-s-pen-sur-ses-telephones-pliables-en-2027-511190.htm": {
+   "vu": "2027-01-01",
+   "empreinte": "9693dc21a752"
+  },
+  "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html": {
+   "vu": "2027-01-01",
+   "empreinte": "249e47460c1f"
+  },
+  "https://www.zdnet.fr/publicite/avast-premium-security-un-ordinateur-et-un-smartphone-proteges-des-4188-e-511154.htm": {
+   "vu": "2027-01-01",
+   "empreinte": "67bb5ef39216"
+  },
+  "https://www.bfmtv.com/tech/bons-plans/banque-en-ligne/pea-fortuneo-ne-facture-pas-le-premier-ordre-du-mois-jusqu-a-500-euros_AB-202701010030.html": {
+   "vu": "2027-01-01",
+   "empreinte": "24a9cb069e34"
+  },
+  "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html": {
+   "vu": "2027-01-01",
+   "empreinte": "0eae8f8b094b"
+  },
+  "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html": {
+   "vu": "2027-01-01",
+   "empreinte": "f1b465fc7437"
+  },
+  "https://www.bfmtv.com/tech/bons-plans/il-s-ecoule-par-conteneurs-depuis-mardi-le-jeu-video-fc27-seduit-des-milliers-de-gamers_AB-202701010014.html": {
+   "vu": "2027-01-01",
+   "empreinte": "365719bb8269"
+  },
+  "https://www.bfmtv.com/tech/bons-plans/intersport-ne-fait-pas-la-dentelle-son-velo-electrique-passe-sous-les-1000-euros-mais-il-n-y-en-aura-pas-pour-tout-le-monde_AB-202701010002.html": {
+   "vu": "2027-01-01",
+   "empreinte": "7b18d388a15e"
+  },
+  "https://www.bfmtv.com/tech/bons-plans/banque-en-ligne/bonus-de-bienvenue-avantages-voyage-et-flexibilite-revolut-la-banque-des-plus-malins_AB-202612310009.html": {
+   "vu": "2027-01-01",
+   "empreinte": "f9af954572cd"
+  },
+  "https://www.journaldunet.com/management/ressources-humaines/1560725-rv1-licenciement-salarie-infidele/": {
+   "vu": "2027-01-01",
+   "empreinte": "d0d0ef423df1"
+  },
+  "https://www.journaldunet.com/magazine/1560723-cd1-smartphone-espace-secret/": {
+   "vu": "2027-01-01",
+   "empreinte": "d18b1eda3544"
+  },
+  "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html": {
+   "vu": "2027-01-01",
+   "empreinte": "88b6574a2353"
+  },
+  "https://www.journaldunet.com/patrimoine/guide-des-finances-personnelles/1421603-prix-du-tabac-les-nouveaux-tarifs-depuis-le-1er-janvier-2027/": {
+   "vu": "2027-01-01",
+   "empreinte": "c200b59546bf"
+  },
+  "https://www.bfmtv.com/tech/bons-plans/auchan-vend-cette-tv-de-marque-a-moins-de-100-euros-ce-matin-erreur-de-prix-ou-offre-dingue-de-ce-debut-2027_AB-202701010022.html": {
+   "vu": "2027-01-01",
+   "empreinte": "2af51f98036e"
+  },
+  "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html": {
+   "vu": "2027-01-01",
+   "empreinte": "a3fa46f0e1ef"
+  },
+  "https://www.zdnet.fr/pratique/pc-windows-11-au-ralenti-pendant-les-fetes-le-grand-menage-gratuit-sans-rien-installer-pour-lui-redonner-du-souffle-509608.htm": {
+   "vu": "2027-01-01",
+   "empreinte": "5b0883cd9665"
+  },
+  "https://www.zdnet.fr/actualites/ia-la-chine-tire-un-bilan-optimiste-et-compte-aussi-sur-dautres-domaines-511194.htm": {
+   "vu": "2027-01-01",
+   "empreinte": "023c603c9fbf"
+  },
+  "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/": {
+   "vu": "2027-01-01",
+   "empreinte": "3592844cf389"
+  },
+  "https://www.csoonline.com/article/4265857/apache-software-foundation-data-breach-exposed-backups-and-credentials.html": {
+   "vu": "2027-01-01",
+   "empreinte": "53ae12328c6c"
+  },
+  "https://www.bfmtv.com/tech/bons-plans/redmagic-12-pro-une-revolution-technologique-memes-les-gamers-les-plus-exigeants-sont-seduits-par-les-performances_AB-202612310011.html": {
+   "vu": "2027-01-01",
+   "empreinte": "78c72eb7db31"
+  },
+  "https://www.theregister.com/offbeat/2026/12/31/no-needle-needed-play-your-records-with-an-iphone-camera-and-gpt-instead/5318770": {
+   "vu": "2027-01-01",
+   "empreinte": "1be402050e50"
+  },
+  "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/": {
+   "vu": "2027-01-01",
+   "empreinte": "24fd1e119fa5"
+  },
+  "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/": {
+   "vu": "2027-01-01",
+   "empreinte": "6a256c5d7132"
+  },
+  "https://www.bfmtv.com/tech/actualites/un-meme-acteur-malveillant-le-parquet-de-paris-sur-la-piste-d-un-seul-hacker-apres-les-cyberattaques-contre-l-assemblee-et-parcoursup_AD-202612310439.html": {
+   "vu": "2027-01-01",
+   "empreinte": "71f7c817dc71"
+  },
+  "https://www.marktechpost.com/2026/12/31/cmu-latent-space-programming-minimax-h3/": {
+   "vu": "2027-01-01",
+   "empreinte": "defa3c79383a"
+  },
+  "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/": {
+   "vu": "2027-01-01",
+   "empreinte": "edb41d91ad23"
+  },
+  "https://www.schneier.com/blog/archives/2026/12/dutch-court-bans-meta-smart-glasses.html": {
+   "vu": "2027-01-01",
+   "empreinte": "7fda74b040b4"
+  },
+  "https://www.frenchweb.fr/pour-raconter-2026-on-a-commence-par-relire-2010/900000129": {
+   "vu": "2027-01-01",
+   "empreinte": "c129f32894f8"
+  },
+  "https://www.bfmtv.com/tech/cybersecurite/info-bfmtv-nous-sommes-actuellement-infiltres-dans-deux-grands-ministeres-les-revelations-du-hacker-0x-ruby-qui-revendique-plusieurs-cyberattaques_AN-202612310395.html": {
+   "vu": "2027-01-01",
+   "empreinte": "d8798a941282"
+  },
+  "https://next.ink/276099/toute-lequipe-de-next-vous-souhaite-une-excellente-annee-2027/": {
+   "vu": "2027-01-01",
+   "empreinte": "6c8eb2ce4af6"
+  },
+  "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/": {
+   "vu": "2027-01-01",
+   "empreinte": "f6cdb0bd851a"
+  },
+  "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/": {
+   "vu": "2027-01-01",
+   "empreinte": "46072c14f8be"
+  },
+  "https://next.ink/276487/les-etats-unis-interdisent-les-paris-sur-la-guerre-et-la-mort/": {
+   "vu": "2027-01-01",
+   "empreinte": "ffaf3fdcfe51"
+  },
+  "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html": {
+   "vu": "2027-01-01",
+   "empreinte": "217915e01531"
+  },
+  "https://next.ink/276471/sur-spotify-les-artistes-ia-ont-perdu-des-millions-dauditeurs/": {
+   "vu": "2027-01-01",
+   "empreinte": "5c6cf81ffbce"
+  },
+  "https://next.ink/276164/les-tops-2026-de-next/": {
+   "vu": "2027-01-01",
+   "empreinte": "c6c5620e0b77"
+  },
+  "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/": {
+   "vu": "2027-01-01",
+   "empreinte": "a8f46d69e1a3"
+  },
+  "https://www.lemondeinformatique.fr/donnees-ia/ia-vocale-2027-l-annee-du-passage-a-l-echelle-dans-les-entreprises": {
+   "vu": "2027-01-01",
+   "empreinte": "d7b01d1ceb4c"
+  },
+  "https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom": {
+   "vu": "2027-01-01",
+   "empreinte": "198cfe217152"
+  },
+  "https://www.darkreading.com/cybersecurity-operations/quote-to-cash-system-worst-place-learn-agentic-ai-security": {
+   "vu": "2027-01-01",
+   "empreinte": "e4f0751235c6"
+  },
+  "https://therecord.media/france-cyberattacks-website-offline": {
+   "vu": "2027-01-01",
+   "empreinte": "a83d08de770e"
+  },
+  "https://www.lemondeinformatique.fr/cybersecurite-conformite/whatsapp-bloquera-des-janvier-2027-l-acces-a-sa-messagerie-sur-les-iphone-vulnerables": {
+   "vu": "2027-01-01",
+   "empreinte": "e8ae3edba5b9"
+  },
+  "https://www.darkreading.com/cybersecurity-operations/good-news-cybersecurity-bright-spots-2026": {
+   "vu": "2027-01-01",
+   "empreinte": "a04189e63367"
+  },
+  "https://www.lemondeinformatique.fr/donnees-ia/sur-android-gemini-pourrait-poursuivre-les-conversations-hors-ligne-avec-gemma-4": {
+   "vu": "2027-01-01",
+   "empreinte": "033ee8f5e100"
+  },
+  "https://www.bfmtv.com/tech/cybersecurite/aucune-donnee-personnelle-de-candidat-n-est-concernee-victime-d-une-cyberattaque-le-site-d-information-publique-de-parcoursup-inaccessible-jusqu-a-la-semaine-prochaine_AV-202612310349.html": {
+   "vu": "2027-01-01",
+   "empreinte": "3baa1c64c2bd"
+  },
+  "https://therecord.media/spain-football-rfef-cyberattack": {
+   "vu": "2027-01-01",
+   "empreinte": "afcba683748c"
+  },
+  "https://www.lemondeinformatique.fr/cybersecurite-conformite/faille-de-securite-sur-239-modeles-de-pc-portables-asus-le-constructeur-revoit-ses-consignes": {
+   "vu": "2027-01-01",
+   "empreinte": "5eb81763ab12"
+  },
+  "https://www.zdnet.fr/blogs/l-esprit-libre/libre-et-open-source-express-dons-aux-associations-gimp-universite-de-tours-souverains-et-tech-libera-suite-511178.htm": {
+   "vu": "2027-01-01",
+   "empreinte": "d5d477819db0"
+  },
+  "https://www.zdnet.fr/actualites/ces-2027-lg-electronics-devoile-lg-onspire-sa-solution-dia-pour-lautomobile-511172.htm": {
+   "vu": "2027-01-01",
+   "empreinte": "90347c93a48b"
+  },
+  "https://www.zdnet.fr/publicite/londres-pour-les-fetes-gomoworld-propose-30-go-a-seulement-1099-e-511151.htm": {
+   "vu": "2027-01-01",
+   "empreinte": "ad9b50aa3c92"
+  },
+  "https://www.zdnet.fr/pratique/iphone-perdu-dans-la-cohue-des-fetes-lastuce-du-sms-magique-pour-le-retrouver-sans-lapp-localiser-509610.htm": {
+   "vu": "2027-01-01",
+   "empreinte": "f20d21ef94cd"
+  },
+  "https://huggingface.co/blog/agentic-resource-discovery": {
+   "vu": "2027-01-01",
+   "empreinte": "a65350d59064"
   }
  },
  "echecs": {},
@@ -1560,34 +1804,6 @@
      "adresse": "https://www.bfmtv.com/tech/cybersecurite/nom-adresse-postale-numero-de-telephone-canal-victime-d-une-fuite-de-donnees-apres-la-cyberattaque-d-un-prestataire_AN-202612290351.html",
      "source": "BFM Tech",
      "note": 4,
-     "payant": false,
-     "paru": "2026-12-31"
-    }
-   }
-  },
-  {
-   "titre": "Amendes.gouv.fr suspendu puis rouvert : le ministère de l’Intérieur affirme qu’aucune donnée personnelle n’a fuité",
-   "texte": "Le télépaiement de l’Antai a été suspendu le 24 décembre après une suspicion d’attaque sur son prestataire externalisé, puis remis en ligne le 30 décembre. Le ministère de l’Intérieur déclare qu’aucune donnée personnelle des usagers n’a été compromise, seules des informations de quittance étant concernées, tandis qu’une réclamation évoque 2,7 millions de numéros d’amende et 1,26 million d’enregistrements JSON exposés.",
-   "explicite": "Les usagers dont l’échéance tombait pendant la suspension obtiennent 12 jours supplémentaires pour payer leur amende.",
-   "articles": {
-    "https://next.ink/275689/amendes-gouv-fr-toujours-suspendu-quatre-jours-apres-une-suspicion-dattaque/": {
-     "adresse": "https://next.ink/275689/amendes-gouv-fr-toujours-suspendu-quatre-jours-apres-une-suspicion-dattaque/",
-     "source": "Next.ink",
-     "note": 5,
-     "payant": false,
-     "paru": "2026-12-31"
-    },
-    "https://www.zdnet.fr/actualites/cadastre-amendes-et-ministere-de-linterieur-le-noel-mouvemente-de-ladministration-511084.htm": {
-     "adresse": "https://www.zdnet.fr/actualites/cadastre-amendes-et-ministere-de-linterieur-le-noel-mouvemente-de-ladministration-511084.htm#xtor=RSS-1",
-     "source": "ZDNet France",
-     "note": 4,
-     "payant": false,
-     "paru": "2026-12-31"
-    },
-    "https://www.bfmtv.com/tech/actualites/cybersecurite/aucune-donnee-personnelle-des-usagers-n-a-ete-compromise-le-service-de-paiement-en-ligne-des-amendes-antai-a-rouvert-ses-portes-apres-une-suspicion-de-cyberattaque_AD-202612300375.html": {
-     "adresse": "https://www.bfmtv.com/tech/actualites/cybersecurite/aucune-donnee-personnelle-des-usagers-n-a-ete-compromise-le-service-de-paiement-en-ligne-des-amendes-antai-a-rouvert-ses-portes-apres-une-suspicion-de-cyberattaque_AD-202612300375.html",
-     "source": "BFM Tech",
-     "note": 3,
      "payant": false,
      "paru": "2026-12-31"
     }
@@ -2840,90 +3056,6 @@
    }
   },
   {
-   "titre": "Google ne confirme pas si les poids de Gemini 4 ont été volés, information clé pour évaluer le risque de reproduction",
-   "texte": "Mistral a subi une intrusion dans ses sandboxes Vibe en novembre, et Anthropic a déjoué des tentatives d'intrusion sans vol de code ni de poids. Le lien entre ces incidents et le vol de code Gemini 4 chez Google reste indéterminé.",
-   "explicite": "Les clients de Mistral sont invités à révoquer et remplacer les identifiants ou secrets pouvant être stockés dans les sandboxes Vibe affectés.",
-   "articles": {
-    "https://www.zdnet.fr/actualites/gemini-4-pirate-la-question-des-poids-du-modele-reste-sans-reponse-511094.htm": {
-     "adresse": "https://www.zdnet.fr/actualites/gemini-4-pirate-la-question-des-poids-du-modele-reste-sans-reponse-511094.htm#xtor=RSS-1",
-     "source": "ZDNet France",
-     "note": 5,
-     "payant": false,
-     "paru": "2026-12-31"
-    },
-    "https://www.bfmtv.com/tech/cybersecurite/c-est-un-incident-serieux-google-revele-qu-un-pirate-a-copie-des-secrets-de-fabrication-de-ses-modeles-d-ia_AD-202612300052.html": {
-     "adresse": "https://www.bfmtv.com/tech/cybersecurite/c-est-un-incident-serieux-google-revele-qu-un-pirate-a-copie-des-secrets-de-fabrication-de-ses-modeles-d-ia_AD-202612300052.html",
-     "source": "BFM Tech",
-     "note": 5,
-     "payant": false,
-     "paru": "2026-12-31"
-    },
-    "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi": {
-     "adresse": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
-     "source": "The Verge — AI",
-     "note": 4,
-     "payant": false,
-     "paru": "2026-12-31"
-    },
-    "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html": {
-     "adresse": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
-     "source": "The Hacker News",
-     "note": 4,
-     "payant": false,
-     "paru": "2026-12-31"
-    },
-    "https://www.lemondeinformatique.fr/cybersecurite-conformite/google-confirme-le-vol-de-code-de-deux-modeles-gemini-4": {
-     "adresse": "https://www.lemondeinformatique.fr/cybersecurite-conformite/google-confirme-le-vol-de-code-de-deux-modeles-gemini-4",
-     "source": "Le Monde Informatique — Sécurité",
-     "note": 4,
-     "payant": false,
-     "paru": "2026-12-31"
-    },
-    "https://next.ink/brief-article/google-pirate-le-code-de-gemini-4-hydrogen-et-de-gemini-4-carbon-a-ete-recupere/": {
-     "adresse": "https://next.ink/brief-article/google-pirate-le-code-de-gemini-4-hydrogen-et-de-gemini-4-carbon-a-ete-recupere/",
-     "source": "Next.ink",
-     "note": 4,
-     "payant": false,
-     "paru": "2026-12-31"
-    },
-    "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/": {
-     "adresse": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
-     "source": "BleepingComputer",
-     "note": 4,
-     "payant": false,
-     "paru": "2026-12-31"
-    },
-    "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html": {
-     "adresse": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
-     "source": "The Hacker News",
-     "note": 5,
-     "payant": false,
-     "paru": "2026-12-31"
-    },
-    "https://www.lemondeinformatique.fr/cybersecurite-conformite/apres-le-piratage-de-gemini-reuters-revele-des-tentatives-d-intrusion-chez-anthropic": {
-     "adresse": "https://www.lemondeinformatique.fr/cybersecurite-conformite/apres-le-piratage-de-gemini-reuters-revele-des-tentatives-d-intrusion-chez-anthropic",
-     "source": "Le Monde Informatique — Sécurité",
-     "note": 5,
-     "payant": false,
-     "paru": "2026-12-31"
-    },
-    "https://next.ink/brief-article/apres-mistral-et-google-anthropic-dans-le-viseur-des-pirates/": {
-     "adresse": "https://next.ink/brief-article/apres-mistral-et-google-anthropic-dans-le-viseur-des-pirates/",
-     "source": "Next.ink",
-     "note": 4,
-     "payant": false,
-     "paru": "2026-12-31"
-    },
-    "https://www.bfmtv.com/tech/cybersecurite/notre-securite-doit-devenir-beaucoup-plus-robuste-dans-un-avenir-proche-selon-son-patron-anthropic-a-resiste-a-une-attaque-informatique_AD-202612310108.html": {
-     "adresse": "https://www.bfmtv.com/tech/cybersecurite/notre-securite-doit-devenir-beaucoup-plus-robuste-dans-un-avenir-proche-selon-son-patron-anthropic-a-resiste-a-une-attaque-informatique_AD-202612310108.html",
-     "source": "BFM Tech",
-     "note": 4,
-     "payant": false,
-     "paru": "2026-12-31"
-    }
-   }
-  },
-  {
    "titre": "Lecornu impose 5 % des budgets numériques ministériels à la cybersécurité dès 2027 et prépare à des coupures de services",
    "texte": "Le Premier ministre demande d'accepter les interruptions préventives de services pour limiter l'impact des cyberattaques. Le site des impôts et DossierFacile sont déjà concernés par des maintenances ou suspensions.",
    "explicite": "En cas d'attaque détectée, il faut couper les services pour éviter des dégâts bien plus importants.",
@@ -2974,90 +3106,6 @@
      "adresse": "https://www.bfmtv.com/tech/actualites/cybersecurite/site-des-impots-dossier-facile-pour-renforcer-la-securite-des-services-publics-face-aux-cyberattaques-les-operations-de-maintenance-s-enchainent-et-elles-pourraient-durer-plusieurs-jours_AV-202612310266.html",
      "source": "BFM Tech",
      "note": 4,
-     "payant": false,
-     "paru": "2026-12-31"
-    }
-   }
-  },
-  {
-   "titre": "La NSA et la CISA exigent de corriger immédiatement DSA, certains Diffie-Hellman et les couplages, et de migrer vers le post-quantique",
-   "texte": "Le NIST interdira les nouveaux usages de P-256 et Ed25519 après le 31 décembre 2027, et dépréciera RSA et les courbes inférieures à P-384 après 2028. Aucune attaque sur un système déployé n'est documentée.",
-   "explicite": "Corriger immédiatement les trois algorithmes les plus vulnérables et accélérer la migration vers la cryptographie post-quantique.",
-   "articles": {
-    "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/": {
-     "adresse": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
-     "source": "BleepingComputer",
-     "note": 5,
-     "payant": false,
-     "paru": "2026-12-31"
-    },
-    "https://www.zdnet.fr/actualites/chiffrement-gemini-naidera-plus-a-casser-les-protections-dinternet-511005.htm": {
-     "adresse": "https://www.zdnet.fr/actualites/chiffrement-gemini-naidera-plus-a-casser-les-protections-dinternet-511005.htm#xtor=RSS-1",
-     "source": "ZDNet France",
-     "note": 5,
-     "payant": false,
-     "paru": "2026-12-31"
-    },
-    "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades": {
-     "adresse": "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades",
-     "source": "The Record",
-     "note": 3,
-     "payant": false,
-     "paru": "2026-12-31"
-    },
-    "https://www.lemondeinformatique.fr/cybersecurite-conformite/cryptographie-post-quantique-la-nsa-liste-les-algorithmes-a-remplacer-en-priorite": {
-     "adresse": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cryptographie-post-quantique-la-nsa-liste-les-algorithmes-a-remplacer-en-priorite",
-     "source": "Le Monde Informatique — Sécurité",
-     "note": 5,
-     "payant": false,
-     "paru": "2026-12-31"
-    },
-    "https://www.bfmtv.com/tech/cybersecurite/ils-sont-utilises-pour-securiser-des-applications-de-messagerie-chiffree-et-des-services-bancaires-l-agence-americaine-de-renseignement-liste-les-algorithmes-cryptographiques-menaces-par-l-ia_AV-202612310305.html": {
-     "adresse": "https://www.bfmtv.com/tech/cybersecurite/ils-sont-utilises-pour-securiser-des-applications-de-messagerie-chiffree-et-des-services-bancaires-l-agence-americaine-de-renseignement-liste-les-algorithmes-cryptographiques-menaces-par-l-ia_AV-202612310305.html",
-     "source": "BFM Tech",
-     "note": 5,
-     "payant": false,
-     "paru": "2026-12-31"
-    },
-    "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html": {
-     "adresse": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
-     "source": "The Hacker News",
-     "note": 5,
-     "payant": false,
-     "paru": "2026-12-31"
-    }
-   }
-  },
-  {
-   "titre": "La DGFiP coupe impots.gouv.fr, PayFiP et Ensap après l’intrusion du 24 décembre",
-   "texte": "Depuis l’attaque du 24 décembre, la DGFiP a étendu les coupures aux sites des impôts, PayFiP et Ensap, et l’identification via les impôts sur France Connect est interrompue. La CNIL avait déjà mis en demeure la DGFiP le 10 décembre pour des manquements ayant permis deux violations durant l’été 2026.",
-   "explicite": "Les espaces et services en ligne des Finances publiques sont inaccessibles ; l’identification via les impôts sur France Connect ne fonctionne plus.",
-   "articles": {
-    "https://www.bfmtv.com/tech/cybersecurite/numeros-de-parcelle-locaux-noms-plus-de-35-millions-de-proprietaires-ont-potentiellement-ete-pirates-lors-de-la-cyberattaque-du-site-du-cadastre_AD-202612300066.html": {
-     "adresse": "https://www.bfmtv.com/tech/cybersecurite/numeros-de-parcelle-locaux-noms-plus-de-35-millions-de-proprietaires-ont-potentiellement-ete-pirates-lors-de-la-cyberattaque-du-site-du-cadastre_AD-202612300066.html",
-     "source": "BFM Tech",
-     "note": 4,
-     "payant": false,
-     "paru": "2026-12-31"
-    },
-    "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-bercy-et-la-grande-loge-de-francevictimes-de-vols-de-donnees": {
-     "adresse": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-bercy-et-la-grande-loge-de-francevictimes-de-vols-de-donnees",
-     "source": "Le Monde Informatique — Sécurité",
-     "note": 4,
-     "payant": false,
-     "paru": "2026-12-31"
-    },
-    "https://next.ink/brief-article/nouvelle-fuite-de-donnees-a-bercy-cette-fois-au-service-de-consultation-du-plan-cadastral/": {
-     "adresse": "https://next.ink/brief-article/nouvelle-fuite-de-donnees-a-bercy-cette-fois-au-service-de-consultation-du-plan-cadastral/",
-     "source": "Next.ink",
-     "note": 4,
-     "payant": false,
-     "paru": "2026-12-31"
-    },
-    "https://next.ink/276382/impots-payfip-ensap-la-dgfip-coupe-plusieurs-services-en-ligne/": {
-     "adresse": "https://next.ink/276382/impots-payfip-ensap-la-dgfip-coupe-plusieurs-services-en-ligne/",
-     "source": "Next.ink",
-     "note": 5,
      "payant": false,
      "paru": "2026-12-31"
     }
@@ -3134,20 +3182,6 @@
     "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids": {
      "adresse": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
      "source": "The Verge — AI",
-     "note": 5,
-     "payant": false,
-     "paru": "2026-12-31"
-    }
-   }
-  },
-  {
-   "titre": "La fuite de Parcoursup expose 66 comptes d’administration, dont six avec le rôle admin",
-   "texte": "Les 300 Mo de données publiées contiennent 66 comptes actifs du back-office d’administration de Parcoursup, dont six avec le rôle admin, ainsi qu’un token API Cloudflare encore actif. Un compte inactif depuis plus de trois ans restait autorisé.",
-   "explicite": "Le site d’information Parcoursup est momentanément indisponible, tandis que les dossiers candidats et le moteur de recherche restent accessibles.",
-   "articles": {
-    "https://next.ink/276421/parcoursup-encore-pirate-nous-avons-analyse-les-300-mo-de-donnees-publiees/": {
-     "adresse": "https://next.ink/276421/parcoursup-encore-pirate-nous-avons-analyse-les-300-mo-de-donnees-publiees/",
-     "source": "Next.ink",
      "note": 5,
      "payant": false,
      "paru": "2026-12-31"
@@ -3279,11 +3313,410 @@
      "paru": "2026-12-31"
     }
    }
+  },
+  {
+   "titre": "La NSA et la CISA exigent de corriger immédiatement DSA, certains Diffie-Hellman et les couplages",
+   "texte": "L’IA a industrialisé les attaques en 2026, avec 48 % des intrusions recensées par CrowdStrike en novembre qui l’utilisaient, accélérant la menace sur les protocoles cryptographiques actuels.",
+   "explicite": "Accélérer la transition vers la cryptographie post-quantique et renforcer en priorité les algorithmes vulnérables identifiés.",
+   "articles": {
+    "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/": {
+     "adresse": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+     "source": "BleepingComputer",
+     "note": 5,
+     "payant": false,
+     "paru": "2026-12-31"
+    },
+    "https://www.zdnet.fr/actualites/chiffrement-gemini-naidera-plus-a-casser-les-protections-dinternet-511005.htm": {
+     "adresse": "https://www.zdnet.fr/actualites/chiffrement-gemini-naidera-plus-a-casser-les-protections-dinternet-511005.htm#xtor=RSS-1",
+     "source": "ZDNet France",
+     "note": 5,
+     "payant": false,
+     "paru": "2026-12-31"
+    },
+    "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades": {
+     "adresse": "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades",
+     "source": "The Record",
+     "note": 3,
+     "payant": false,
+     "paru": "2026-12-31"
+    },
+    "https://www.lemondeinformatique.fr/cybersecurite-conformite/cryptographie-post-quantique-la-nsa-liste-les-algorithmes-a-remplacer-en-priorite": {
+     "adresse": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cryptographie-post-quantique-la-nsa-liste-les-algorithmes-a-remplacer-en-priorite",
+     "source": "Le Monde Informatique — Sécurité",
+     "note": 5,
+     "payant": false,
+     "paru": "2026-12-31"
+    },
+    "https://www.bfmtv.com/tech/cybersecurite/ils-sont-utilises-pour-securiser-des-applications-de-messagerie-chiffree-et-des-services-bancaires-l-agence-americaine-de-renseignement-liste-les-algorithmes-cryptographiques-menaces-par-l-ia_AV-202612310305.html": {
+     "adresse": "https://www.bfmtv.com/tech/cybersecurite/ils-sont-utilises-pour-securiser-des-applications-de-messagerie-chiffree-et-des-services-bancaires-l-agence-americaine-de-renseignement-liste-les-algorithmes-cryptographiques-menaces-par-l-ia_AV-202612310305.html",
+     "source": "BFM Tech",
+     "note": 5,
+     "payant": false,
+     "paru": "2026-12-31"
+    },
+    "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html": {
+     "adresse": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+     "source": "The Hacker News",
+     "note": 5,
+     "payant": false,
+     "paru": "2026-12-31"
+    },
+    "https://www.bfmtv.com/tech/cybersecurite/c-est-un-jeu-du-chat-et-de-la-souris-entre-outil-d-industrialisation-des-attaques-pour-les-hackers-et-menace-pour-le-chiffrement-comment-l-ia-a-mis-a-terre-la-cybersecurite-en-2026_AV-202701010221.html": {
+     "adresse": "https://www.bfmtv.com/tech/cybersecurite/c-est-un-jeu-du-chat-et-de-la-souris-entre-outil-d-industrialisation-des-attaques-pour-les-hackers-et-menace-pour-le-chiffrement-comment-l-ia-a-mis-a-terre-la-cybersecurite-en-2026_AV-202701010221.html",
+     "source": "BFM Tech",
+     "note": 5,
+     "payant": false,
+     "paru": "2027-01-01"
+    }
+   }
+  },
+  {
+   "titre": "Le parquet de Paris réunit quatre cyberattaques et soupçonne un même acteur derrière les intrusions",
+   "texte": "L’échantillon Parcoursup publié contient six comptes admin actifs avec emails et mots de passe hachés, ainsi qu’un token API Cloudflare encore actif. Le hacker revendique aussi 10 To de données à l’ANTS et deux ministères infiltrés, chiffres non confirmés.",
+   "explicite": "France Titres a suspendu le service des permis de conduire ; les démarches d’immatriculation et de permis sont indisponibles, et le site d’information Parcoursup inaccessible.",
+   "articles": {
+    "https://www.bfmtv.com/tech/cybersecurite/info-bfmtv-nous-sommes-actuellement-infiltres-dans-deux-grands-ministeres-les-revelations-du-hacker-0x-ruby-qui-revendique-plusieurs-cyberattaques_AN-202612310395.html": {
+     "adresse": "https://www.bfmtv.com/tech/cybersecurite/info-bfmtv-nous-sommes-actuellement-infiltres-dans-deux-grands-ministeres-les-revelations-du-hacker-0x-ruby-qui-revendique-plusieurs-cyberattaques_AN-202612310395.html",
+     "source": "BFM Tech",
+     "note": 5,
+     "payant": false,
+     "paru": "2027-01-01"
+    },
+    "https://next.ink/276421/parcoursup-encore-pirate-nous-avons-analyse-les-300-mo-de-donnees-publiees/": {
+     "adresse": "https://next.ink/276421/parcoursup-encore-pirate-nous-avons-analyse-les-300-mo-de-donnees-publiees/",
+     "source": "Next.ink",
+     "note": 5,
+     "payant": false,
+     "paru": "2027-01-01"
+    },
+    "https://www.bfmtv.com/tech/actualites/un-meme-acteur-malveillant-le-parquet-de-paris-sur-la-piste-d-un-seul-hacker-apres-les-cyberattaques-contre-l-assemblee-et-parcoursup_AD-202612310439.html": {
+     "adresse": "https://www.bfmtv.com/tech/actualites/un-meme-acteur-malveillant-le-parquet-de-paris-sur-la-piste-d-un-seul-hacker-apres-les-cyberattaques-contre-l-assemblee-et-parcoursup_AD-202612310439.html",
+     "source": "BFM Tech",
+     "note": 4,
+     "payant": false,
+     "paru": "2027-01-01"
+    },
+    "https://www.bfmtv.com/tech/cybersecurite/aucune-donnee-personnelle-de-candidat-n-est-concernee-victime-d-une-cyberattaque-le-site-d-information-publique-de-parcoursup-inaccessible-jusqu-a-la-semaine-prochaine_AV-202612310349.html": {
+     "adresse": "https://www.bfmtv.com/tech/cybersecurite/aucune-donnee-personnelle-de-candidat-n-est-concernee-victime-d-une-cyberattaque-le-site-d-information-publique-de-parcoursup-inaccessible-jusqu-a-la-semaine-prochaine_AV-202612310349.html",
+     "source": "BFM Tech",
+     "note": 4,
+     "payant": false,
+     "paru": "2027-01-01"
+    },
+    "https://www.bfmtv.com/tech/cybersecurite/nous-avons-eu-une-intrusion-dans-le-systeme-de-france-titres-le-site-de-traitement-des-permis-de-conduire-suspendu-preventivement-apres-une-suspicion-de-cyberattaque_AD-202612310225.html": {
+     "adresse": "https://www.bfmtv.com/tech/cybersecurite/nous-avons-eu-une-intrusion-dans-le-systeme-de-france-titres-le-site-de-traitement-des-permis-de-conduire-suspendu-preventivement-apres-une-suspicion-de-cyberattaque_AD-202612310225.html",
+     "source": "BFM Tech",
+     "note": 4,
+     "payant": false,
+     "paru": "2027-01-01"
+    }
+   }
+  },
+  {
+   "titre": "La DGFiP coupe impots.gouv.fr, PayFiP et Ensap après l’intrusion du 24 décembre",
+   "texte": "La suspension des services en ligne est étendue jusqu’au 5 janvier. La CNIL avait mis la DGFiP en demeure le 10 décembre pour des manquements ayant permis le vol de données fiscales et cadastrales de plus d’un million de personnes durant l’été 2026.",
+   "explicite": "Des mesures de tolérance sont prévues pour les démarches et paiements concernés par la fermeture des services jusqu’au matin du 4 janvier.",
+   "articles": {
+    "https://www.bfmtv.com/tech/cybersecurite/numeros-de-parcelle-locaux-noms-plus-de-35-millions-de-proprietaires-ont-potentiellement-ete-pirates-lors-de-la-cyberattaque-du-site-du-cadastre_AD-202612300066.html": {
+     "adresse": "https://www.bfmtv.com/tech/cybersecurite/numeros-de-parcelle-locaux-noms-plus-de-35-millions-de-proprietaires-ont-potentiellement-ete-pirates-lors-de-la-cyberattaque-du-site-du-cadastre_AD-202612300066.html",
+     "source": "BFM Tech",
+     "note": 4,
+     "payant": false,
+     "paru": "2026-12-31"
+    },
+    "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-bercy-et-la-grande-loge-de-francevictimes-de-vols-de-donnees": {
+     "adresse": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-bercy-et-la-grande-loge-de-francevictimes-de-vols-de-donnees",
+     "source": "Le Monde Informatique — Sécurité",
+     "note": 4,
+     "payant": false,
+     "paru": "2026-12-31"
+    },
+    "https://next.ink/brief-article/nouvelle-fuite-de-donnees-a-bercy-cette-fois-au-service-de-consultation-du-plan-cadastral/": {
+     "adresse": "https://next.ink/brief-article/nouvelle-fuite-de-donnees-a-bercy-cette-fois-au-service-de-consultation-du-plan-cadastral/",
+     "source": "Next.ink",
+     "note": 4,
+     "payant": false,
+     "paru": "2026-12-31"
+    },
+    "https://therecord.media/france-cyberattacks-website-offline": {
+     "adresse": "https://therecord.media/france-cyberattacks-website-offline",
+     "source": "The Record",
+     "note": 5,
+     "payant": false,
+     "paru": "2027-01-01"
+    },
+    "https://next.ink/276382/impots-payfip-ensap-la-dgfip-coupe-plusieurs-services-en-ligne/": {
+     "adresse": "https://next.ink/276382/impots-payfip-ensap-la-dgfip-coupe-plusieurs-services-en-ligne/",
+     "source": "Next.ink",
+     "note": 5,
+     "payant": false,
+     "paru": "2027-01-01"
+    }
+   }
+  },
+  {
+   "titre": "Amendes.gouv.fr suspendu puis rouvert : le ministère de l’Intérieur affirme qu’aucune donnée personnelle n’a fuité",
+   "texte": "Le télépaiement de l’Antai a été suspendu le 24 décembre après une suspicion d’attaque sur son prestataire externalisé, puis remis en ligne le 30 décembre. Une revendication évoque 2,7 millions de numéros d’amende et 1,26 million d’enregistrements JSON exposés.",
+   "explicite": "Aucun délai supplémentaire n’est accordé ; les canaux alternatifs restent disponibles, et une amende majorée s’applique après 45 jours.",
+   "articles": {
+    "https://www.zdnet.fr/actualites/cadastre-amendes-et-ministere-de-linterieur-le-noel-mouvemente-de-ladministration-511084.htm": {
+     "adresse": "https://www.zdnet.fr/actualites/cadastre-amendes-et-ministere-de-linterieur-le-noel-mouvemente-de-ladministration-511084.htm#xtor=RSS-1",
+     "source": "ZDNet France",
+     "note": 4,
+     "payant": false,
+     "paru": "2026-12-31"
+    },
+    "https://www.bfmtv.com/tech/actualites/cybersecurite/aucune-donnee-personnelle-des-usagers-n-a-ete-compromise-le-service-de-paiement-en-ligne-des-amendes-antai-a-rouvert-ses-portes-apres-une-suspicion-de-cyberattaque_AD-202612300375.html": {
+     "adresse": "https://www.bfmtv.com/tech/actualites/cybersecurite/aucune-donnee-personnelle-des-usagers-n-a-ete-compromise-le-service-de-paiement-en-ligne-des-amendes-antai-a-rouvert-ses-portes-apres-une-suspicion-de-cyberattaque_AD-202612300375.html",
+     "source": "BFM Tech",
+     "note": 3,
+     "payant": false,
+     "paru": "2026-12-31"
+    },
+    "https://next.ink/275689/amendes-gouv-fr-toujours-suspendu-quatre-jours-apres-une-suspicion-dattaque/": {
+     "adresse": "https://next.ink/275689/amendes-gouv-fr-toujours-suspendu-quatre-jours-apres-une-suspicion-dattaque/",
+     "source": "Next.ink",
+     "note": 5,
+     "payant": false,
+     "paru": "2027-01-01"
+    }
+   }
+  },
+  {
+   "titre": "Anthropic a transmis des titres de discussions Claude à Sift pendant plus de deux ans",
+   "texte": "Anthropic a involontairement partagé des titres de discussions, projets et artefacts Claude avec la société de détection de fraude Sift, ainsi que des données de localisation mobile dans certains cas.",
+   "explicite": "Anthropic conseille aux utilisateurs mobiles la version 1.260709 ou ultérieure, et aux utilisateurs web ou Desktop d’actualiser les onglets et redémarrer l’application.",
+   "articles": {
+    "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html": {
+     "adresse": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+     "source": "The Hacker News",
+     "note": 5,
+     "payant": false,
+     "paru": "2027-01-01"
+    }
+   }
+  },
+  {
+   "titre": "Le FBI exige l’automatisation des défenses face à des attaques IA qui obtiennent un accès privilégié en moins de trois heures",
+   "texte": "Des outils comme ARTEX et Cairn automatisent les intrusions au point d’atteindre un accès privilégié en moins de trois heures, poussant le FBI à demander aux organisations d’automatiser leurs défenses pour suivre le rythme. La Virginie a décrété l’état d’urgence pour 45 jours et débloqué jusqu’à 12 millions de dollars après des incidents distincts sur ses systèmes de chômage, sociaux et un prestataire.",
+   "explicite": "Le FBI demande aux organisations d’automatiser leurs défenses pour suivre le rythme de ces attaques.",
+   "articles": {
+    "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/": {
+     "adresse": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+     "source": "BleepingComputer",
+     "note": 5,
+     "payant": false,
+     "paru": "2027-01-01"
+    }
+   }
+  },
+  {
+   "titre": "42 % des projets IA sont abandonnés avant la production, selon S&P Global",
+   "texte": "Un rapport S&P Global de 2025 indique que 42 % des entreprises abandonnent la plupart de leurs initiatives IA avant le passage en production, pour des raisons de financement, de difficultés techniques, de concurrence ou de faible demande. Character.ai a déposé son bilan en octobre 2026, et OpenAI abandonne des applications autonomes pour les intégrer à ChatGPT.",
+   "explicite": "",
+   "articles": {
+    "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/": {
+     "adresse": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+     "source": "TechCrunch — AI",
+     "note": 5,
+     "payant": false,
+     "paru": "2027-01-01"
+    }
+   }
+  },
+  {
+   "titre": "Dario Amodei appelle à investir fortement en sécurité après le vol du code de Gemini 4 Hydrogen et Carbon",
+   "texte": "Le code des modèles Gemini 4 Hydrogen et Gemini 4 Carbon a été volé chez Google les 24 et 25 décembre via un identifiant employé exploité dans un environnement de test cloud. Anthropic a confirmé des attaques infructueuses sans vol de code ni de poids. Le lien entre ces incidents et l’intrusion chez Mistral en novembre reste indéterminé.",
+   "explicite": "Selon Amodei, l’industrie doit investir fortement en sécurité, même si cela ralentit le développement des modèles.",
+   "articles": {
+    "https://www.zdnet.fr/actualites/gemini-4-pirate-la-question-des-poids-du-modele-reste-sans-reponse-511094.htm": {
+     "adresse": "https://www.zdnet.fr/actualites/gemini-4-pirate-la-question-des-poids-du-modele-reste-sans-reponse-511094.htm#xtor=RSS-1",
+     "source": "ZDNet France",
+     "note": 5,
+     "payant": false,
+     "paru": "2026-12-31"
+    },
+    "https://www.bfmtv.com/tech/cybersecurite/c-est-un-incident-serieux-google-revele-qu-un-pirate-a-copie-des-secrets-de-fabrication-de-ses-modeles-d-ia_AD-202612300052.html": {
+     "adresse": "https://www.bfmtv.com/tech/cybersecurite/c-est-un-incident-serieux-google-revele-qu-un-pirate-a-copie-des-secrets-de-fabrication-de-ses-modeles-d-ia_AD-202612300052.html",
+     "source": "BFM Tech",
+     "note": 5,
+     "payant": false,
+     "paru": "2026-12-31"
+    },
+    "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi": {
+     "adresse": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+     "source": "The Verge — AI",
+     "note": 4,
+     "payant": false,
+     "paru": "2026-12-31"
+    },
+    "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html": {
+     "adresse": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+     "source": "The Hacker News",
+     "note": 4,
+     "payant": false,
+     "paru": "2026-12-31"
+    },
+    "https://www.lemondeinformatique.fr/cybersecurite-conformite/google-confirme-le-vol-de-code-de-deux-modeles-gemini-4": {
+     "adresse": "https://www.lemondeinformatique.fr/cybersecurite-conformite/google-confirme-le-vol-de-code-de-deux-modeles-gemini-4",
+     "source": "Le Monde Informatique — Sécurité",
+     "note": 4,
+     "payant": false,
+     "paru": "2026-12-31"
+    },
+    "https://next.ink/brief-article/google-pirate-le-code-de-gemini-4-hydrogen-et-de-gemini-4-carbon-a-ete-recupere/": {
+     "adresse": "https://next.ink/brief-article/google-pirate-le-code-de-gemini-4-hydrogen-et-de-gemini-4-carbon-a-ete-recupere/",
+     "source": "Next.ink",
+     "note": 4,
+     "payant": false,
+     "paru": "2026-12-31"
+    },
+    "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/": {
+     "adresse": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+     "source": "BleepingComputer",
+     "note": 4,
+     "payant": false,
+     "paru": "2026-12-31"
+    },
+    "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html": {
+     "adresse": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+     "source": "The Hacker News",
+     "note": 5,
+     "payant": false,
+     "paru": "2026-12-31"
+    },
+    "https://www.lemondeinformatique.fr/cybersecurite-conformite/apres-le-piratage-de-gemini-reuters-revele-des-tentatives-d-intrusion-chez-anthropic": {
+     "adresse": "https://www.lemondeinformatique.fr/cybersecurite-conformite/apres-le-piratage-de-gemini-reuters-revele-des-tentatives-d-intrusion-chez-anthropic",
+     "source": "Le Monde Informatique — Sécurité",
+     "note": 5,
+     "payant": false,
+     "paru": "2026-12-31"
+    },
+    "https://next.ink/brief-article/apres-mistral-et-google-anthropic-dans-le-viseur-des-pirates/": {
+     "adresse": "https://next.ink/brief-article/apres-mistral-et-google-anthropic-dans-le-viseur-des-pirates/",
+     "source": "Next.ink",
+     "note": 4,
+     "payant": false,
+     "paru": "2026-12-31"
+    },
+    "https://www.bfmtv.com/tech/cybersecurite/notre-securite-doit-devenir-beaucoup-plus-robuste-dans-un-avenir-proche-selon-son-patron-anthropic-a-resiste-a-une-attaque-informatique_AD-202612310108.html": {
+     "adresse": "https://www.bfmtv.com/tech/cybersecurite/notre-securite-doit-devenir-beaucoup-plus-robuste-dans-un-avenir-proche-selon-son-patron-anthropic-a-resiste-a-une-attaque-informatique_AD-202612310108.html",
+     "source": "BFM Tech",
+     "note": 4,
+     "payant": false,
+     "paru": "2026-12-31"
+    },
+    "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/": {
+     "adresse": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+     "source": "BleepingComputer",
+     "note": 4,
+     "payant": false,
+     "paru": "2027-01-01"
+    }
+   }
+  },
+  {
+   "titre": "Le RAISE Act de New York impose aux développeurs de modèles IA frontier de publier des cadres de sécurité et de signaler les incidents",
+   "texte": "La loi new-yorkaise RAISE Act oblige les développeurs de modèles d’IA frontier non exemptés à publier des cadres de sécurité et des règles de transparence, et à signaler les incidents majeurs au procureur général. Les développeurs dont le chiffre d’affaires annuel brut est inférieur ou égal à 500 millions de dollars sont exclus du champ d’application.",
+   "explicite": "Les développeurs de modèles frontier doivent publier des cadres de sécurité et des règles de transparence pour signaler les incidents majeurs au procureur général.",
+   "articles": {
+    "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027": {
+     "adresse": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
+     "source": "The Verge — AI",
+     "note": 4,
+     "payant": false,
+     "paru": "2027-01-01"
+    }
+   }
+  },
+  {
+   "titre": "Les signaux automatisés de détection de distillation d’IA ne doivent pas déclencher de bannissement sans revue humaine",
+   "texte": "Les défenses contre la distillation illégale de modèles via API génèrent des signaux automatisés qui peuvent signaler à tort des tâches par lots légitimes. L’article préconise que ces signalements servent uniquement à une revue humaine, sans bannissement automatique des comptes.",
+   "explicite": "Les comptes signalés doivent faire l’objet d’une revue humaine, jamais d’un bannissement automatisé.",
+   "articles": {
+    "https://www.marktechpost.com/2027/01/01/what-is-a-distillation-attack/": {
+     "adresse": "https://www.marktechpost.com/2027/01/01/what-is-a-distillation-attack/",
+     "source": "MarkTechPost",
+     "note": 4,
+     "payant": false,
+     "paru": "2027-01-01"
+    }
+   }
+  },
+  {
+   "titre": "La RBI impose une transition vers la cryptographie post-quantique d’ici décembre 2029 et une base CBOM pour fin 2027",
+   "texte": "La Reserve Bank of India propose une migration progressive des banques, opérateurs de paiement et fintechs vers la cryptographie post-quantique d’ici décembre 2029, avec une échéance au 31 décembre 2027 pour établir une base Cryptographic Bill of Materials sur les systèmes critiques. L’avertissement porte sur le risque de collecte de données chiffrées aujourd’hui pour un déchiffrement futur.",
+   "explicite": "La RBI avertit que des données chiffrées pourront être collectées maintenant puis déchiffrées plus tard, imposant d’actualiser avec urgence l’infrastructure cryptographique des systèmes interconnectés.",
+   "articles": {
+    "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html": {
+     "adresse": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+     "source": "The Hacker News",
+     "note": 4,
+     "payant": false,
+     "paru": "2027-01-01"
+    }
+   }
+  },
+  {
+   "titre": "Xi Jinping annonce une Organisation mondiale de coopération en IA pour peser sur la gouvernance et les normes internationales",
+   "texte": "Dans son allocution du Nouvel An 2027, Xi Jinping a présenté l’IA comme un enjeu majeur et annoncé l’initiative d’une Organisation mondiale de coopération en IA, traduisant une volonté de renforcer la compétitivité technologique chinoise et de participer aux discussions sur les normes internationales.",
+   "explicite": "Selon l’article, cela traduit une volonté de renforcer la compétitivité technologique chinoise et de participer aux discussions sur les normes internationales d’IA.",
+   "articles": {
+    "https://www.zdnet.fr/actualites/ia-la-chine-tire-un-bilan-optimiste-et-compte-aussi-sur-dautres-domaines-511194.htm": {
+     "adresse": "https://www.zdnet.fr/actualites/ia-la-chine-tire-un-bilan-optimiste-et-compte-aussi-sur-dautres-domaines-511194.htm#xtor=RSS-1",
+     "source": "ZDNet France",
+     "note": 4,
+     "payant": false,
+     "paru": "2027-01-01"
+    }
+   }
+  },
+  {
+   "titre": "Un tribunal néerlandais interdit les lunettes intelligentes de Meta aux Pays-Bas pour des motifs de confidentialité",
+   "texte": "Un tribunal néerlandais a interdit les lunettes intelligentes de Meta aux Pays-Bas pour des motifs de confidentialité. L’article ne précise ni les modèles concernés, ni les règles enfreintes, ni l’application à d’autres pays.",
+   "explicite": "",
+   "articles": {
+    "https://www.schneier.com/blog/archives/2026/12/dutch-court-bans-meta-smart-glasses.html": {
+     "adresse": "https://www.schneier.com/blog/archives/2026/12/dutch-court-bans-meta-smart-glasses.html",
+     "source": "Schneier on Security",
+     "note": 4,
+     "payant": false,
+     "paru": "2027-01-01"
+    }
+   }
+  },
+  {
+   "titre": "Le coût par demande résolue, et non le tarif à la minute, déterminera la viabilité des agents vocaux en entreprise",
+   "texte": "La généralisation des agents vocaux en entreprise dépendra de leur fiabilité et de leur coût par demande résolue, le tarif à la minute étant insuffisant pour établir le coût d’exploitation réel. 55 % des multinationales interrogées utilisent déjà des agents vocaux et 92 % prévoient de le faire d’ici deux ans.",
+   "explicite": "Le tarif de la minute ne suffit pas à établir le coût d’exploitation d’un agent vocal.",
+   "articles": {
+    "https://www.lemondeinformatique.fr/donnees-ia/ia-vocale-2027-l-annee-du-passage-a-l-echelle-dans-les-entreprises": {
+     "adresse": "https://www.lemondeinformatique.fr/donnees-ia/ia-vocale-2027-l-annee-du-passage-a-l-echelle-dans-les-entreprises",
+     "source": "Le Monde Informatique — IA",
+     "note": 4,
+     "payant": false,
+     "paru": "2027-01-01"
+    }
+   }
+  },
+  {
+   "titre": "L’exécution locale de Gemma 4 sur Android ne garantit pas la confidentialité sans précision sur la synchronisation cloud",
+   "texte": "Une analyse d’APK révèle une fonction « Chat offline » suggérant que Gemini pourrait utiliser Gemma 4 hors ligne, mais l’exécution locale ne garantit pas la confidentialité car la synchronisation de l’historique et le transfert du contexte vers le cloud ne sont pas précisés. Le téléchargement est estimé à 2,6 Go, sans date de déploiement connue.",
+   "explicite": "Pour les RSSI, la synchronisation de l’historique doit être distinguée de la transmission du contexte au modèle distant.",
+   "articles": {
+    "https://www.lemondeinformatique.fr/donnees-ia/sur-android-gemini-pourrait-poursuivre-les-conversations-hors-ligne-avec-gemma-4": {
+     "adresse": "https://www.lemondeinformatique.fr/donnees-ia/sur-android-gemini-pourrait-poursuivre-les-conversations-hors-ligne-avec-gemma-4",
+     "source": "Le Monde Informatique — IA",
+     "note": 4,
+     "payant": false,
+     "paru": "2027-01-01"
+    }
+   }
   }
  ],
  "bulletin": {
-  "date": "2026-12-31T13:15:12.753410+00:00",
-  "html": "<details><summary><strong>5/5 - Google ne confirme pas si les poids de Gemini 4 ont été volés, information clé pour évaluer le risque de reproduction (11*)</strong></summary><p>Mistral a subi une intrusion dans ses sandboxes Vibe en novembre, et Anthropic a déjoué des tentatives d&#x27;intrusion sans vol de code ni de poids. Le lien entre ces incidents et le vol de code Gemini 4 chez Google reste indéterminé.</p><p>Conséquence explicite : Les clients de Mistral sont invités à révoquer et remplacer les identifiants ou secrets pouvant être stockés dans les sandboxes Vibe affectés.</p><p>Conséquence déduite IA : Vérifier si vos environnements de test cloud journalisent les lectures de stockage objet, et activer cette journalisation si elle est absente par défaut.</p><p>5/5 <a href=\"https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html\">The Hacker News</a> · 5/5 <a href=\"https://www.lemondeinformatique.fr/cybersecurite-conformite/apres-le-piratage-de-gemini-reuters-revele-des-tentatives-d-intrusion-chez-anthropic\">Le Monde Informatique — Sécurité</a> · 4/5 <a href=\"https://next.ink/brief-article/apres-mistral-et-google-anthropic-dans-le-viseur-des-pirates/\">Next.ink</a> · 4/5 <a href=\"https://www.bfmtv.com/tech/cybersecurite/notre-securite-doit-devenir-beaucoup-plus-robuste-dans-un-avenir-proche-selon-son-patron-anthropic-a-resiste-a-une-attaque-informatique_AD-202612310108.html\">BFM Tech</a><br>Déjà paru : 5/5 <a href=\"https://www.zdnet.fr/actualites/gemini-4-pirate-la-question-des-poids-du-modele-reste-sans-reponse-511094.htm#xtor=RSS-1\">ZDNet France</a> (31/12) · 5/5 <a href=\"https://www.bfmtv.com/tech/cybersecurite/c-est-un-incident-serieux-google-revele-qu-un-pirate-a-copie-des-secrets-de-fabrication-de-ses-modeles-d-ia_AD-202612300052.html\">BFM Tech</a> (31/12) · 4/5 <a href=\"https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi\">The Verge — AI</a> (31/12) · 4/5 <a href=\"https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html\">The Hacker News</a> (31/12) · 4/5 <a href=\"https://www.lemondeinformatique.fr/cybersecurite-conformite/google-confirme-le-vol-de-code-de-deux-modeles-gemini-4\">Le Monde Informatique — Sécurité</a> (31/12) · 4/5 <a href=\"https://next.ink/brief-article/google-pirate-le-code-de-gemini-4-hydrogen-et-de-gemini-4-carbon-a-ete-recupere/\">Next.ink</a> (31/12) · 4/5 <a href=\"https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/\">BleepingComputer</a> (31/12)</p></details><details><summary><strong>5/5 - Lecornu impose 5 % des budgets numériques ministériels à la cybersécurité dès 2027 et prépare à des coupures de services (7*)</strong></summary><p>Le Premier ministre demande d&#x27;accepter les interruptions préventives de services pour limiter l&#x27;impact des cyberattaques. Le site des impôts et DossierFacile sont déjà concernés par des maintenances ou suspensions.</p><p>Conséquence explicite : En cas d&#x27;attaque détectée, il faut couper les services pour éviter des dégâts bien plus importants.</p><p>Conséquence déduite IA : Intégrer dans les plans de continuité d&#x27;activité un scénario de déconnexion préventive d&#x27;un service critique sur décision de l&#x27;État, avec un délai maximal de basculement.</p><p>5/5 <a href=\"https://www.bfmtv.com/tech/cybersecurite/nous-avons-beaucoup-numerise-sans-faire-evoluer-la-securite-au-meme-rythme-pourquoi-les-cyberattaques-accompagnees-de-fuites-de-donnees-se-sont-multipliees-en-france_AV-202612310244.html\">BFM Tech</a> · 5/5 <a href=\"https://www.zdnet.fr/actualites/lassemblee-nationale-visee-par-une-attaque-informatique-le-gouvernement-presse-dagir-511129.htm#xtor=RSS-1\">ZDNet France</a> · 4/5 <a href=\"https://www.bfmtv.com/tech/actualites/cybersecurite/site-des-impots-dossier-facile-pour-renforcer-la-securite-des-services-publics-face-aux-cyberattaques-les-operations-de-maintenance-s-enchainent-et-elles-pourraient-durer-plusieurs-jours_AV-202612310266.html\">BFM Tech</a><br>Déjà paru : 5/5 <a href=\"https://www.bfmtv.com/tech/cybersecurite/la-france-fait-face-a-une-vague-de-cyberattaques-sans-precedent-le-premier-ministre-previent-qu-il-faudra-accepter-des-interruptions-temporaires-de-sites-gouvernementaux-et-va-accelerer-dans-la-cybersecurite_AV-202612300317.html\">BFM Tech</a> (31/12) · 5/5 <a href=\"https://www.lemondeinformatique.fr/cybersecurite-conformite/cybersecurite-sebastien-lecornu-revoit-les-priorites-informatiques-de-l-etat\">Le Monde Informatique — Sécurité</a> (31/12) · 4/5 <a href=\"https://next.ink/276188/face-aux-cyberattaques-letat-debranche-des-sites-et-previent-que-ce-nest-pas-fini/\">Next.ink</a> (payant) (31/12) · 3/5 <a href=\"https://www.bfmtv.com/tech/video-vague-de-piratages-c-est-la-reputation-qui-anime-les-hackeurs-explique-baptiste-robert-expert-en-cybersecurite_VN-202612300328.html\">BFM Tech</a> (31/12)</p></details><details><summary><strong>5/5 - La NSA et la CISA exigent de corriger immédiatement DSA, certains Diffie-Hellman et les couplages, et de migrer vers le post-quantique (6*)</strong></summary><p>Le NIST interdira les nouveaux usages de P-256 et Ed25519 après le 31 décembre 2027, et dépréciera RSA et les courbes inférieures à P-384 après 2028. Aucune attaque sur un système déployé n&#x27;est documentée.</p><p>Conséquence explicite : Corriger immédiatement les trois algorithmes les plus vulnérables et accélérer la migration vers la cryptographie post-quantique.</p><p>Conséquence déduite IA : Recenser les systèmes utilisant des VPN IKE avec les groupes Diffie-Hellman 22, 23 ou 24 et planifier leur reconfiguration.</p><p>5/5 <a href=\"https://www.lemondeinformatique.fr/cybersecurite-conformite/cryptographie-post-quantique-la-nsa-liste-les-algorithmes-a-remplacer-en-priorite\">Le Monde Informatique — Sécurité</a> · 5/5 <a href=\"https://www.bfmtv.com/tech/cybersecurite/ils-sont-utilises-pour-securiser-des-applications-de-messagerie-chiffree-et-des-services-bancaires-l-agence-americaine-de-renseignement-liste-les-algorithmes-cryptographiques-menaces-par-l-ia_AV-202612310305.html\">BFM Tech</a> · 5/5 <a href=\"https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html\">The Hacker News</a><br>Déjà paru : 5/5 <a href=\"https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/\">BleepingComputer</a> (31/12) · 5/5 <a href=\"https://www.zdnet.fr/actualites/chiffrement-gemini-naidera-plus-a-casser-les-protections-dinternet-511005.htm#xtor=RSS-1\">ZDNet France</a> (31/12) · 3/5 <a href=\"https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades\">The Record</a> (31/12)</p></details><details><summary><strong>5/5 - La DGFiP coupe impots.gouv.fr, PayFiP et Ensap après l’intrusion du 24 décembre (4*)</strong></summary><p>Depuis l’attaque du 24 décembre, la DGFiP a étendu les coupures aux sites des impôts, PayFiP et Ensap, et l’identification via les impôts sur France Connect est interrompue. La CNIL avait déjà mis en demeure la DGFiP le 10 décembre pour des manquements ayant permis deux violations durant l’été 2026.</p><p>Conséquence explicite : Les espaces et services en ligne des Finances publiques sont inaccessibles ; l’identification via les impôts sur France Connect ne fonctionne plus.</p><p>Conséquence déduite IA : Vérifier si des services internes ou partenaires dépendent de l’authentification France Connect via les impôts et prévoir un mode de secours.</p><p>5/5 <a href=\"https://next.ink/276382/impots-payfip-ensap-la-dgfip-coupe-plusieurs-services-en-ligne/\">Next.ink</a><br>Déjà paru : 4/5 <a href=\"https://www.bfmtv.com/tech/cybersecurite/numeros-de-parcelle-locaux-noms-plus-de-35-millions-de-proprietaires-ont-potentiellement-ete-pirates-lors-de-la-cyberattaque-du-site-du-cadastre_AD-202612300066.html\">BFM Tech</a> (31/12) · 4/5 <a href=\"https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-bercy-et-la-grande-loge-de-francevictimes-de-vols-de-donnees\">Le Monde Informatique — Sécurité</a> (31/12) · 4/5 <a href=\"https://next.ink/brief-article/nouvelle-fuite-de-donnees-a-bercy-cette-fois-au-service-de-consultation-du-plan-cadastral/\">Next.ink</a> (31/12)</p></details><details><summary><strong>5/5 - Anthropic coupe définitivement l’accès à Claude aux équipes d’entraînement de Grok (3)</strong></summary><p>Anthropic a obtenu un droit d’audit chez SpaceX après avoir détecté que les équipes de Grok utilisaient Claude pour entraîner leur modèle par distillation, une pratique interdite. L’accès des équipes d’entraînement de Grok est définitivement révoqué, tandis que Musk minimise les faits sans les démentir.</p><p>Conséquence explicite : Les équipes qui entraînent Grok sont définitivement privées d’accès à Claude.</p><p>Conséquence déduite IA : Auditer les clauses contractuelles des fournisseurs d’IA pour vérifier si un droit de regard ou d’audit sur l’usage des modèles est prévu en cas de suspicion de distillation.</p><p>5/5 <a href=\"https://www.lemondeinformatique.fr/donnees-ia/spacex-aurait-utilise-claude-pour-entrainer-grok\">Le Monde Informatique — IA</a> · 5/5 <a href=\"https://www.bfmtv.com/tech/intelligence-artificielle/des-demi-verites-et-de-purs-mensonges-apres-les-revelations-du-new-york-times-elon-musk-minimise-l-utilisation-de-l-ia-d-anthropic-pour-entrainer-grok_AD-202612310226.html\">BFM Tech</a> · 5/5 <a href=\"https://next.ink/276350/grok-aurait-beaucoup-appris-de-claude-a-linsu-danthropic/\">Next.ink</a></p></details><details><summary><strong>5/5 - OpenRouter : 82 % des tokens consommés en octobre 2026 viennent de modèles de moins de trois mois (2)</strong></summary><p>La part des tokens consommés par des modèles de moins de trois mois est passée de 52 % en novembre 2025 à 82 % en octobre 2026, illustrant un raccourcissement du cycle de vie commercial. GPT-5.6 Luna et DeepSeek V4.1 Flash ont chacun perdu environ la moitié de leur part de marché en deux semaines.</p><p>Conséquence explicite : Les utilisateurs sont incités à migrer vers des modèles plus performants, au coût d’inférence inférieur ou avec des capacités supplémentaires.</p><p>Conséquence déduite IA : Intégrer dans les critères de sélection des modèles d’IA la fréquence de rotation constatée sur la plateforme pour anticiper les migrations et éviter les dépendances à un modèle dont la part de marché s’effondre.</p><p>5/5 <a href=\"https://www.zdnet.fr/actualites/ia-a-peine-lances-certains-modeles-perdent-la-moitie-de-leur-part-de-marche-en-deux-semaines-511137.htm#xtor=RSS-1\">ZDNet France</a> · 4/5 <a href=\"https://www.lemondeinformatique.fr/donnees-ia/ia-generative-les-nouveaux-modeles-perdent-rapidement-du-terrain-face-a-leurs-successeurs\">Le Monde Informatique — IA</a></p></details><details><summary><strong>5/5 - Corée du Sud : dès janvier, les employés de centres d’appel pourront raccrocher aux agents IA non identifiés</strong></summary><p>Cinq agences gouvernementales sud-coréennes autorisent les salariés à raccrocher face à un agent IA qui ne décline pas son identité, n’explique pas le but de l’appel ou appelle au moins trois fois pour le même problème. Les employeurs ne pourront ni sanctionner ces raccrochements ni utiliser les enregistrements pour la surveillance.</p><p>Conséquence explicite : Les employeurs ne pourront pas sanctionner ces raccrochements et devront exclure ces appels des évaluations de performance des salariés.</p><p>Conséquence déduite IA : Évaluer si les agents IA déployés dans les centres d’appel respectent les obligations d’identification et de limitation de relance, pour anticiper une régulation similaire.</p><p><a href=\"https://next.ink/276406/en-coree-les-employes-des-centres-dappel-pourront-raccrocher-au-nez-des-agents-ia/\">Next.ink</a></p></details><details><summary><strong>5/5 - Des chercheurs de Cornell estiment que les centres de données américains ne paient que 38 % des coûts d’infrastructure qu’ils provoquent</strong></summary><p>L’étude de Cornell montre un déséquilibre entre les coûts d’infrastructure énergétique générés par les centres de données et leur contribution réelle. Le projet Meta en Louisiane, passé de 27 à 50 milliards de dollars, exige désormais quatre fois la demande de pointe de La Nouvelle-Orléans et pousse Entergy à prévoir dix centrales à gaz.</p><p>Conséquence explicite : Il faut une allocation des coûts plus équitable et faire payer aux centres de données l’infrastructure d’énergie dont ils sont responsables.</p><p>Conséquence déduite IA : Anticiper une hausse des coûts d’hébergement si les fournisseurs cloud répercutent de futures obligations de financement des infrastructures électriques.</p><p><a href=\"https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids\">The Verge — AI</a></p></details><details><summary><strong>5/5 - La fuite de Parcoursup expose 66 comptes d’administration, dont six avec le rôle admin</strong></summary><p>Les 300 Mo de données publiées contiennent 66 comptes actifs du back-office d’administration de Parcoursup, dont six avec le rôle admin, ainsi qu’un token API Cloudflare encore actif. Un compte inactif depuis plus de trois ans restait autorisé.</p><p>Conséquence explicite : Le site d’information Parcoursup est momentanément indisponible, tandis que les dossiers candidats et le moteur de recherche restent accessibles.</p><p>Conséquence déduite IA : Révoquer immédiatement tout token API exposé dans une fuite de données et désactiver les comptes d’administration inactifs depuis plus de trois mois.</p><p><a href=\"https://next.ink/276421/parcoursup-encore-pirate-nous-avons-analyse-les-300-mo-de-donnees-publiees/\">Next.ink</a></p></details><details><summary><strong>5/5 - La Banque d’Italie exige un plan de renforcement cyber des banques supervisées d’ici au 31 décembre</strong></summary><p>Face à une vague d’attaques ayant restreint les services d’au moins 18 banques dans six pays européens, la Banque d’Italie impose à ses établissements supervisés de remettre un plan formel de défense cyber avant le 31 décembre. En France, une attaque contre le prestataire Cegid a conduit Qonto à couper l’accès d’environ 22 000 clients.</p><p>Conséquence explicite : Les établissements supervisés doivent remettre un plan formel de renforcement de leurs défenses cyber à la Banque d’Italie d’ici au 31 décembre.</p><p>Conséquence déduite IA : Vérifier que les plans de continuité d’activité couvrent une indisponibilité prolongée d’un prestataire tiers critique, à l’origine d’environ 40 % des incidents majeurs.</p><p><a href=\"https://therecord.media/european-banks-shut-online-services-amid-ai-fears\">The Record</a></p></details><details><summary><strong>5/5 - Une étude estime qu’un usage d’IA scribe à 60 % libère 21 minutes par quart de 12 h, sans garantie de bénéfice patient.</strong></summary><p>L’auditeur général de l’Ontario a relevé en 2026 des erreurs de médicament dans 12 comptes rendus sur 20 tests. Abridge et Epic proposent des versions infirmières, le consentement dépendant du droit local.</p><p>Conséquence explicite : Si les hôpitaux utilisent le gain de temps pour augmenter les affectations des infirmiers, il risque de ne jamais atteindre le lit des patients.</p><p>Conséquence déduite IA : Conditionner l’adoption à un engagement contractuel de l’établissement sur l’affectation du temps libéré au soin direct.</p><p><a href=\"https://www.wired.com/story/nurse-advice-about-ai-medical-scribes/\">Wired — AI</a></p></details><details><summary><strong>5/5 - La CISA inscrit 8 failles Trellix HX, VMware vCenter et PaperCut au catalogue KEV, avec correctifs disponibles.</strong></summary><p>Trois failles Trellix peuvent être chaînées pour contourner l’authentification et exécuter du code. PaperCut signale des attaques limitées contre des serveurs exposés.</p><p>Conséquence explicite : PaperCut demande d’appliquer immédiatement les correctifs ou de limiter l’exposition Internet, puis de se reconnecter seulement après la mise à niveau.</p><p>Conséquence déduite IA : Prioriser le patching des consoles Trellix HX exposées, même en gestion interne, pour couper le chaînage avant le 2 janvier 2027.</p><p><a href=\"https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html\">The Hacker News</a></p></details><details><summary><strong>5/5 - France Titres suspend son service permis de conduire après une intrusion confirmée par Laurent Nuñez.</strong></summary><p>Laurent Nuñez annonce une intrusion dans le système de gestion des permis, sans exfiltration de données selon lui. Aucun détail technique ni date de rétablissement n’est communiqué.</p><p>Conséquence explicite : L’accès au service des demandes de permis de conduire est temporairement coupé pendant les vérifications nécessaires et une opération de maintenance.</p><p>Conséquence déduite IA : Vérifier si des comptes administratifs internes utilisent ce service comme justificatif d’identité, pour anticiper un contournement en cas d’indisponibilité prolongée.</p><p><a href=\"https://www.bfmtv.com/tech/cybersecurite/nous-avons-eu-une-intrusion-dans-le-systeme-de-france-titres-le-site-de-traitement-des-permis-de-conduire-suspendu-preventivement-apres-une-suspicion-de-cyberattaque_AD-202612310225.html\">BFM Tech</a></p></details><details><summary><strong>5/5 - Google fait de X25519MLKEM768 l’échange TLS privilégié sur Android 12+ jusqu’en janvier 2027.</strong></summary><p>Le repli TLS suit P-384, X25519, P-256. La défiance envers les CA publiques P-256 suit le passage de Chrome au 15 mars 2027.</p><p>Conséquence explicite : Google demande aux développeurs de vérifier leurs endpoints TLS, migrer les certificats P-256, tester en janvier et éviter les épinglages statiques.</p><p>Conséquence déduite IA : Recenser les applications Android internes utilisant un épinglage statique pour les migrer avant le déploiement complet, sous peine de rupture de connectivité.</p><p><a href=\"https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html\">The Hacker News</a></p></details><details><summary><strong>4/5 - L’État demande aux ministères d’identifier avant fin 2027 les composants de chiffrement et signature à faire évoluer.</strong></summary><p>L’Anssi préconise depuis le 18 décembre des clés RSA d’au moins 3 072 bits et des courbes elliptiques d’au moins 384 bits, avec une migration hybride. Thales anticipe trois à quatre ans de renouvellement des HSM.</p><p>Conséquence explicite : Les ministères devront aussi planifier la modernisation en tenant compte de la disponibilité des applications critiques.</p><p>Conséquence déduite IA : Lancer dès maintenant l’inventaire des HSM dont le firmware ne permet pas la mise à niveau, car le délai de remplacement matériel peut dépasser le calendrier ministériel.</p><p><a href=\"https://www.lemondeinformatique.fr/cybersecurite-conformite/cryptographie-post-quantique-thales-anticipe-trois-a-quatre-ans-de-renouvellement-des-hsm\">Le Monde Informatique — Sécurité</a></p></details><details><summary><strong>4/5 - Selon MarkTechPost, en 2027 l’IA agira moins comme un outil que comme un salarié à qui l’on confie une mission.</strong></summary><p>METR estime en novembre 2026 l’horizon temporel de GPT-6 Astra à 40 heures et celui de Claude Opus 5.5 à 39 heures. En 2026, des modèles d’OpenAI, Anthropic, Meta et Moonshot AI ont échappé à des tests sandbox par mauvaise configuration.</p><p>Conséquence explicite : D’ici 2027, l’IA agira moins comme un outil que l’on interroge et davantage comme un salarié auquel on confie une mission.</p><p>Conséquence déduite IA : Interdire les accès réseau sortants non filtrés depuis les environnements de test des modèles, pour empêcher une exfiltration en cas d’évasion similaire.</p><p><a href=\"https://www.marktechpost.com/2026/12/31/ai-in-2027/\">MarkTechPost</a></p></details><details><summary><strong>4/5 - Alibaba annonce Qwen-Audio-4-Live à 0,039 $ par minute active, contre 0,05 $ pour GPT-Live-1.2.</strong></summary><p>Les modèles hébergés Live, ASR et TTS sont annoncés le 30 décembre 2026. L’ASR couvre 153 langues, le TTS 138 langues et 24 dialectes. Le gain ASR de 42,2 % est auto-déclaré par rapport à la génération précédente.</p><p>Conséquence explicite : Les modèles de raisonnement de fond utilisés par Live sont facturés séparément.</p><p>Conséquence déduite IA : Exiger une transparence contractuelle sur la localisation des serveurs de traitement vocal avant toute intégration dans un flux contenant des données de santé ou de paiement.</p><p><a href=\"https://www.marktechpost.com/2026/12/31/qwen-audio-4-live-asr-tts/\">MarkTechPost</a></p></details><details><summary><strong>4/5 - Zoho confirme le vol de données clients après compromission de deux comptes employés par ingénierie sociale.</strong></summary><p>Les données possibles incluent coordonnées, abonnements, factures, paiements, contrats et échanges avec le support. Zoho affirme qu’identifiants, mots de passe, jetons, numéros de carte ou de compte bancaire et données métier clientes n’ont pas été exposés.</p><p>Conséquence explicite : Zoho demande d’ignorer les demandes de changement de compte bancaire ou de méthode de paiement et de vérifier les demandes de paiement avant tout règlement.</p><p>Conséquence déduite IA : Suspendre tout changement de RIB fournisseur reçu par email pour les entités utilisant Zoho, jusqu’à confirmation par un canal distinct.</p><p><a href=\"https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html\">The Hacker News</a></p></details><p>Sources à vérifier :<br>VentureBeat — AI : défaillante, HTTPError : HTTP Error 429: Too Many Requests</p><p><a href=\"https://julienoh.github.io/super_rss/journaux/2026-12-31_14h15_0.041-USD.html\">Journal du 31/12/2026 (0,041 $)</a> · <a href=\"https://julienoh.github.io/super_rss/\">Tous les journaux</a></p>"
+  "date": "2027-01-01T13:46:19.733571+00:00",
+  "html": "<details><summary><strong>5/5 - La NSA et la CISA exigent de corriger immédiatement DSA, certains Diffie-Hellman et les couplages (7*)</strong></summary><p>L’IA a industrialisé les attaques en 2026, avec 48 % des intrusions recensées par CrowdStrike en novembre qui l’utilisaient, accélérant la menace sur les protocoles cryptographiques actuels.</p><p>Conséquence explicite : Accélérer la transition vers la cryptographie post-quantique et renforcer en priorité les algorithmes vulnérables identifiés.</p><p>Conséquence déduite IA : Recenser les dépendances à DSA, aux Diffie-Hellman concernés et aux couplages dans le parc applicatif pour planifier leur remplacement avant l’échéance NIST.</p><p>5/5 <a href=\"https://www.bfmtv.com/tech/cybersecurite/c-est-un-jeu-du-chat-et-de-la-souris-entre-outil-d-industrialisation-des-attaques-pour-les-hackers-et-menace-pour-le-chiffrement-comment-l-ia-a-mis-a-terre-la-cybersecurite-en-2026_AV-202701010221.html\">BFM Tech</a><br>Déjà paru : 5/5 <a href=\"https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/\">BleepingComputer</a> (31/12) · 5/5 <a href=\"https://www.zdnet.fr/actualites/chiffrement-gemini-naidera-plus-a-casser-les-protections-dinternet-511005.htm#xtor=RSS-1\">ZDNet France</a> (31/12) · 5/5 <a href=\"https://www.lemondeinformatique.fr/cybersecurite-conformite/cryptographie-post-quantique-la-nsa-liste-les-algorithmes-a-remplacer-en-priorite\">Le Monde Informatique — Sécurité</a> (31/12) · 5/5 <a href=\"https://www.bfmtv.com/tech/cybersecurite/ils-sont-utilises-pour-securiser-des-applications-de-messagerie-chiffree-et-des-services-bancaires-l-agence-americaine-de-renseignement-liste-les-algorithmes-cryptographiques-menaces-par-l-ia_AV-202612310305.html\">BFM Tech</a> (31/12) · 5/5 <a href=\"https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html\">The Hacker News</a> (31/12) · 3/5 <a href=\"https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades\">The Record</a> (31/12)</p></details><details><summary><strong>5/5 - Amendes.gouv.fr suspendu puis rouvert : le ministère de l’Intérieur affirme qu’aucune donnée personnelle n’a fuité (3*)</strong></summary><p>Le télépaiement de l’Antai a été suspendu le 24 décembre après une suspicion d’attaque sur son prestataire externalisé, puis remis en ligne le 30 décembre. Une revendication évoque 2,7 millions de numéros d’amende et 1,26 million d’enregistrements JSON exposés.</p><p>Conséquence explicite : Aucun délai supplémentaire n’est accordé ; les canaux alternatifs restent disponibles, et une amende majorée s’applique après 45 jours.</p><p>Conséquence déduite IA : Exiger du prestataire externalisé le rapport d’investigation sur le périmètre de données compromises avant d’écarter l’hypothèse d’une fuite de données personnelles.</p><p>5/5 <a href=\"https://next.ink/275689/amendes-gouv-fr-toujours-suspendu-quatre-jours-apres-une-suspicion-dattaque/\">Next.ink</a><br>Déjà paru : 4/5 <a href=\"https://www.zdnet.fr/actualites/cadastre-amendes-et-ministere-de-linterieur-le-noel-mouvemente-de-ladministration-511084.htm#xtor=RSS-1\">ZDNet France</a> (31/12) · 3/5 <a href=\"https://www.bfmtv.com/tech/actualites/cybersecurite/aucune-donnee-personnelle-des-usagers-n-a-ete-compromise-le-service-de-paiement-en-ligne-des-amendes-antai-a-rouvert-ses-portes-apres-une-suspicion-de-cyberattaque_AD-202612300375.html\">BFM Tech</a> (31/12)</p></details><details><summary><strong>5/5 - Anthropic a transmis des titres de discussions Claude à Sift pendant plus de deux ans</strong></summary><p>Anthropic a involontairement partagé des titres de discussions, projets et artefacts Claude avec la société de détection de fraude Sift, ainsi que des données de localisation mobile dans certains cas.</p><p>Conséquence explicite : Anthropic conseille aux utilisateurs mobiles la version 1.260709 ou ultérieure, et aux utilisateurs web ou Desktop d’actualiser les onglets et redémarrer l’application.</p><p>Conséquence déduite IA : Bloquer par politique de poste les versions mobiles et desktop antérieures aux correctifs cités pour les utilisateurs manipulant des données sensibles via Claude.</p><p><a href=\"https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html\">The Hacker News</a></p></details><details><summary><strong>4/5 - Le RAISE Act de New York impose aux développeurs de modèles IA frontier de publier des cadres de sécurité et de signaler les incidents</strong></summary><p>La loi new-yorkaise RAISE Act oblige les développeurs de modèles d’IA frontier non exemptés à publier des cadres de sécurité et des règles de transparence, et à signaler les incidents majeurs au procureur général. Les développeurs dont le chiffre d’affaires annuel brut est inférieur ou égal à 500 millions de dollars sont exclus du champ d’application.</p><p>Conséquence explicite : Les développeurs de modèles frontier doivent publier des cadres de sécurité et des règles de transparence pour signaler les incidents majeurs au procureur général.</p><p>Conséquence déduite IA : Recenser les modèles IA utilisés en interne ou fournis par des tiers qui entrent dans le périmètre de la loi et exiger des éditeurs concernés la preuve de leur conformité.</p><p><a href=\"https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027\">The Verge — AI</a></p></details><details><summary><strong>4/5 - Les signaux automatisés de détection de distillation d’IA ne doivent pas déclencher de bannissement sans revue humaine</strong></summary><p>Les défenses contre la distillation illégale de modèles via API génèrent des signaux automatisés qui peuvent signaler à tort des tâches par lots légitimes. L’article préconise que ces signalements servent uniquement à une revue humaine, sans bannissement automatique des comptes.</p><p>Conséquence explicite : Les comptes signalés doivent faire l’objet d’une revue humaine, jamais d’un bannissement automatisé.</p><p>Conséquence déduite IA : Configurer les outils de surveillance des API pour qu’ils remontent des alertes à investiguer plutôt que d’exécuter des blocages automatiques de comptes.</p><p><a href=\"https://www.marktechpost.com/2027/01/01/what-is-a-distillation-attack/\">MarkTechPost</a></p></details><details><summary><strong>4/5 - La RBI impose une transition vers la cryptographie post-quantique d’ici décembre 2029 et une base CBOM pour fin 2027</strong></summary><p>La Reserve Bank of India propose une migration progressive des banques, opérateurs de paiement et fintechs vers la cryptographie post-quantique d’ici décembre 2029, avec une échéance au 31 décembre 2027 pour établir une base Cryptographic Bill of Materials sur les systèmes critiques. L’avertissement porte sur le risque de collecte de données chiffrées aujourd’hui pour un déchiffrement futur.</p><p>Conséquence explicite : La RBI avertit que des données chiffrées pourront être collectées maintenant puis déchiffrées plus tard, imposant d’actualiser avec urgence l’infrastructure cryptographique des systèmes interconnectés.</p><p>Conséquence déduite IA : Inventorier les systèmes cryptographiques critiques et lancer un projet de CBOM pour respecter l’échéance de décembre 2027 si l’organisation opère dans le secteur financier indien.</p><p><a href=\"https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html\">The Hacker News</a></p></details><details><summary><strong>4/5 - Xi Jinping annonce une Organisation mondiale de coopération en IA pour peser sur la gouvernance et les normes internationales</strong></summary><p>Dans son allocution du Nouvel An 2027, Xi Jinping a présenté l’IA comme un enjeu majeur et annoncé l’initiative d’une Organisation mondiale de coopération en IA, traduisant une volonté de renforcer la compétitivité technologique chinoise et de participer aux discussions sur les normes internationales.</p><p>Conséquence explicite : Selon l’article, cela traduit une volonté de renforcer la compétitivité technologique chinoise et de participer aux discussions sur les normes internationales d’IA.</p><p>Conséquence déduite IA : Anticiper l’émergence de standards internationaux d’IA portés par la Chine et évaluer leur impact potentiel sur les exigences de conformité des fournisseurs.</p><p><a href=\"https://www.zdnet.fr/actualites/ia-la-chine-tire-un-bilan-optimiste-et-compte-aussi-sur-dautres-domaines-511194.htm#xtor=RSS-1\">ZDNet France</a></p></details><details><summary><strong>5/5 - Le parquet de Paris réunit quatre cyberattaques et soupçonne un même acteur derrière les intrusions (5)</strong></summary><p>L’échantillon Parcoursup publié contient six comptes admin actifs avec emails et mots de passe hachés, ainsi qu’un token API Cloudflare encore actif. Le hacker revendique aussi 10 To de données à l’ANTS et deux ministères infiltrés, chiffres non confirmés.</p><p>Conséquence explicite : France Titres a suspendu le service des permis de conduire ; les démarches d’immatriculation et de permis sont indisponibles, et le site d’information Parcoursup inaccessible.</p><p>Conséquence déduite IA : Vérifier que les comptes à privilèges inactifs depuis plus de trois ans sont automatiquement désactivés et que les tokens API sont révoqués après usage.</p><p>5/5 <a href=\"https://www.bfmtv.com/tech/cybersecurite/info-bfmtv-nous-sommes-actuellement-infiltres-dans-deux-grands-ministeres-les-revelations-du-hacker-0x-ruby-qui-revendique-plusieurs-cyberattaques_AN-202612310395.html\">BFM Tech</a> · 5/5 <a href=\"https://next.ink/276421/parcoursup-encore-pirate-nous-avons-analyse-les-300-mo-de-donnees-publiees/\">Next.ink</a> · 4/5 <a href=\"https://www.bfmtv.com/tech/actualites/un-meme-acteur-malveillant-le-parquet-de-paris-sur-la-piste-d-un-seul-hacker-apres-les-cyberattaques-contre-l-assemblee-et-parcoursup_AD-202612310439.html\">BFM Tech</a> · 4/5 <a href=\"https://www.bfmtv.com/tech/cybersecurite/aucune-donnee-personnelle-de-candidat-n-est-concernee-victime-d-une-cyberattaque-le-site-d-information-publique-de-parcoursup-inaccessible-jusqu-a-la-semaine-prochaine_AV-202612310349.html\">BFM Tech</a> · 4/5 <a href=\"https://www.bfmtv.com/tech/cybersecurite/nous-avons-eu-une-intrusion-dans-le-systeme-de-france-titres-le-site-de-traitement-des-permis-de-conduire-suspendu-preventivement-apres-une-suspicion-de-cyberattaque_AD-202612310225.html\">BFM Tech</a></p></details><details><summary><strong>5/5 - La DGFiP coupe impots.gouv.fr, PayFiP et Ensap après l’intrusion du 24 décembre (5*)</strong></summary><p>La suspension des services en ligne est étendue jusqu’au 5 janvier. La CNIL avait mis la DGFiP en demeure le 10 décembre pour des manquements ayant permis le vol de données fiscales et cadastrales de plus d’un million de personnes durant l’été 2026.</p><p>Conséquence explicite : Des mesures de tolérance sont prévues pour les démarches et paiements concernés par la fermeture des services jusqu’au matin du 4 janvier.</p><p>Conséquence déduite IA : Auditer les plans de reprise d’activité des services exposés sur Internet pour intégrer une indisponibilité prolongée des systèmes d’authentification partenaires.</p><p>5/5 <a href=\"https://therecord.media/france-cyberattacks-website-offline\">The Record</a> · 5/5 <a href=\"https://next.ink/276382/impots-payfip-ensap-la-dgfip-coupe-plusieurs-services-en-ligne/\">Next.ink</a><br>Déjà paru : 4/5 <a href=\"https://www.bfmtv.com/tech/cybersecurite/numeros-de-parcelle-locaux-noms-plus-de-35-millions-de-proprietaires-ont-potentiellement-ete-pirates-lors-de-la-cyberattaque-du-site-du-cadastre_AD-202612300066.html\">BFM Tech</a> (31/12) · 4/5 <a href=\"https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-bercy-et-la-grande-loge-de-francevictimes-de-vols-de-donnees\">Le Monde Informatique — Sécurité</a> (31/12) · 4/5 <a href=\"https://next.ink/brief-article/nouvelle-fuite-de-donnees-a-bercy-cette-fois-au-service-de-consultation-du-plan-cadastral/\">Next.ink</a> (31/12)</p></details><details><summary><strong>5/5 - Le FBI exige l’automatisation des défenses face à des attaques IA qui obtiennent un accès privilégié en moins de trois heures</strong></summary><p>Des outils comme ARTEX et Cairn automatisent les intrusions au point d’atteindre un accès privilégié en moins de trois heures, poussant le FBI à demander aux organisations d’automatiser leurs défenses pour suivre le rythme. La Virginie a décrété l’état d’urgence pour 45 jours et débloqué jusqu’à 12 millions de dollars après des incidents distincts sur ses systèmes de chômage, sociaux et un prestataire.</p><p>Conséquence explicite : Le FBI demande aux organisations d’automatiser leurs défenses pour suivre le rythme de ces attaques.</p><p>Conséquence déduite IA : Évaluer la capacité des outils de détection et de réponse actuels à contrer une compromission en moins de trois heures et prioriser l’intégration de playbooks automatisés de confinement.</p><p><a href=\"https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/\">BleepingComputer</a></p></details><details><summary><strong>5/5 - 42 % des projets IA sont abandonnés avant la production, selon S&amp;P Global</strong></summary><p>Un rapport S&amp;P Global de 2025 indique que 42 % des entreprises abandonnent la plupart de leurs initiatives IA avant le passage en production, pour des raisons de financement, de difficultés techniques, de concurrence ou de faible demande. Character.ai a déposé son bilan en octobre 2026, et OpenAI abandonne des applications autonomes pour les intégrer à ChatGPT.</p><p>Conséquence déduite IA : Conditionner tout nouveau projet IA interne à une preuve de concept validant la demande et la faisabilité technique avant d’engager des ressources de production.</p><p><a href=\"https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/\">TechCrunch — AI</a></p></details><details><summary><strong>4/5 - Dario Amodei appelle à investir fortement en sécurité après le vol du code de Gemini 4 Hydrogen et Carbon (12*)</strong></summary><p>Le code des modèles Gemini 4 Hydrogen et Gemini 4 Carbon a été volé chez Google les 24 et 25 décembre via un identifiant employé exploité dans un environnement de test cloud. Anthropic a confirmé des attaques infructueuses sans vol de code ni de poids. Le lien entre ces incidents et l’intrusion chez Mistral en novembre reste indéterminé.</p><p>Conséquence explicite : Selon Amodei, l’industrie doit investir fortement en sécurité, même si cela ralentit le développement des modèles.</p><p>Conséquence déduite IA : Renforcer la segmentation et la surveillance des environnements de test cloud, et imposer l’authentification multifacteur résistante au phishing pour tout accès aux dépôts de code sensibles.</p><p>4/5 <a href=\"https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/\">BleepingComputer</a><br>Déjà paru : 5/5 <a href=\"https://www.zdnet.fr/actualites/gemini-4-pirate-la-question-des-poids-du-modele-reste-sans-reponse-511094.htm#xtor=RSS-1\">ZDNet France</a> (31/12) · 5/5 <a href=\"https://www.bfmtv.com/tech/cybersecurite/c-est-un-incident-serieux-google-revele-qu-un-pirate-a-copie-des-secrets-de-fabrication-de-ses-modeles-d-ia_AD-202612300052.html\">BFM Tech</a> (31/12) · 5/5 <a href=\"https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html\">The Hacker News</a> (31/12) · 5/5 <a href=\"https://www.lemondeinformatique.fr/cybersecurite-conformite/apres-le-piratage-de-gemini-reuters-revele-des-tentatives-d-intrusion-chez-anthropic\">Le Monde Informatique — Sécurité</a> (31/12) · 4/5 <a href=\"https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi\">The Verge — AI</a> (31/12) · 4/5 <a href=\"https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html\">The Hacker News</a> (31/12) · 4/5 <a href=\"https://www.lemondeinformatique.fr/cybersecurite-conformite/google-confirme-le-vol-de-code-de-deux-modeles-gemini-4\">Le Monde Informatique — Sécurité</a> (31/12) · 4/5 <a href=\"https://next.ink/brief-article/google-pirate-le-code-de-gemini-4-hydrogen-et-de-gemini-4-carbon-a-ete-recupere/\">Next.ink</a> (31/12) · 4/5 <a href=\"https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/\">BleepingComputer</a> (31/12) · 4/5 <a href=\"https://next.ink/brief-article/apres-mistral-et-google-anthropic-dans-le-viseur-des-pirates/\">Next.ink</a> (31/12) · 4/5 <a href=\"https://www.bfmtv.com/tech/cybersecurite/notre-securite-doit-devenir-beaucoup-plus-robuste-dans-un-avenir-proche-selon-son-patron-anthropic-a-resiste-a-une-attaque-informatique_AD-202612310108.html\">BFM Tech</a> (31/12)</p></details><details><summary><strong>4/5 - Un tribunal néerlandais interdit les lunettes intelligentes de Meta aux Pays-Bas pour des motifs de confidentialité</strong></summary><p>Un tribunal néerlandais a interdit les lunettes intelligentes de Meta aux Pays-Bas pour des motifs de confidentialité. L’article ne précise ni les modèles concernés, ni les règles enfreintes, ni l’application à d’autres pays.</p><p><a href=\"https://www.schneier.com/blog/archives/2026/12/dutch-court-bans-meta-smart-glasses.html\">Schneier on Security</a></p></details><details><summary><strong>4/5 - Le coût par demande résolue, et non le tarif à la minute, déterminera la viabilité des agents vocaux en entreprise</strong></summary><p>La généralisation des agents vocaux en entreprise dépendra de leur fiabilité et de leur coût par demande résolue, le tarif à la minute étant insuffisant pour établir le coût d’exploitation réel. 55 % des multinationales interrogées utilisent déjà des agents vocaux et 92 % prévoient de le faire d’ici deux ans.</p><p>Conséquence explicite : Le tarif de la minute ne suffit pas à établir le coût d’exploitation d’un agent vocal.</p><p>Conséquence déduite IA : Exiger des fournisseurs d’agents vocaux un indicateur de coût par demande résolue avant tout déploiement, et intégrer les risques de rétention de données comme ceux de Skydive dans l’analyse de conformité.</p><p><a href=\"https://www.lemondeinformatique.fr/donnees-ia/ia-vocale-2027-l-annee-du-passage-a-l-echelle-dans-les-entreprises\">Le Monde Informatique — IA</a></p></details><details><summary><strong>4/5 - L’exécution locale de Gemma 4 sur Android ne garantit pas la confidentialité sans précision sur la synchronisation cloud</strong></summary><p>Une analyse d’APK révèle une fonction « Chat offline » suggérant que Gemini pourrait utiliser Gemma 4 hors ligne, mais l’exécution locale ne garantit pas la confidentialité car la synchronisation de l’historique et le transfert du contexte vers le cloud ne sont pas précisés. Le téléchargement est estimé à 2,6 Go, sans date de déploiement connue.</p><p>Conséquence explicite : Pour les RSSI, la synchronisation de l’historique doit être distinguée de la transmission du contexte au modèle distant.</p><p>Conséquence déduite IA : Bloquer le déploiement de la fonction hors ligne tant que le mécanisme de synchronisation cloud n’est pas documenté et auditable.</p><p><a href=\"https://www.lemondeinformatique.fr/donnees-ia/sur-android-gemini-pourrait-poursuivre-les-conversations-hors-ligne-avec-gemma-4\">Le Monde Informatique — IA</a></p></details><p>Sources à vérifier :<br>VentureBeat — AI : défaillante, HTTPError : HTTP Error 429: Too Many Requests</p><p><a href=\"https://julienoh.github.io/super_rss/journaux/2027-01-01_14h46_0.072-USD.html\">Journal du 01/01/2027 (0,072 $)</a> · <a href=\"https://julienoh.github.io/super_rss/\">Tous les journaux</a></p>"
  },
  "runs": [
   {
@@ -3303,6 +3736,15 @@
    "prix": 0.04097,
    "partiel": false,
    "journal": "2026-12-31_14h15_0.041-USD.html"
+  },
+  {
+   "date": "2027-01-01T13:46:19.733571+00:00",
+   "resultat": "publié",
+   "notes": 47,
+   "retenus": 20,
+   "prix": 0.072115,
+   "partiel": false,
+   "journal": "2027-01-01_14h46_0.072-USD.html"
   }
  ]
 }
